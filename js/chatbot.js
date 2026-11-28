@@ -55,7 +55,7 @@
     const PAGE_CONTENT = {
         default: {
             en: {
-                teaser: "Need a quick recruiter brief? I can point you to Rafi's strongest work and evidence.",
+                teaser: "Want to know what Rafi works on? I can walk you through his projects and experience.",
                 suggestions: [
                     'Give me a quick overview',
                     "Walk me through Rafi's key projects",
@@ -64,7 +64,7 @@
                 ]
             },
             fr: {
-                teaser: 'Besoin d’un aperçu rapide pour recruteur ? Je peux vous guider vers les projets et preuves les plus solides de Rafi.',
+                teaser: 'Vous voulez découvrir le travail de Rafi ? Je peux vous présenter ses projets et son parcours.',
                 suggestions: [
                     'Donnez-moi un aperçu rapide',
                     'Présentez-moi les projets clés de Rafi',
@@ -180,13 +180,9 @@
     const LOCAL_EVIDENCE_REPLIES = {
         default: {
             en: {
-                summary: `Rafi is a PhD Researcher at University Mohammed VI Polytechnic (UM6P) and a State Engineer in Electrical Engineering, specializing in next-generation Battery Management Systems (BMS), embedded systems, and IoT for electric mobility.
+                summary: `Rafi is a PhD researcher at UM6P and a State Engineer in Electrical Engineering. His research focuses on embedded systems and IoT for electric mobility, with a particular interest in making battery systems more reliable.
 
-**Recruiter snapshot**
-- Doctoral Research: Next-generation Smart BMS and IoT for electric mobility applications at UM6P.
-- Smart BMS: Hybrid SOC/SOH estimation (ECM 3RC + UKF + LSTM), STM32 hardware, active balancing, and HiL validation.
-- Industrial Automation: Siemens PLC/HMI engineering at SMCV and automated machinery.
-- Multi-Physics Modeling: LiFePO₄ electro-thermal modeling, ANSYS FEA, and GNC control algorithms.
+At Emove Véhicules, he worked on a Smart BMS for electric scooters. The project brought together battery modeling, SOC/SOH estimation, STM32 hardware, active balancing, and hardware-in-the-loop validation. He has also worked on Siemens PLC and HMI systems at SMCV, as well as thermal analysis and control systems.
 
 [Review academic background](#academic-background) · [Review professional experience](#experience) · [Explore key projects](#projects) · [Open skills and tools](#skills)`,
                 projects: `The strongest portfolio evidence is concentrated in four areas: Doctoral BMS research at UM6P, Smart BMS for electric mobility at Emove Véhicules, SMCV industrial automation, and thermal/mechanical engineering studies.
@@ -197,13 +193,9 @@
 [Review academic background](#academic-background) · [Review the evidence in experience](#experience) · [Open skills and tools](#skills)`
             },
             fr: {
-                summary: `Rafi est chercheur doctorant à l'Université Mohammed VI Polytechnique (UM6P) et ingénieur d'État en génie électrique, spécialisé dans les BMS de nouvelle génération, les systèmes embarqués et l'IoT pour la mobilité électrique.
+                summary: `Rafi est doctorant à l'UM6P et ingénieur d'État en génie électrique. Ses recherches portent sur les systèmes embarqués et l'IoT pour la mobilité électrique, avec un intérêt particulier pour la fiabilité des batteries.
 
-**Aperçu recruteur**
-- Recherche doctorale : BMS intelligent de nouvelle génération et IoT pour la mobilité électrique à l'UM6P.
-- Smart BMS : Estimation hybride du SOC/SOH (ECM 3RC + UKF + LSTM), matériel STM32, équilibrage actif et validation HiL.
-- Automatisation industrielle : Ingénierie PLC/IHM Siemens chez SMCV et machines automatisées.
-- Modélisation multi-physique : Modélisation électro-thermique LiFePO₄, éléments finis ANSYS et commande GNC.
+Chez Emove Véhicules, il a travaillé sur un Smart BMS destiné aux scooters électriques. Le projet associait la modélisation des batteries, l'estimation du SOC et du SOH, du matériel STM32, l'équilibrage actif et la validation HiL. Il a également travaillé sur les systèmes PLC/IHM Siemens chez SMCV, ainsi qu'en analyse thermique et en commande des systèmes.
 
 [Voir le parcours académique](#academic-background) · [Voir l’expérience professionnelle](#experience) · [Explorer les projets principaux](#projects) · [Ouvrir les compétences et outils](#skills)`,
                 projects: `Les preuves les plus solides du portfolio se concentrent sur quatre axes : la recherche doctorale BMS à l'UM6P, le Smart BMS pour la mobilité électrique chez Emove Véhicules, l’automatisation industrielle chez SMCV et les études thermiques et mécaniques.
