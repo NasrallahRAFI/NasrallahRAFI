@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Drone audio processing flow</title>
+  <desc id="desc">Audio samples are checked for length. Short audio is collected until enough samples are available. The audio is split into overlapping windows, transformed into normalized mel features, scored by a CNN, and classified as drone detected or no drone detected.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10z" fill="#4569d4"/></marker>
+  </defs>
+  <rect width="1200" height="1000" rx="24" fill="#f4f8fb"/>
+  <g fill="none" stroke="#4569d4" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M600 112v26"/>
+    <path d="M600 262v54"/>
+    <path d="M600 406v54"/>
+    <path d="M600 566v54"/>
+    <path d="M600 695v25"/>
+    <path d="M475 195H270V76H420"/>
+    <path d="M475 760H265v135"/>
+    <path d="M725 760h210v135"/>
+  </g>
+  <g fill="#e8f0ff" stroke="#9eb5e5" stroke-width="2">
+    <rect x="420" y="40" width="360" height="72" rx="16"/>
+    <polygon points="600,138 725,200 600,262 475,200"/>
+    <rect x="400" y="316" width="400" height="90" rx="16"/>
+    <rect x="320" y="460" width="560" height="106" rx="16"/>
+    <rect x="420" y="620" width="360" height="75" rx="16"/>
+    <polygon points="600,700 725,760 600,820 475,760"/>
+    <rect x="80" y="895" width="370" height="76" rx="16"/>
+    <rect x="750" y="895" width="370" height="76" rx="16"/>
+  </g>
+  <g fill="#1e293b" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="84" font-size="28" font-weight="700">Audio samples</text>
+    <text x="600" y="194" font-size="25" font-weight="700"><tspan x="600">Enough</tspan><tspan x="600" dy="30">samples?</tspan></text>
+    <text x="600" y="352" font-size="26" font-weight="700"><tspan x="600">Overlapping windows</tspan><tspan x="600" dy="34" font-size="21" font-weight="400">split into short frames</tspan></text>
+    <text x="600" y="503" font-size="26" font-weight="700"><tspan x="600">STFT → power spectrum</tspan><tspan x="600" dy="36">→ mel bands → normalize</tspan></text>
+    <text x="600" y="666" font-size="27" font-weight="700">CNN score</text>
+    <text x="600" y="754" font-size="25" font-weight="700"><tspan x="600">Drone</tspan><tspan x="600" dy="30">detected?</tspan></text>
+    <text x="265" y="944" font-size="24" font-weight="700">Drone detected</text>
+    <text x="935" y="944" font-size="24" font-weight="700">No drone detected</text>
+  </g>
+  <g fill="#4569d4" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <text x="300" y="183">No</text><text x="620" y="302">Yes</text>
+    <text x="295" y="790">Yes</text><text x="875" y="790">No</text>
+  </g>
+</svg>

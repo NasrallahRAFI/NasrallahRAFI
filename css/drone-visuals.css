@@ -1,0 +1,45 @@
+.drone-flow-visuals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.drone-flow-visuals figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  background: #05070a;
+}
+
+.drone-flow-visuals img {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 24vw, 17rem);
+  object-fit: contain;
+}
+
+.drone-flow-visuals figcaption {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.8rem 1rem 0.9rem;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.drone-flow-visuals figcaption a {
+  width: fit-content;
+  color: #38bdf8;
+  text-underline-offset: 0.18em;
+}
+
+.drone-flow-visuals figcaption a:hover { color: #bae6fd; }
+
+@media (max-width: 767px) {
+  .drone-flow-visuals { grid-template-columns: 1fr; }
+  .drone-flow-visuals img { height: clamp(12rem, 68vw, 17rem); }
+}

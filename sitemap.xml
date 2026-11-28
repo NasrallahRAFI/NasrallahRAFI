@@ -163,4 +163,22 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://nasrallahrafi.me/project-drone-detection.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nasrallahrafi.me/project-drone-detection.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nasrallahrafi.me/project-drone-detection-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nasrallahrafi.me/project-drone-detection.html"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasrallahrafi.me/project-drone-detection-fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nasrallahrafi.me/project-drone-detection.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nasrallahrafi.me/project-drone-detection-fr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nasrallahrafi.me/project-drone-detection.html"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
