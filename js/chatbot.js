@@ -256,6 +256,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         },
         internship: {
             en: {
+                // Hidden from visitor answers and kept in source: [View supervisor evaluation](#evaluation)
                 summary: `Rafi is an electrical and industrial-systems engineer whose SMCV internship combined industrial automation, mechanical design, thermal analysis, and workstation troubleshooting.
 
 **Strongest evidence**
@@ -264,15 +265,17 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
 - Thermal analysis: ANSYS-based heating validation for the insertion process.
 - Industrial result: recovered stable meter-configuration workstations.
 
-[Open the PLC/HMI evidence](#section-1) · [Review engineering deliverables](#section-2) · [View supervisor evaluation](#evaluation)`,
+[Open the PLC/HMI evidence](#section-1) · [Review engineering deliverables](#section-2)`,
                 plc: `At SMCV, Rafi worked with Siemens S7-1200 and TIA Portal to develop sequence logic and HMI screens for an industrial insertion process.
 
 [Open SMCV PLC/HMI evidence](#section-1) · [View the press HMI and thermal evidence](#3-nut-insertion-press-design-and-programming) · [Review engineering deliverables](#section-2)`,
+                // Hidden from visitor answers and kept in source: [View the supervisor evaluation](#evaluation)
                 design: `Rafi designed and assessed two insertion concepts: a manual mechanical arm and a pneumatic press concept. The work connected Autodesk Inventor modelling, PLC/HMI control logic, and thermal validation.
 
-[Open the mechanical design evidence](#section-2) · [Review the press design](#3-nut-insertion-press-design-and-programming) · [View the supervisor evaluation](#evaluation)`
+[Open the mechanical design evidence](#section-2) · [Review the press design](#3-nut-insertion-press-design-and-programming)`
             },
             fr: {
+                // Masqué des réponses aux visiteurs et conservé dans le code : [Voir l’évaluation du superviseur](#evaluation)
                 summary: `Rafi est un ingénieur en génie électrique et systèmes industriels. Son stage chez SMCV a combiné automatisation industrielle, conception mécanique, analyse thermique et dépannage de postes de travail.
 
 **Preuves principales**
@@ -281,13 +284,14 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
 - Analyse thermique : validation du chauffage du procédé d’insertion avec ANSYS.
 - Résultat industriel : stabilisation des postes de configuration des compteurs.
 
-[Ouvrir les preuves PLC/IHM](#section-1) · [Consulter les livrables d’ingénierie](#section-2) · [Voir l’évaluation du superviseur](#evaluation)`,
+[Ouvrir les preuves PLC/IHM](#section-1) · [Consulter les livrables d’ingénierie](#section-2)`,
                 plc: `Chez SMCV, Rafi a travaillé avec Siemens S7-1200 et TIA Portal pour développer la logique séquentielle et les écrans IHM d’un procédé industriel d’insertion.
 
 [Ouvrir les preuves PLC/IHM](#section-1) · [Voir les preuves IHM de la presse et l’analyse thermique](#3-nut-insertion-press-design-and-programming) · [Consulter les livrables d’ingénierie](#section-2)`,
+                // Masqué des réponses aux visiteurs et conservé dans le code : [Voir l’évaluation du superviseur](#evaluation)
                 design: `Rafi a conçu et évalué deux concepts d’insertion : un bras mécanique manuel et un concept de presse pneumatique. Le travail a relié la modélisation Autodesk Inventor, la logique de commande PLC/IHM et la validation thermique.
 
-[Ouvrir les preuves de conception mécanique](#section-2) · [Consulter la conception de la presse](#3-nut-insertion-press-design-and-programming) · [Voir l’évaluation du superviseur](#evaluation)`
+[Ouvrir les preuves de conception mécanique](#section-2) · [Consulter la conception de la presse](#3-nut-insertion-press-design-and-programming)`
             }
         }
     };
