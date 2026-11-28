@@ -43,3 +43,41 @@
   .drone-flow-visuals { grid-template-columns: 1fr; }
   .drone-flow-visuals img { height: clamp(12rem, 68vw, 17rem); }
 }
+.drone-mel-review {
+  margin: 0;
+  padding: clamp(0.5rem, 1.5vw, 1rem);
+  background: #fff;
+}
+
+.drone-mel-review img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.drone-mel-review figcaption,
+.drone-spectrogram-examples figcaption {
+  padding: 0.25rem 0.5rem 0.65rem;
+}
+
+.drone-spectrogram-examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.drone-spectrogram-examples figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.drone-spectrogram-examples img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+@media (max-width: 767px) {
+  .drone-spectrogram-examples { grid-template-columns: 1fr; }
+}
