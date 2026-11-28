@@ -738,6 +738,48 @@ header .container > div:last-child {
     }
 }
 
+/* Keep detail page controls readable on narrow phones. */
+@media (max-width: 640px) {
+    header .container {
+        row-gap: 0.65rem;
+    }
+
+    header .container > div:last-child {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.5rem;
+    }
+
+    header .container > div:last-child > :not([hidden]) ~ :not([hidden]) {
+        margin-left: 0;
+    }
+
+    .theme-toggle-name {
+        max-width: 5rem;
+    }
+
+    header .container > div:last-child > a:last-child {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        justify-content: center;
+        margin-left: auto;
+    }
+
+    header .container > div:last-child > a:last-child .mr-2 {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .theme-toggle-copy {
+        display: none;
+    }
+
+    .theme-toggle-name {
+        max-width: 6rem;
+    }
+}
+
 /* Universal Hover State for Content Cards */
 .focus-card,
 .project-card,
