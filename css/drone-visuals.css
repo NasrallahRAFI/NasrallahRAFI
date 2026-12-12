@@ -1,83 +1,214 @@
-.drone-flow-visuals {
+/* Shared by the English and French drone case studies. */
+.drone-page {
+  --dc-light: #ffc465;
+  --dc-night: #070b10;
+  --dc-rule: var(--border-color);
+}
+.theme-deepsea .drone-page { --dc-light: #53e6d3; }
+.drone-page > header.glass {
+  border: 0;
+  border-bottom: 1px solid var(--dc-rule);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bg-color);
+}
+.drone-page header .container > a:first-child {
+  color: var(--accent-color);
+  background: none;
+}
+.drone-page header .container { padding-block: .65rem; }
+.dc { font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.6; }
+.dc [hidden] { display: none; }
+.dc [id] { scroll-margin-top: 5rem; }
+.dc :focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
+.dc-wrap { width: min(88%, 73rem); margin-inline: auto; }
+.dc-section { padding-block: clamp(3rem, 6.5vw, 6rem); }
+.dc-split {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(1rem, 2.5vw, 1.75rem);
-  margin-top: clamp(1.25rem, 3vw, 2rem);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  column-gap: clamp(2.5rem, 6vw, 5.5rem);
 }
-
-.drone-flow-visuals figure {
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  border-radius: 0.75rem;
-  background: #05070a;
+.dc h2 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  font-weight: 750;
+  margin-bottom: 1.25rem;
 }
-
-.drone-flow-visuals img {
-  display: block;
+.dc h3 { font-size: 1.28rem; font-weight: 700; line-height: 1.25; }
+.dc p { color: var(--text-light); max-width: 65ch; }
+.dc p strong { color: var(--text-color); }
+.dc p + p, .dc h3 + p { margin-top: .9rem; }
+.dc p + h3 { margin-top: 1.65rem; }
+.dc svg { width: 1.15em; height: 1.15em; flex: none; }
+.dc-hero, .dc-next { background: var(--dc-night); color: #fff; }
+.dc-hero { overflow: hidden; }
+.dc-cover {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(31rem, 43vw, 40rem);
+}
+.dc-opening { width: 58%; padding-block: 4.5rem; position: relative; z-index: 1; }
+.dc h1 {
+  font-size: clamp(3.25rem, 6.1vw, 5.75rem);
+  font-weight: 800;
+  line-height: .99;
+  letter-spacing: -.04em;
+  text-wrap: initial;
+}
+.dc h1 em { font-style: normal; color: var(--dc-light); display: block; }
+.dc:lang(fr) h1 { font-size: clamp(2.5rem, 4.7vw, 4.1rem); }
+.dc-opening p, .dc-next p { color: #d4dae0; font-size: clamp(1.1rem, 1.55vw, 1.375rem); line-height: 1.48; }
+.dc-opening p { margin-top: 1.5rem; max-width: min(39ch, 88%); }
+.dc-actions { margin-top: 2rem; display: flex; align-items: center; gap: .5rem 1.65rem; flex-wrap: wrap; }
+.dc-actions a, .dc-link, .dc-cover figcaption a, .dc-viewer button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.dc-actions a:first-child {
+  padding: .75rem 1.15rem;
+  border-radius: .55rem;
+  color: #101318;
+  background: var(--dc-light);
+}
+.dc-actions a:first-child:hover { background: white; }
+.dc-actions a + a:hover, .dc-link:hover, .dc-cover figcaption a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.dc-link { color: var(--accent-color); width: fit-content; display: flex; }
+.dc-cover figure { position: absolute; inset: 0 -7% 0 auto; width: 58%; isolation: isolate; }
+.dc-cover img {
   width: 100%;
-  height: clamp(13rem, 24vw, 17rem);
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  mask-image: linear-gradient(90deg, transparent, black 19%, black 86%, transparent);
 }
-
-.drone-flow-visuals figcaption {
-  display: grid;
-  gap: 0.3rem;
-  padding: 0.8rem 1rem 0.9rem;
-  color: #e2e8f0;
-  font-size: 0.875rem;
-  line-height: 1.45;
+.dc-cover figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--dc-night), transparent 20%, transparent 68%, var(--dc-night) 100%);
+  pointer-events: none;
 }
-
-.drone-flow-visuals figcaption a {
+.dc-cover figcaption { position: absolute; bottom: .6rem; right: 12%; z-index: 1; }
+.dc-cover figcaption a { color: #e2e8ee; font-size: .82rem; font-weight: 500; gap: .3rem; }
+.dc-hero :focus-visible, .dc-next :focus-visible { outline-color: var(--dc-light); }
+.dc-band { background: var(--bg-alt); }
+.dc-more { margin-top: 2rem; border-top: 1px solid var(--dc-rule); grid-column: 1 / -1; }
+.dc-more summary { cursor: pointer; padding: 1rem 0; color: var(--accent-color); font-weight: 650; }
+.dc-more summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.dc-more > p { max-width: 78ch; }
+.dc-more .dc-split { padding-block: 1rem; }
+.dc-more p + a { margin-top: 1rem; }
+.dc-options {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--dc-rule);
+  background: var(--bg-alt);
   width: fit-content;
-  color: #38bdf8;
-  text-underline-offset: 0.18em;
+  border-radius: .75rem;
 }
-
-.drone-flow-visuals figcaption a:hover { color: #bae6fd; }
-
-@media (max-width: 767px) {
-  .drone-flow-visuals { grid-template-columns: 1fr; }
-  .drone-flow-visuals img { height: clamp(12rem, 68vw, 17rem); }
+.dc-options button, .dc-viewer button {
+  padding: .55rem 1rem;
+  font-size: .93rem;
+  font-weight: 600;
+  min-height: 44px;
+  line-height: 1.2;
+  border-radius: .55rem;
+  color: var(--text-light);
 }
-.drone-mel-review {
-  margin: 0;
-  padding: clamp(0.5rem, 1.5vw, 1rem);
-  background: #fff;
+.dc-options button:hover { background: var(--bg-alt-2); }
+.dc-options [aria-pressed="true"], .dc-viewer button[aria-pressed="true"] {
+  color: var(--bg-color);
+  background: var(--text-color);
 }
-
-.drone-mel-review img {
+.dc-gallery .dc-options { margin: 0 auto 1rem; }
+.dc-gallery figure { margin-block: .75rem; }
+.dc-gallery img { aspect-ratio: 2 / 1; object-fit: contain; background: white; }
+#drone-interface > .dc-split .dc-gallery img { aspect-ratio: 2.07; background: #eef2f5; }
+.dc-image {
   display: block;
-  width: 100%;
-  height: auto;
+  position: relative;
+  border-radius: .8rem;
+  overflow: hidden;
+  cursor: zoom-in;
+  border: 1px solid var(--dc-rule);
+  background: white;
 }
-
-.drone-mel-review figcaption,
-.drone-spectrogram-examples figcaption {
-  padding: 0.25rem 0.5rem 0.65rem;
+.dc-image img { width: 100%; display: block; height: auto; }
+.dc-method .dc-image { padding: clamp(.5rem, 1.3vw, 1.1rem); }
+.dc-method figcaption, .dc .dc-caption { color: var(--text-muted); font-size: .91rem; line-height: 1.5; margin-top: .8rem; }
+.dc-method figcaption { text-align: center; }
+.dc-viewer {
+  margin: auto;
+  width: min(96vw, 100rem);
+  height: 92vh;
+  height: 92dvh;
+  padding: 0;
+  border: 0;
+  border-radius: .75rem;
+  color: var(--text-color);
+  background: var(--bg-alt);
 }
+.dc-viewer[open] { display: flex; flex-direction: column; }
+.dc-viewer::backdrop { background: rgb(0 0 0 / .8); }
+html:has(.dc-viewer[open]) { overflow: hidden; }
+.dc-viewer form { display: flex; justify-content: space-between; padding: .5rem; }
+.dc-viewer > div { display: flex; flex: 1; overflow: auto; overscroll-behavior: contain; }
+.dc-viewer img { width: 100%; height: 100%; object-fit: contain; margin: auto; }
+.dc-viewer .is-large img { flex: none; width: max(95rem, 150%); max-width: none; height: auto; }
+.dc-next .dc-link { color: var(--dc-light); margin-top: 1.6rem; }
 
-.drone-spectrogram-examples {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2vw, 1.25rem);
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .drone-page header .theme-toggle-copy, .drone-page .language-toggle-icon { display: none; }
+  .drone-page header .container { gap: .75rem; }
+  .drone-page header nav a { margin-left: .85rem; font-size: .92rem; }
+  .drone-page header .container > a:first-child { font-size: 1.15rem; }
 }
-
-.drone-spectrogram-examples figure {
-  min-width: 0;
-  margin: 0;
+@media (max-width: 850px) {
+  .dc-split { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+  .dc-split p { max-width: 100%; }
+  .dc-method { max-width: 37rem; margin-inline: auto; }
+  .dc-cover { display: flex; flex-direction: column; align-items: stretch; }
+  .dc-opening { width: 100%; padding: 3rem 0 0; }
+  .dc h1 { font-size: clamp(2.55rem, 10.7vw, 4.6rem); }
+  .dc:lang(fr) h1 { font-size: clamp(1.92rem, 8.4vw, 4.25rem); }
+  .dc-opening p { max-width: 42ch; margin-top: 1.2rem; }
+  .dc-actions { margin-top: 1.4rem; gap: .4rem 1rem; }
+  .dc-actions a { font-size: .93rem; gap: .35rem; }
+  .dc-actions a:first-child { padding: .65rem .8rem; }
+  .dc-cover figure { position: relative; inset: auto; width: min(120%, 38rem); height: clamp(16rem, 76vw, 24rem); align-self: center; }
+  .dc-cover img { object-position: center 32%; }
+  .dc-cover figcaption { bottom: 0; right: 50%; transform: translateX(50%); white-space: nowrap; }
+  .dc-cover figcaption a { font-size: .75rem; }
+  .dc-cover figure::after { background: linear-gradient(var(--dc-night), transparent 15%, transparent 60%, var(--dc-night) 97%); }
+  .dc-more { margin-top: 1.25rem; }
 }
-
-.drone-spectrogram-examples img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #fff;
+@media (max-width: 560px) {
+  .drone-page header .container { flex-wrap: nowrap; padding-block: .5rem; }
+  .drone-page header .container > a:first-child { flex: 1 1 auto; font-size: 1rem; }
+  .drone-page header .container > div:last-child { width: auto; }
+  .drone-page header .theme-toggle-copy, .drone-page header .theme-toggle-name,
+  .drone-page header .language-toggle-icon { display: none; }
+  .drone-page header .theme-toggle-button { width: 44px; }
+  .dc-wrap { width: calc(100% - 2.5rem); }
+  .dc-options button { font-size: .875rem; padding-inline: .72rem; }
+  .dc-opening { padding-top: 2.4rem; }
+  .dc-actions a + a svg { display: none; }
 }
-
-@media (max-width: 767px) {
-  .drone-spectrogram-examples { grid-template-columns: 1fr; }
+@media (max-width: 365px) {
+  .drone-page header .language-toggle-current, .drone-page header .language-toggle-arrow { display: none; }
+  .drone-page header .language-toggle-button { min-width: 44px; }
+  .dc-actions { gap: .25rem .7rem; }
+  .dc-actions a { font-size: .86rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dc-cover img { animation: dc-in 800ms var(--ease-out); }
+  @keyframes dc-in { from { transform: translateY(1.2rem) scale(1.045); opacity: .3; } }
 }

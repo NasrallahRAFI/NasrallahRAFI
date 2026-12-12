@@ -3,11 +3,11 @@
 <head>
 <script src="js/theme-config.js"></script><script src="js/theme-init.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Détection de drones par CNN | Rafi Nasrallah</title><meta name="description" content="Détection acoustique de drones par caractéristiques mel et réseau de neurones convolutif.">
+<title>Détection acoustique de drones du PC à l’ESP32 | Rafi Nasrallah</title><meta name="description" content="Du détecteur sonore testé sur PC au CNN INT8 pour ESP32, avec comparaison des modèles et résultats dans QEMU.">
 <link rel="canonical" href="https://nasrallahrafi.me/project-drone-detection-fr.html">
 <link rel="alternate" hreflang="en" href="https://nasrallahrafi.me/project-drone-detection.html"><link rel="alternate" hreflang="fr" href="https://nasrallahrafi.me/project-drone-detection-fr.html"><link rel="alternate" hreflang="x-default" href="https://nasrallahrafi.me/project-drone-detection.html">
-<meta content="website" property="og:type"><meta content="Rafi Nasrallah Portfolio" property="og:site_name"><meta content="Détection de drones par CNN | Rafi Nasrallah" property="og:title"><meta content="Détection acoustique de drones par caractéristiques mel et réseau de neurones convolutif." property="og:description"><meta content="https://nasrallahrafi.me/project-drone-detection-fr.html" property="og:url"><meta content="fr_FR" property="og:locale">
-<link href="/Icon.png" rel="icon" type="image/png"><link href="css/drone-visuals.css?v=2" rel="stylesheet">
+<meta content="website" property="og:type"><meta content="Rafi Nasrallah Portfolio" property="og:site_name"><meta content="Détection acoustique de drones du PC à l’ESP32 | Rafi Nasrallah" property="og:title"><meta content="Du détecteur sonore testé sur PC au CNN INT8 pour ESP32, avec comparaison des modèles et résultats dans QEMU." property="og:description"><meta content="https://nasrallahrafi.me/project-drone-detection-fr.html" property="og:url"><meta content="fr_FR" property="og:locale">
+<link href="/Icon.png" rel="icon" type="image/png">
 <link href="https://unpkg.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -17,8 +17,11 @@
 <link href="css/style.min.css?v=6" rel="stylesheet"/>
 <script src="js/theme.js?v=6" defer></script>
 <script src="js/site-shell.js" defer></script>
+<link href="css/drone-visuals.css?v=3" rel="stylesheet">
+<link href="css/drone-tinyml.css?v=2" rel="stylesheet">
+<script src="js/drone-tinyml.js?v=2" defer></script>
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:theme-text-main">
+<body class="drone-page antialiased selection:bg-cyan-500 selection:theme-text-main">
 <header class="sticky top-0 z-50 glass transition-colors duration-300">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
 <a class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-cyan-200 hover:text-cyan-300 transition-colors truncate" href="index-fr.html#hero">Rafi Nasrallah</a>
@@ -26,30 +29,210 @@
 <div class="flex items-center space-x-2 sm:space-x-4">
 <button aria-label="Th&egrave;me" class="theme-toggle-button theme-text-main transition-colors flex items-center justify-center" id="theme-toggle-button" type="button"><i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i><span class="theme-toggle-copy">Th&egrave;me</span><span class="theme-toggle-name" id="theme-toggle-name">Glass</span></button>
 <a aria-label="Voir la version anglaise" class="language-toggle-button theme-text-main transition-colors flex items-center justify-center" href="project-drone-detection.html" hreflang="en" lang="en" title="Version anglaise"><i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i><span class="language-toggle-current">FR</span><span aria-hidden="true" class="language-toggle-arrow">&rarr;</span><span class="language-toggle-target">EN</span></a>
-<a class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index-fr.html#projects"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Retour</span></a>
+<a aria-label="Retour aux projets" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index-fr.html#projects"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Retour</span></a>
 </div>
 </div>
 </header>
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12"><article class="max-w-5xl mx-auto glass p-8 md:p-12 rounded-2xl relative overflow-hidden">
-<div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-<section aria-labelledby="drone-title" class="content-section text-center relative z-10"><h1 id="drone-title" class="text-3xl md:text-5xl font-extrabold theme-text-main mb-4 leading-tight">Détection acoustique de drones par CNN</h1><aside aria-labelledby="drone-useful" class="theme-card-bg p-6 rounded-xl border theme-border-main max-w-4xl mx-auto text-left"><h2 id="drone-useful" class="text-xl font-bold theme-text-main mb-2">Pourquoi est-ce important?</h2><p class="theme-text-light leading-relaxed m-0"><strong>Quand le radar perd en visibilité, le son offre une autre voie de détection.</strong> La détection acoustique complète le radar dans les environnements difficiles, où le vol à basse altitude, le clutter au sol, les obstacles urbains et les faibles échos radar compliquent la détection des petits drones.</p></aside></section>
-<section aria-labelledby="drone-sound" class="content-section relative z-10"><h2 id="drone-sound" class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3"><i class="w-8 h-8 text-accent" data-lucide="audio-waveform"></i><span>Signature acoustique</span></h2><p class="drone-acoustic-intro">Le son d’un drone associe les tonalités répétées des rotors aux vibrations du moteur et aux turbulences. Ce mélange évolue avec la vitesse des rotors et les flux d’air.</p><div class="drone-flow-visuals"><figure><img alt="Simulation CFD des flux d’air et des sillages turbulents autour d’un drone multirotor" class="responsive-img" decoding="async" height="750" loading="lazy" src="assets/img/drone-cfd-4cad-source.webp" width="750"><figcaption><span>Simulation des flux autour d’un drone multirotor</span><a href="https://www.4cadgroup.com/fr/produits/ansys-fluent" rel="noopener noreferrer" target="_blank">Source de l’image : 4CAD Group · Ansys Fluent ↗</a></figcaption></figure><figure><img alt="Visualisation CFD de NASA Ames montrant les tourbillons derrière un aéronef multirotor" class="responsive-img" decoding="async" height="1612" loading="lazy" src="assets/img/drone-rotor-wake-nasa-ames.webp" width="2000"><figcaption><span>Sillage tourbillonnaire d’un aéronef à rotors multiples</span><a href="https://www.nas.nasa.gov/pubs/gallery.html?#gal-26" rel="noopener noreferrer" target="_blank">Source : Patricia Ventura Diaz · NASA Ames ↗</a></figcaption></figure></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8"><div class="theme-card-bg p-6 rounded-xl border theme-border-main"><h3 class="font-bold text-accent mb-2">Répétition des rotors</h3><p class="theme-text-light m-0">Le passage répété des pales crée une fréquence de passage et ses harmoniques. Ces bandes évoluent avec la vitesse des rotors.</p></div><div class="theme-card-bg p-6 rounded-xl border theme-border-main"><h3 class="font-bold mb-2" style="color:#14b8a6">Turbulence de l’air</h3><p class="theme-text-light m-0">Les variations irrégulières de pression répartissent l’énergie sur une large bande de fréquences.</p></div></div><p class="theme-text-light leading-relaxed mt-6">Le spectrogramme montre l’évolution des fréquences au fil du temps. Les harmoniques et le bruit large bande forment un motif global classé par le CNN.</p></section>
+<main id="main-content" class="dc">
+  <article>
+    <div class="dc-hero">
+      <div class="dc-wrap dc-cover">
+        <div class="dc-opening">
+          <h1 id="drone-title">Détection acoustique <em>de drones</em></h1>
+          <p>Nous avons développé et testé un détecteur sur PC. Pourrait-il fonctionner sur un ESP32 classique ?</p>
+          <div class="dc-actions">
+            <a href="#drone-interface">Voir le test sur PC <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <a href="#comparison">Comparer les modèles <i data-lucide="chart-no-axes-column" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/img/drone-cfd-4cad-source.webp" width="750" height="750" fetchpriority="high" alt="Simulation des écoulements sous les quatre rotors d’un drone">
+          <figcaption><a href="https://www.4cadgroup.com/fr/produits/ansys-fluent" target="_blank" rel="noopener noreferrer">Simulation des écoulements · 4CAD / Ansys Fluent <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></figcaption>
+        </figure>
+      </div>
+    </div>
 
-<section aria-labelledby="drone-processing" class="content-section relative z-10"><h2 id="drone-processing" class="text-2xl font-bold theme-text-main mb-4 flex items-center space-x-3"><i class="w-8 h-8 text-accent" data-lucide="audio-lines"></i><span>Chaîne de traitement</span></h2><figure class="max-w-4xl mx-auto"><img alt="Schéma de la capture audio, du fenêtrage, des caractéristiques mel et de la classification CNN" class="gallery-image responsive-img" decoding="async" height="1000" loading="lazy" src="assets/img/drone-processing-flow-fr.svg" width="1200"><figcaption class="text-sm text-center theme-text-muted mt-3">Traitement audio et classification CNN</figcaption></figure></section>
-<section aria-labelledby="drone-cnn-visuals" class="content-section relative z-10">
-<h2 id="drone-cnn-visuals" class="text-2xl font-bold theme-text-main mb-4">Ce que voit le CNN</h2>
-<figure class="drone-mel-review theme-card-bg border theme-border-main rounded-xl overflow-hidden">
-<img alt="Planche de 40 mel-spectrogrammes étiquetés : drone et bruit de fond" class="responsive-img" decoding="async" height="996" loading="lazy" src="assets/img/drone-mel-review-sheet.webp" width="1600">
-<figcaption class="text-sm text-center theme-text-muted mt-3">Jeu de mel-spectrogrammes · drone et bruit de fond</figcaption>
-</figure>
-<div class="drone-spectrogram-examples mt-6">
-<figure class="theme-card-bg border theme-border-main rounded-xl overflow-hidden"><img alt="Spectrogramme d’un échantillon audio de drone" class="responsive-img" decoding="async" height="270" loading="lazy" src="assets/img/drone-audio-spectrogram.webp" width="540"><figcaption class="text-sm text-center theme-text-muted mt-3">Échantillon de drone</figcaption></figure>
-<figure class="theme-card-bg border theme-border-main rounded-xl overflow-hidden"><img alt="Spectrogramme d’un échantillon audio de drone Bebop" class="responsive-img" decoding="async" height="270" loading="lazy" src="assets/img/bebop-audio-spectrogram.webp" width="540"><figcaption class="text-sm text-center theme-text-muted mt-3">Échantillon Bebop</figcaption></figure>
-<figure class="theme-card-bg border theme-border-main rounded-xl overflow-hidden"><img alt="Spectrogramme d’un échantillon audio de drone Membo" class="responsive-img" decoding="async" height="270" loading="lazy" src="assets/img/membo-audio-spectrogram.webp" width="540"><figcaption class="text-sm text-center theme-text-muted mt-3">Échantillon Membo</figcaption></figure>
-</div>
-</section>
-<section aria-labelledby="drone-interface" class="content-section relative z-10"><h2 id="drone-interface" class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3"><i class="w-8 h-8 text-accent" data-lucide="monitor-play"></i><span>Interface du détecteur en direct</span></h2><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><figure><img alt="Moniteur acoustique affichant l’état Aucun drone détecté, la forme d’onde et le spectrogramme en direct" class="gallery-image responsive-img" decoding="async" height="908" loading="lazy" src="assets/img/drone-detector-no-drone.webp" width="1885"><figcaption class="text-sm text-center theme-text-muted mt-3">Aucun drone détecté</figcaption></figure><figure><img alt="Moniteur acoustique affichant l’état Drone détecté, la forme d’onde et le spectrogramme en direct" class="gallery-image responsive-img" decoding="async" height="891" loading="lazy" src="assets/img/drone-detector-drone-detected.webp" width="1889"><figcaption class="text-sm text-center theme-text-muted mt-3">Drone détecté</figcaption></figure></div></section><section aria-labelledby="drone-result" class="content-section relative z-10"><h2 id="drone-result" class="text-2xl font-bold theme-text-main mb-4 flex items-center space-x-3"><i class="w-8 h-8 text-accent" data-lucide="mic"></i><span>Contribution et résultat</span></h2><p class="theme-text-light leading-relaxed">La chaîne audio relie la capture microphone, les contrôles du signal, l’extraction de puissance mel, la normalisation et l’inférence CNN.</p><p class="text-lg font-bold text-accent mt-6">Son du drone capté à 15 m</p><p class="theme-text-light">Un enregistrement de drone a été diffusé par le haut-parleur du téléphone et capté par un microphone PC à 15 m.</p></section>
-<footer class="theme-bg-main theme-text-main py-8 mt-16 border-t theme-border-main/50">
+    <section id="drone-interface" class="dc-wrap dc-section">
+      <div class="dc-split">
+        <div>
+          <h2>Écouter le bruit d’un drone sur PC</h2>
+          <p>Les bâtiments et les échos du sol peuvent masquer un petit drone au radar. Le bruit des rotors fournit un autre indice. Le passage des pales produit un son périodique, auquel s’ajoute le bruit à large bande des turbulences.</p>
+          <p>Nous avons transformé le son du microphone en spectrogrammes mel. Un réseau de neurones convolutif (CNN) a utilisé ces motifs pour distinguer un drone du bruit ambiant. Notre interface sur PC affichait en direct la forme d’onde, le spectrogramme et la prédiction.</p>
+          <p id="drone-result"><strong>Le test de lecture à 15 m.</strong> Le microphone du PC a capté un enregistrement de drone diffusé par le haut-parleur d’un téléphone à 15 mètres. La portée de détection d’un drone en vol reste à mesurer.</p>
+        </div>
+        <div class="dc-gallery" data-gallery>
+        <div class="dc-options" role="group" aria-label="Captures du détecteur sur PC" hidden>
+          <button type="button" aria-pressed="true">Drone détecté</button>
+          <button type="button" aria-pressed="false">Aucun drone</button>
+        </div>
+        <figure><a class="dc-image" href="assets/img/drone-detector-drone-detected.webp" data-zoom><img src="assets/img/drone-detector-drone-detected.webp" width="1889" height="891" alt="Détection positive sur PC avec forme d’onde et spectrogramme" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="dc-image" href="assets/img/drone-detector-no-drone.webp" data-zoom><img src="assets/img/drone-detector-no-drone.webp" width="1885" height="908" alt="Interface du PC en l’absence de détection" loading="lazy" decoding="async"></a></figure>
+      </div>
+      </div>
+      <details id="drone-sound" class="dc-more">
+        <summary>Comment le CNN analyse le son</summary>
+        <div class="dc-split">
+          <div id="drone-processing">
+            <h3>Du signal à la prédiction</h3>
+            <p>Nous regroupons les échantillons en fenêtres qui se chevauchent. Une transformée de Fourier à court terme donne la puissance par fréquence. Nous regroupons ces valeurs en bandes mel et les normalisons. Le CNN recherche dans cette carte temps-fréquence les motifs qui distinguent un drone du bruit ambiant.</p>
+            <a class="dc-link" href="assets/img/drone-processing-flow-fr.svg" data-zoom>Schéma du traitement audio <i data-lucide="expand" aria-hidden="true"></i></a>
+            <a class="dc-link" href="assets/img/drone-mel-review-sheet.webp" data-zoom>40 spectrogrammes mel annotés <i data-lucide="expand" aria-hidden="true"></i></a>
+            <a class="dc-link" href="assets/img/drone-rotor-wake-nasa-ames.webp" data-zoom>Sillage des rotors par Patricia Ventura Diaz, NASA Ames <i data-lucide="expand" aria-hidden="true"></i></a>
+            <a class="dc-link" href="https://www.nas.nasa.gov/pubs/gallery.html?#gal-26">Source de l’image NASA <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <div id="drone-cnn-visuals"><div class="dc-gallery" data-gallery>
+        <div class="dc-options" role="group" aria-label="Échantillons audio" hidden>
+          <button type="button" aria-pressed="true">Drone</button>
+          <button type="button" aria-pressed="false">Bebop</button>
+          <button type="button" aria-pressed="false">Membo</button>
+        </div>
+        <figure><a class="dc-image" href="assets/img/drone-audio-spectrogram.webp" data-zoom><img src="assets/img/drone-audio-spectrogram.webp" width="540" height="270" alt="Spectrogramme audio · Drone" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="dc-image" href="assets/img/bebop-audio-spectrogram.webp" data-zoom><img src="assets/img/bebop-audio-spectrogram.webp" width="540" height="270" alt="Spectrogramme audio · Bebop" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="dc-image" href="assets/img/membo-audio-spectrogram.webp" data-zoom><img src="assets/img/membo-audio-spectrogram.webp" width="540" height="270" alt="Spectrogramme audio · Membo" loading="lazy" decoding="async"></a></figure>
+      </div></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="drone-tinyml" class="dc-band">
+      <div class="dc-wrap dc-section dc-split">
+        <div>
+          <h2>Le défi de la mémoire sur ESP32</h2>
+          <p>Le modèle du PC demandait environ 183 Kio de mémoire contiguë pour ses tenseurs. Le premier micrologiciel n’a pas pu réserver ce bloc. Sur les 520 Ko de SRAM interne de l’ESP32-WROOM-32E, seule une partie est disponible d’un seul tenant.</p>
+          <p>Nous avons figé le réseau FP32 d’origine, le <strong>professeur</strong>, puis entraîné un réseau plus petit, l’<strong>élève</strong>, à reproduire ses décisions.</p>
+          <h3>Élagage et distillation</h3>
+          <p>Un score d’importance de Taylor a permis de conserver 25 % des canaux de chaque bloc. L’élève a hérité de leurs poids et appris à reproduire les sorties et les cartes d’attention du professeur. Il a aussi appris les pas de quantification pour l’inférence sur 8 bits (LSQ-QAT).</p>
+        </div>
+        <figure class="dc-method">
+          <a class="dc-image" href="assets/img/drone-tgsp-qakd.svg" data-zoom><img src="assets/img/drone-tgsp-qakd.svg" width="1317" height="1064" alt="Schéma TGSP-QAKD du professeur FP32 à l’élève INT8 pour ESP32 (en anglais)" loading="lazy" decoding="async"></a>
+          <figcaption>Entraînement TGSP-QAKD (en anglais) · Agrandir le schéma</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="comparison" class="dc-wrap dc-section">
+      <h2>Que coûte la compression ?</h2>
+      <p class="dc-intro">Le modèle réduit effectue environ 7 % des opérations de multiplication-accumulation (MAC) du réseau initial. L’exactitude en validation passe de 96,61 % à 92,30 %. Le modèle optimisé n’a pas atteint les seuils d’acceptation initiaux.</p>
+      <div class="dc-chart" data-chart>
+        <div class="dc-tools">
+          <div class="dc-options" role="group" aria-label="Mettre un modèle en évidence" data-model hidden>
+            <button type="button" aria-pressed="false">Professeur FP32</button>
+            <button type="button" aria-pressed="true">Élève INT8</button>
+          </div>
+          <div class="dc-options" role="group" aria-label="Afficher la compression en" data-units hidden>
+            <button type="button" aria-pressed="true">Facteur ×</button>
+            <button type="button" aria-pressed="false">Réduction %</button>
+          </div>
+        </div>
+        <div class="dc-legend"><span>Professeur FP32</span><span>Élève INT8</span></div>
+        <div class="dc-allocation" aria-live="polite" aria-atomic="true">
+          <p hidden><strong>Professeur FP32</strong> Le premier micrologiciel n’a pas pu réserver les quelque 183 Kio nécessaires au modèle.</p>
+          <p hidden><strong>Élève INT8</strong> Le micrologiciel a réservé 40 Kio et le modèle en a utilisé 33,52 lors de l’inférence dans QEMU.</p>
+        </div>
+        <div class="dc-row">
+          <h3>Paramètres</h3>
+          <div class="dc-lines">
+            <div><span class="dc-track"><i style="--size:100%"></i></span><span><span class="sr-only">Professeur FP32 </span>97 521</span></div>
+            <div><span class="dc-track"><i style="--size:6.334%"></i></span><span><span class="sr-only">Élève INT8 </span>6 177</span></div>
+          </div>
+          <strong><span data-factor>15,8×</span><span data-percent hidden>93,67 %</span></strong>
+        </div>
+        <div class="dc-row">
+          <h3>MAC par inférence</h3>
+          <div class="dc-lines">
+            <div><span class="dc-track"><i style="--size:100%"></i></span><span><span class="sr-only">Professeur FP32 </span>22,75 M</span></div>
+            <div><span class="dc-track"><i style="--size:7.017%"></i></span><span><span class="sr-only">Élève INT8 </span>1,60 M</span></div>
+          </div>
+          <strong><span data-factor>14,3×</span><span data-percent hidden>92,98 %</span></strong>
+        </div>
+        <div class="dc-row">
+          <h3>Taille des paramètres</h3>
+          <div class="dc-lines">
+            <div><span class="dc-track"><i style="--size:100%"></i></span><span><span class="sr-only">Professeur FP32 </span>380,94 Kio</span></div>
+            <div><span class="dc-track"><i style="--size:1.63%"></i></span><span><span class="sr-only">Élève INT8 </span>6,21 Kio</span></div>
+          </div>
+          <strong><span data-factor>61,3×</span><span data-percent hidden>98,37 %</span></strong>
+        </div>
+        <div class="dc-row">
+          <h3>Mémoire des tenseurs</h3>
+          <div class="dc-lines">
+            <div><span class="dc-track"><i style="--size:100%"></i></span><span><span class="sr-only">Professeur FP32 </span>≈183 Kio</span></div>
+            <div><span class="dc-track"><i style="--size:21.858%"></i></span><span><span class="sr-only">Élève INT8 </span>40 Kio</span></div>
+          </div>
+          <strong><span data-factor>≈4,6×</span><span data-percent hidden>≈78,1 %</span></strong>
+        </div>
+        <div class="dc-row">
+          <h3>Exactitude en validation</h3>
+          <div class="dc-lines">
+            <div><span class="dc-track"><i style="--size:96.61%"></i></span><span><span class="sr-only">Professeur FP32 </span>96,61 %</span></div>
+            <div><span class="dc-track"><i style="--size:92.30%"></i></span><span><span class="sr-only">Élève INT8 </span>92,30 %</span></div>
+          </div>
+          <strong>95,55 % <small>conservés</small></strong>
+        </div>
+        <div class="dc-row">
+          <h3>Rappel de la classe drone</h3>
+          <div class="dc-lines">
+            <div><span class="dc-track"><i style="--size:96.37%"></i></span><span><span class="sr-only">Professeur FP32 </span>96,37 %</span></div>
+            <div><span class="dc-track"><i style="--size:93.69%"></i></span><span><span class="sr-only">Élève INT8 </span>93,69 %</span></div>
+          </div>
+          <strong>97,23 % <small>conservés</small></strong>
+        </div>
+        <p class="dc-caption">Pour chaque ressource, la barre pleine correspond au professeur. L’exactitude et le rappel sont représentés sur une échelle de 0 à 100 %.</p>
+      </div>
+      <details class="dc-more">
+        <summary>Interpréter les résultats</summary>
+        <p>Les scores de l’élève sont les moyennes de trois essais de validation avec des graines distinctes. La baisse du nombre de MAC indique une réduction des calculs. Le gain de vitesse sur carte reste à mesurer.</p>
+        <p>La taille théorique des paramètres FP32 est comparée aux poids INT8 et aux biais INT32 bruts. Le modèle élève sérialisé occupe 11,30 Kio. La fusion de couches peut modifier légèrement le décompte des paramètres. La mémoire de travail compare le besoin initial du professeur à la réservation finale de l’élève.</p>
+      </details>
+    </section>
+
+    <section class="dc-wrap dc-section dc-split dc-budget" id="emulation">
+      <div>
+        <h2>Exécuter le CNN réduit dans QEMU</h2>
+        <p>Nous avons utilisé QEMU pour émuler le matériel cible. Nous avons compilé le micrologiciel pour un ESP32-DevKitC à deux cœurs cadencés à 240 MHz, avec 4 Mo de flash et sans PSRAM externe. Dans QEMU, l’élève a exécuté l’inférence avec 40 Kio réservés aux tenseurs. L’essai avec la graine 42 a laissé 146,68 Kio de mémoire libre sur le tas interne.</p>
+        <p>L’objectif est de produire une décision toutes les 250 ms. Nous estimons la durée du traitement complet, audio compris, entre 135,67 et 198,37 ms. Un essai sur carte doit confirmer ce délai.</p>
+      </div>
+      <div class="dc-meters">
+        <div>
+          <h3>Partition de l’application</h3>
+          <span class="dc-track"><i style="--size:28.6%"></i></span>
+          <p><span>293 / 1 024 Kio</span><span>71,4 % libres</span></p>
+        </div>
+        <div>
+          <h3>Mémoire des tenseurs</h3>
+          <span class="dc-track"><i style="--size:83.8%"></i></span>
+          <p><span>33,52 / 40 Kio</span><span>6,48 Kio libres</span></p>
+        </div>
+        <div>
+          <h3>Durée estimée du traitement</h3>
+          <span class="dc-track"><i style="--size:64.764%"></i></span>
+          <p><span>161,91 / 250 ms</span><span>88,09 ms de marge</span></p>
+        </div>
+        <p class="dc-caption">La flash inclut le micrologiciel et le modèle. La mémoire des tenseurs provient de QEMU. La durée est une estimation analytique.</p>
+      </div>
+      <details class="dc-more">
+        <summary>Estimations de durée et d’énergie</summary>
+        <p>Le CNN seul représente environ 106,76 ms et 20,43 mJ par inférence (13,51 à 28,76 mJ sous 3,3 V). La puissance moyenne estimée du module et du microphone est de 171,91 mW. Nous ne disposons pas d’estimations finales comparables pour le modèle initial.</p>
+      </details>
+    </section>
+
+    <section class="dc-next" id="hardware">
+      <div class="dc-wrap dc-section">
+        <h2>Prochaine étape sur carte ESP32</h2>
+        <p>Nous allons raccorder un microphone à la carte et exécuter le modèle optimisé sur le son capté en direct. Il faudra mesurer le pic de mémoire, vérifier le respect du délai de 250 ms et mesurer l’énergie consommée par inférence.</p>
+        <a class="dc-link" href="index-fr.html#projects"><i data-lucide="arrow-left" aria-hidden="true"></i> Retour aux projets</a>
+      </div>
+    </section>
+  </article>
+  <dialog aria-label="Figure agrandie" class="dc-viewer">
+    <form method="dialog">
+      <button type="button" aria-pressed="false">Agrandir</button>
+      <button>Fermer <i data-lucide="x" aria-hidden="true"></i></button>
+    </form>
+    <div tabindex="0"></div>
+  </dialog>
+</main>
+<footer class="theme-bg-main theme-text-main py-8 border-t theme-border-main/50">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
 <p class="text-sm theme-text-muted">&copy; 2026 <span>Rafi Nasrallah</span> | Doctorant &amp; Ing&eacute;nieur d’&Eacute;tat — Syst&egrave;mes embarqu&eacute;s, IoT &amp; Smart BMS</p>
 <div class="mt-4 flex justify-center space-x-6">
@@ -58,4 +241,5 @@
 </div>
 </div>
 </footer>
-</article></main></body></html>
+</body>
+</html>

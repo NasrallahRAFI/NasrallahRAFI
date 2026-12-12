@@ -2769,3 +2769,90 @@ html[lang="fr"] header .theme-toggle-button,
 html[lang="fr"] header nav a {
     color: var(--text-muted);
 }
+
+/* Keep the shared header compact on phones while preserving every control. */
+@media (max-width: 640px) {
+    header .container {
+        flex-wrap: nowrap;
+        column-gap: 0.5rem;
+        row-gap: 0;
+        padding-block: 0.55rem;
+    }
+
+    header .container > a:first-child {
+        flex: 1 1 auto;
+        font-size: clamp(1rem, 4.4vw, 1.3rem);
+    }
+
+    header .container > div:last-child {
+        width: auto;
+        flex: 0 0 auto;
+        justify-content: flex-end;
+        gap: 0.35rem;
+    }
+
+    header .container > div:last-child > :not([hidden]) ~ :not([hidden]) {
+        margin-left: 0;
+    }
+
+    .theme-toggle-button,
+    .language-toggle-button {
+        min-height: 2.75rem;
+    }
+
+    header #mobile-menu-button {
+        display: inline-flex;
+        width: 2.75rem;
+        height: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    header .container > a:first-child {
+        font-size: 1rem;
+    }
+
+    header .container > div:last-child {
+        gap: 0.2rem;
+    }
+
+    .theme-toggle-copy,
+    .language-toggle-icon {
+        display: none;
+    }
+
+    .theme-toggle-button {
+        gap: 0.25rem;
+        padding-inline: 0.35rem;
+    }
+
+    .language-toggle-button {
+        gap: 0.15rem;
+        padding-inline: 0.25rem;
+    }
+
+    .language-toggle-current,
+    .language-toggle-target {
+        min-width: 1.5rem;
+        padding-inline: 0.25rem;
+    }
+}
+
+@media (max-width: 380px) {
+    header .container {
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+    }
+
+    header .container > a:first-child {
+        flex-basis: 100%;
+    }
+
+    header .container > div:last-child {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
