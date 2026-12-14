@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const htmlFiles = fs.readdirSync(root).filter((name) => name.endsWith('.html'));
+const htmlFiles = [...fs.readdirSync(root).filter(name => name.endsWith('.html')), 'Phdgant/index.html'];
 const jsFiles = [];
 
 function walk(directory) {
@@ -23,26 +23,7 @@ const warnings = [];
 const externalScriptSources = new Set();
 const inlineScriptFiles = new Set();
 const inlineHandlerFiles = new Set();
-const chatbotEnabledPages = new Set([
-    'apprenticeship-rafi-fr.html',
-    'apprenticeship-rafi.html',
-    'index-fr.html',
-    'index.html',
-    'internship-onee-fr.html',
-    'internship-onee.html',
-    'internship-smcv-fr.html',
-    'internship-smcv.html',
-    'project-rendezvous-fr.html',
-    'project-rendezvous.html',
-    'project-smart-bms-fr.html',
-    'project-smart-bms.html',
-    'project-smart-water-meter-fr.html',
-    'project-smart-water-meter.html',
-    'project-thermal-fr.html',
-    'project-thermal.html',
-    'project-waveguide-fr.html',
-    'project-waveguide.html'
-]);
+
 const allowedExternalScripts = new Map([
     ['https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js', 'sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt'],
     ['https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js', 'sha384-KKWa9jJ1MZvssLeOoXG6FiOAZfAgmzsIIfw8BXwI9+kYm0lPCbC6yTQPBC00F1/L']
@@ -68,7 +49,7 @@ function checkLocalReference(fileName, value) {
     } catch {
         decoded = cleanValue;
     }
-    const target = path.resolve(root, decoded.replace(/^\//, ''));
+    const target = path.resolve(root, decoded.startsWith('/') ? '.' + decoded : path.join(path.dirname(fileName), decoded));
     if (!target.startsWith(root + path.sep) && target !== root) {
         reportFailure(`${fileName}: reference escapes the frontend root: ${value}`);
     } else if (!fs.existsSync(target)) {
@@ -79,12 +60,12 @@ function checkLocalReference(fileName, value) {
 for (const fileName of htmlFiles) {
     const source = fs.readFileSync(path.join(root, fileName), 'utf8');
     const scripts = [...source.matchAll(/<script\b[^>]*>/gi)];
-    const chatbotCount = (source.match(/<script\b[^>]*src=["']js\/chatbot\.js(?:\?[^"']*)?["'][^>]*>/gi) || []).length;
-    const expectsChatbot = chatbotEnabledPages.has(fileName);
-    if (expectsChatbot && chatbotCount !== 1) {
+    const chatbotCount = scripts.filter(tag => {
+        const src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1]?.split(/[?#]/)[0];
+        return src && path.resolve(root, path.dirname(fileName), src) === path.join(root, 'js', 'chatbot.js');
+    }).length;
+    if (chatbotCount !== 1) {
         reportFailure(`${fileName}: expected exactly one chatbot.js script, found ${chatbotCount}`);
-    } else if (!expectsChatbot && chatbotCount !== 0) {
-        reportFailure(`${fileName}: chatbot.js is included, but this page is not configured to use the chatbot`);
     }
 
     const language = source.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1];

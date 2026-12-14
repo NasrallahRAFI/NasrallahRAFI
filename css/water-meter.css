@@ -1,0 +1,152 @@
+/* The callouts use the same coordinate system as the isolated CAD assembly. */
+.study-meter .dc-cover {
+  grid-template-columns: 1.06fr 1fr;
+  gap: 2%;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.study-meter .dc-opening { width: auto; padding: 0; }
+.study-meter .dc-opening h1 { font-size: clamp(2.5rem, 4.55vw, 3.85rem); line-height: 1.04; }
+.study-meter:lang(fr) .dc-opening h1 { font-size: clamp(2.25rem, 3.7vw, 3.1rem); }
+.study-meter h1 em {
+  margin-top: .65rem;
+  font-size: clamp(1.6rem, 2.75vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.09;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.study-meter .dc-opening p { max-width: 46ch; text-wrap: pretty; }
+.study-meter .dc-opening .meter-intro {
+  max-width: 61ch;
+  color: #b7c2ce;
+  font-size: clamp(1rem, 1.26vw, 1.1rem);
+  line-height: 1.55;
+  margin-top: 1rem;
+}
+.study-meter .dc-cover .meter-assembly {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  margin: 0;
+}
+.study-meter .dc-cover .meter-assembly img {
+  width: 202%;
+  left: -1%;
+  top: 52.6%;
+  animation: none;
+}
+.meter-assembly .meter-key {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--dc-light);
+  font-size: 18px;
+  font-weight: 500;
+}
+.meter-leaders { stroke-width: 1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .meter-leaders path {
+    stroke-dasharray: 1;
+    animation: meter-trace .75s var(--ease-out) backwards;
+  }
+  @keyframes meter-trace { from { stroke-dashoffset: 1; } }
+}
+.meter-tags {
+  display: flex;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  padding-inline-end: clamp(0rem, 5.5rem - 6vw, 3rem);
+  border-top: 1px solid #303840;
+}
+.meter-tags li {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #e0e6ed;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.meter-tags svg { color: var(--dc-light); }
+.meter-heading, .meter-design {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+}
+.meter-heading { align-items: start; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.study-meter h2 { text-wrap: balance; margin: 0; }
+.meter-heading p + .dc-link { margin-top: .5rem; }
+.study-meter .study-reel img { aspect-ratio: auto; }
+.study-meter .study-reel .dc-image { animation: none; }
+.study-meter .study-reel figcaption { line-height: 1.5; }
+.meter-topics li, .meter-paths li { border-top: 1px solid var(--dc-rule); padding-top: 1.25rem; }
+.meter-topics li + li { margin-top: 1.25rem; }
+.meter-topics h3, .meter-motion h2 span { color: var(--accent-color); }
+.study-meter :is(.meter-topics, .meter-paths) p {
+  font-size: clamp(1rem, 1.2vw, 1.075rem);
+  margin-top: .5rem;
+  line-height: 1.55;
+}
+.meter-motion { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.meter-motion h2 { margin-bottom: 1.25rem; }
+.meter-motion h2 span { display: block; margin-top: .4rem; font-size: .72em; letter-spacing: -.02em; }
+.meter-motion .study-film { grid-area: 1 / 1; }
+.meter-motion .study-film video { aspect-ratio: 1060 / 696; height: auto; background: black; }
+.meter-motion video a { display: inline-block; padding: 1rem; color: var(--dc-light); text-decoration: underline; }
+.meter-motion .dc-options { align-items: center; margin: .5rem 0 0; font-variant-numeric: tabular-nums; }
+.meter-motion .study-film .dc-options { width: 100%; border: none; padding: 0; margin-top: 1rem; }
+.meter-motion .study-film .dc-options span { margin-right: auto; font-size: .95rem; font-weight: 600; }
+.meter-motion .study-film button { flex: none; }
+.meter-positions { margin-block: 2rem 1rem; min-width: 0; }
+.meter-positions legend { font-weight: 600; }
+.meter-positions .dc-options { background: var(--bg-color); }
+.meter-positions button[aria-pressed=true] { background: var(--accent-color); color: var(--bg-color); }
+.meter-plans, .meter-paths { display: grid; gap: 2rem; }
+.meter-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.meter-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.meter-paths li { border-color: #39434e; }
+.meter-paths h3 { color: var(--dc-light); text-wrap: balance; }
+.study-meter .dc-next .study-links { margin-top: 2.5rem; }
+.study-meter .study-links a { margin: 0; }
+
+@media (max-width: 1050px) {
+  .meter-tags { gap: .75rem 1rem; }
+  .meter-tags li { font-size: .9rem; gap: .4rem; }
+  .meter-motion { gap: 2rem; }
+  .meter-motion .dc-options button { padding-inline: .75rem; }
+  .meter-assembly .meter-key { font-size: 21px; }
+}
+@media (max-width: 850px) {
+  .study-meter .dc-cover { gap: 0; padding-block: 2rem; }
+  .study-meter .dc-opening { display: contents; }
+  .study-meter .dc-cover .meter-assembly { max-width: 30rem; margin-top: 1.5rem; }
+  .study-meter .dc-opening .meter-intro { order: 1; margin-top: 1.5rem; }
+  .study-meter .dc-opening h1 { font-size: clamp(2rem, 9.9vw, 3.75rem); }
+  .study-meter:lang(fr) .dc-opening h1 { font-size: clamp(2.2rem, 9vw, 3rem); }
+  .study-meter h1 em { font-size: clamp(1.4rem, 5.8vw, 2rem); }
+  .meter-tags { justify-content: flex-start; column-gap: 1.5rem; padding-inline-end: 0; }
+  .meter-motion .study-film { grid-area: auto; }
+  .meter-design, .meter-heading, .meter-motion, .meter-plans, .meter-paths {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meter-heading { gap: 1rem; }
+  .meter-paths { gap: 1.5rem; }
+  .meter-positions { margin-block: 1.25rem .5rem; }
+  .meter-motion .study-copy { display: grid; gap: 1rem; }
+  .meter-motion { row-gap: 1rem; }
+  .meter-motion h2, .meter-motion .meter-positions { margin: 0; }
+}
+@media (max-width: 560px) {
+  .meter-assembly .meter-key { font-size: 23px; }
+  .meter-tags { display: grid; grid-template-columns: auto auto; gap: .85rem 1.25rem; }
+  .meter-motion .study-film .dc-options span { flex-basis: 100%; }
+  .meter-motion .study-film .dc-options button { flex: 1; }
+  .study-meter .dc-actions { column-gap: 1rem; }
+}
+@media (max-width: 365px) {
+  .meter-tags { gap: .75rem; }
+  .meter-tags li { font-size: .83rem; }
+  .study-meter .dc-actions { column-gap: .75rem; }
+}

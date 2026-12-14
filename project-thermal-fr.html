@@ -2,8 +2,8 @@
 
 <html lang="fr">
 <head>
-<script src="js/theme-config.js?v=7"></script>
-<script src="js/theme-init.js"></script>
+<script src="js/theme-config.js?v=8"></script>
+<script src="js/theme-init.js?v=8"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Analyse thermique : modèle concentré et FEA | Rafi Nasrallah</title>
@@ -17,15 +17,17 @@
 <meta content="Portfolio de Rafi Nasrallah" property="og:site_name"/>
 <meta content="Analyse thermique : modèle concentré et FEA | Rafi Nasrallah" property="og:title"/>
 <meta content="Comparaison d’un modèle à capacité concentrée et d’une analyse par éléments finis pour étudier le cycle thermique d’insertion d’un écrou dans le polycarbonate." property="og:description"/>
-<meta content="https://nasrallahrafi.me/assets/img/Profile_picture.jpg" property="og:image"/>
-<meta property="og:image:width" content="1254"/>
-<meta property="og:image:height" content="1254"/>
+<meta content="https://nasrallahrafi.me/assets/img/thermal-preview.png" property="og:image"/>
+<meta property="og:image:width" content="673"/>
+<meta property="og:image:height" content="341"/>
+<meta property="og:image:alt" content="Carte de température ANSYS de la bague chauffante et des inserts en laiton."/>
 <meta content="https://nasrallahrafi.me/project-thermal-fr.html" property="og:url"/>
 <meta content="fr_FR" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Analyse thermique : modèle concentré et FEA | Rafi Nasrallah" name="twitter:title"/>
 <meta content="Comparaison d’un modèle à capacité concentrée et d’une analyse par éléments finis pour étudier le cycle thermique d’insertion d’un écrou dans le polycarbonate." name="twitter:description"/>
-<meta content="https://nasrallahrafi.me/assets/img/Profile_picture.jpg" name="twitter:image"/>
+<meta content="https://nasrallahrafi.me/assets/img/thermal-preview.png" name="twitter:image"/>
+<meta name="twitter:image:alt" content="Carte de température ANSYS de la bague chauffante et des inserts en laiton."/>
 <meta content="@RafiNasrallah" name="twitter:creator"/>
 <meta content="@RafiNasrallah" name="twitter:site"/>
 <meta content="index, follow" name="robots"/>
@@ -60,7 +62,7 @@
         { "@type": "Thing", "name": "Validation de processus industriel" }
       ],
       "proficiencyLevel": "Expert",
-      "image": "https://nasrallahrafi.me/assets/img/Final_Temperature_Distribution_Nut_Stack.jpg",
+      "image": "https://nasrallahrafi.me/assets/img/thermal-preview.png",
       "isPartOf": { "@id": "https://nasrallahrafi.me/#website" }
     }
   ]
@@ -74,212 +76,161 @@
 <script crossorigin="anonymous" defer integrity="sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt" src="https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.min.css?v=9" rel="stylesheet"/>
-<script src="js/theme.js?v=7" defer></script>
+<script src="js/theme.js?v=8" defer></script>
 <script src="js/site-shell.js" defer></script>
+<script src="js/figure-viewer.js?v=1" defer></script>
+<link rel="stylesheet" href="css/case-study.css?v=2">
+<link rel="stylesheet" href="css/portfolio.css?v=2">
+<script src="js/portfolio.js?v=2" defer></script>
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:theme-text-main">
+<body class="portfolio-page antialiased selection:bg-cyan-500 selection:theme-text-main">
 <!-- Header -->
+<a href="#main-content" class="skip-link">Aller au contenu</a>
 <header class="sticky top-0 z-50 glass transition-colors duration-300">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
 <a class="text-2xl font-bold text-accent hover:text-cyan-300 transition-colors truncate" href="index-fr.html#hero">Rafi Nasrallah</a>
 <nav class="hidden lg:flex space-x-6"><a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#about">Profil</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#experience">Parcours</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#projects">Projets</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#skills">Comp&eacute;tences</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#patents">Brevet</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#dev-focus">D&eacute;veloppement</a></nav>
 <div class="flex items-center space-x-2 sm:space-x-4">
-<button aria-label="Th&egrave;me" class="theme-toggle-button theme-text-main transition-colors flex items-center justify-center" id="theme-toggle-button" type="button"><i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i><span class="theme-toggle-copy">Th&egrave;me</span><span class="theme-toggle-name" id="theme-toggle-name">Classique</span></button>
+<button id="theme-toggle-button" class="theme-toggle-button" type="button" role="switch" aria-checked="false" aria-label="Mode sombre">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></svg>
+</button>
 <a aria-label="Voir la version anglaise" class="language-toggle-button theme-text-main transition-colors flex items-center justify-center" href="project-thermal.html" hreflang="en" lang="en" title="Version anglaise"><i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i><span class="language-toggle-current">FR</span><span aria-hidden="true" class="language-toggle-arrow">&rarr;</span><span class="language-toggle-target">EN</span></a>
 <a aria-label="Retour aux projets" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index-fr.html#projects"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Retour</span></a>
 </div>
 </div>
 </header>
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-2xl relative overflow-hidden">
-<!-- Retourground Blob -->
-<div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none">
+<main id="main-content" class="dc study study-thermal">
+  <article>
+    <div class="dc-hero">
+      <div class="dc-wrap dc-cover">
+        <div class="dc-opening">
+          <h1 id="transient-thermal-analysis-for-process-optimization-a-comparative-study-of-lumped-capacitance-modeling-and-finite-element-simulation">Chauffage des <em>inserts en laiton</em></h1>
+          <p>Combien de temps faut-il à un insert pour atteindre 170 °C ? Deux modèles donnent des réponses différentes pour le même système d’alimentation.</p>
+          <div class="dc-actions">
+            <a href="#quantified-results-summary">Comparer les durées <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <a class="dc-link" href="assets/pdf/Thermal_Analysis_Full_Report.pdf">Rapport complet <i data-lucide="file-text" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <figure>
+          <a data-zoom href="assets/img/Temperature_result_view_1.jpg">
+            <img src="assets/img/Temperature_result_view_1.jpg" width="1912" height="1078" alt="Simulation ANSYS après 30 s de chauffe. La bague est en rouge et les extrémités de la pile en bleu." fetchpriority="high" decoding="async">
+          </a>
+        </figure>
+      </div>
+    </div>
+
+    <section class="study-block " id="section-problem-statement">
+      <div class="dc-wrap dc-section dc-split">
+        <div class="study-copy">
+          <h2>La pile modifie le transfert thermique</h2>
+          <p>Cette étude personnelle à l’ENSET de Mohammedia prolonge mon stage à la SMCV. Une presse insère des écrous en laiton chauffés dans du polycarbonate. Il faut chauffer suffisamment le métal sans altérer le plastique.</p>
+<p>Le modèle à capacité concentrée suppose une température uniforme dans chaque écrou. Le modèle transitoire par éléments finis dans ANSYS Mechanical prend aussi en compte la géométrie, la résistance de contact et la conduction entre les écrous.</p><a class="dc-link" href="internship-smcv-fr.html">Voir la conception de la presse <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="study-reel" role="group" aria-label="Inserts et bague chauffante">
+          <figure>
+            <a class="dc-image" data-zoom href="assets/img/Multiple_insert_nut_stacked_in_assembly.jpg">
+              <img src="assets/img/Multiple_insert_nut_stacked_in_assembly.jpg" width="425" height="332" alt="Deux vues de la bague chauffante, avec et sans le cylindre qui entoure les inserts." loading="lazy" decoding="async">
+              <i data-lucide="expand" aria-hidden="true"></i>
+            </a>
+            <figcaption>La pile d’inserts traverse la bague chauffante.</figcaption>
+          </figure>
+          <figure>
+            <a class="dc-image" data-zoom href="assets/img/Insert_nut_design.jpg">
+              <img src="assets/img/Insert_nut_design.jpg" width="903" height="344" alt="Vues de dessus, de côté et en perspective d’un insert en laiton à deux bandes moletées." loading="lazy" decoding="async">
+              <i data-lucide="expand" aria-hidden="true"></i>
+            </a>
+            <figcaption>L’insert mesure 6 mm de diamètre extérieur et 3,3 mm de diamètre intérieur.</figcaption>
+          </figure>
+    <figure><a class="dc-image" data-zoom href="assets/img/3D_model_of_heating_color_and_adapting_cylinder.jpg"><img src="assets/img/3D_model_of_heating_color_and_adapting_cylinder.jpg" width="338" height="413" alt="Modèle 3D de la bague chauffante et du cylindre d’adaptation pour l’étude de l’insertion à chaud des écrous" loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Modèle 3D de la bague chauffante et du cylindre d’adaptation pour l’étude de l’insertion à chaud des écrous</figcaption></figure>
+    <figure><a class="dc-image" data-zoom href="assets/img/Nut_Stack_Heat_Flux.jpg"><img src="assets/img/Nut_Stack_Heat_Flux.jpg" width="1919" height="1079" alt="Visualisation du flux thermique dans les écrous empilés, selon la simulation sous ANSYS" loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Visualisation du flux thermique dans les écrous empilés, selon la simulation sous ANSYS</figcaption></figure>
 </div>
-<!-- 1. Clear Identification -->
-<section aria-labelledby="transient-thermal-analysis-for-process-optimization-a-comparative-study-of-lumped-capacitance-modeling-and-finite-element-simulation" class="content-section text-center relative z-10">
-<span class="text-xs font-bold theme-text-main bg-cyan-600/80 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block shadow-lg shadow-cyan-500/20">Étude menée à titre personnel</span>
-<h1 class="text-3xl md:text-4xl font-extrabold theme-text-main mb-4 leading-tight" id="transient-thermal-analysis-for-process-optimization-a-comparative-study-of-lumped-capacitance-modeling-and-finite-element-simulation">Analyse thermique transitoire pour l’optimisation du procédé : étude comparative du modèle à capacité concentrée et de la simulation par éléments finis</h1>
-<p class="text-lg font-medium text-cyan-200 mb-2">
-                    Insertion à chaud automatisée d’écrous dans des composants en polycarbonate
-                </p>
-<p class="text-base font-medium theme-text-muted mb-8">
-                    Rafi Nasrallah, École normale supérieure de l’enseignement technique (ENSET) de Mohammedia
-                    <span class="text-xs block italic mt-1">(Dans le prolongement de mon stage chez SMCV)</span>
-</p>
-<!-- Report Link -->
-<a class="inline-flex items-center font-bold px-6 py-3 bg-red-600 theme-text-main rounded-full hover:bg-red-700 transition-colors shadow-lg hover:shadow-red-500/30 text-sm" href="assets/pdf/Thermal_Analysis_Full_Report.pdf" rel="noopener noreferrer" target="_blank" style="display:none" hidden>
-<i class="w-5 h-5 mr-2" data-lucide="file-text"></i> Télécharger le rapport complet de l’étude (PDF)
-                </a>
-</section>
-<!-- 2. Le Problème Central -->
-<section aria-labelledby="section-problem-statement" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="section-problem-statement">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="target"></i>
+        
+      </div>
+    </section>
+
+    <section class="study-block dc-band " id="quantified-results-summary">
+      <div class="dc-wrap dc-section dc-split">
+        <div class="study-copy">
+          <h2>Un écart de 0,94 seconde</h2>
+          <p>Le calcul concentré dépasse de 28,7 % la prédiction par éléments finis. La carte de flux explique ce résultat. La chaleur se propage également le long de la pile, à travers les surfaces de contact.</p>
+<p>Les deux durées restent inférieures aux 15 secondes du cycle machine. La simulation indique que la presse pourrait tenir la cadence sans attendre les inserts.</p>
+        </div>
+        <div class="study-switch"><div class="dc-options" role="group" aria-label="Échelle de temps" hidden><button type="button" aria-pressed="true">Chauffage</button><button type="button" aria-pressed="false">Cycle complet</button></div>
+<div class="study-panel"><h3>Chauffage</h3><figure class="study-chart"><figcaption>Temps pour atteindre 170 °C sur 5 s</figcaption>
+<div class="study-bar"><p>Modèle concentré <strong>4,22 s</strong></p><div><span style="--fraction:0.84400"></span></div></div>
+<div class="study-bar"><p>Éléments finis <strong>3,28 s</strong></p><div><span style="--fraction:0.65600"></span></div></div></figure></div>
+<div class="study-panel"><h3>Cycle complet</h3><figure class="study-chart"><figcaption>Chauffage sur un cycle de 15 s</figcaption>
+<div class="study-bar"><p>Modèle concentré <strong>4,22 s</strong></p><div><span style="--fraction:0.28133"></span></div></div>
+<div class="study-bar"><p>Éléments finis <strong>3,28 s</strong></p><div><span style="--fraction:0.21867"></span></div></div>
+<div class="study-bar"><p>Cycle machine <strong>15 s</strong></p><div><span style="--fraction:1.00000"></span></div></div></figure></div></div>
+        <div class="thermal-plots">
+          <figure>
+            <a class="dc-image" data-zoom href="assets/img/Total_Heat_Flux_View_1.jpg">
+              <img src="assets/img/Total_Heat_Flux_View_1.jpg" width="1919" height="1079" alt="Carte ANSYS du flux thermique dans la bague, le cylindre et les inserts." loading="lazy" decoding="async">
+            </a>
+            <figcaption class="dc-caption">Flux thermique total dans l’assemblage après 30 s de chauffe.</figcaption>
+          </figure>
+          <figure>
+            <a class="dc-image" data-zoom href="assets/img/Temperature_Probe_View_1.jpg">
+              <img src="assets/img/Temperature_Probe_View_1.jpg" width="1919" height="1079" alt="Un insert du maillage ANSYS apparaît en vert entre deux inserts gris." loading="lazy" decoding="async">
+            </a>
+            <figcaption class="dc-caption">La sonde suit la température de l’insert en vert.</figcaption>
+          </figure>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="study-block " id="section-results-findings">
+      <div class="dc-wrap dc-section dc-split">
+        <div class="study-copy">
+          <h2>Choisir la stratégie de chauffe</h2>
+          <p>L’étude retient une chauffe continue avec une source limitée à 180 °C. Les courbes de chauffe, la carte de température finale et l’analyse de sensibilité permettent d’en examiner les effets sur la pile.</p>
+        </div>
+        <div class="study-reel" role="group" aria-label="Images du projet">
+    <figure><a class="dc-image" data-zoom href="assets/img/Comparative_Heating_Curves.jpg"><img src="assets/img/Comparative_Heating_Curves.jpg" width="949" height="625" alt="Courbes de chauffe comparant le modèle à capacité concentrée et la simulation par éléments finis sous ANSYS" loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Courbes de chauffe comparant le modèle à capacité concentrée et la simulation par éléments finis sous ANSYS</figcaption></figure>
+    <figure><a class="dc-image" data-zoom href="assets/img/Final_Temperature_Distribution_Nut_Stack.jpg"><img src="assets/img/Final_Temperature_Distribution_Nut_Stack.jpg" width="1919" height="1079" alt="Répartition finale de la température dans les écrous empilés, selon la simulation thermique sous ANSYS" loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Répartition finale de la température dans les écrous empilés, selon la simulation thermique sous ANSYS</figcaption></figure>
+    <figure><a class="dc-image" data-zoom href="assets/img/Heating_Cycle_Sensitivity_Analysis.jpg"><img src="assets/img/Heating_Cycle_Sensitivity_Analysis.jpg" width="1586" height="749" alt="Analyse de sensibilité du cycle de chauffe pour l’insertion à chaud des écrous" loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Analyse de sensibilité du cycle de chauffe pour l’insertion à chaud des écrous</figcaption></figure>
 </div>
-<span>Problématique</span>
-</h2>
-<h3 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3">
-<div class="p-2 bg-yellow-500/10 rounded-lg">
-<i class="w-6 h-6 text-yellow-400" data-lucide="alert-circle"></i>
-</div>
-<span>Problème central</span>
-</h3>
-<div class="highlight-box border-yellow-500 bg-yellow-900/20">
-<p class="text-base theme-text-light leading-relaxed">
-                        Le problème central étudié dans ce travail mené à titre personnel est l’incertitude quantifiable sur la durée du cycle d’insertion à chaud et le risque de détérioration thermique du composant en polycarbonate. L’étude cherche à répondre à la question suivante : « Quel est le temps réel et validé nécessaire pour que l’écrou en laiton atteigne sa température optimale d’insertion (170 °C) lorsqu’il est empilé dans le distributeur automatique ? » Il a donc fallu remplacer l’estimation théorique simpliste et peu fiable par une prédiction numérique de haute fidélité. L’étude compare un calcul simplifié à capacité concentrée à une simulation thermique transitoire sous ANSYS, afin d’évaluer le temps de cycle à partir d’hypothèses de transfert thermique plus réalistes. Cette comparaison étaye une stratégie de chauffage adaptée au processus automatisé d’insertion d’écrous mis en place pendant le stage à la Société Marocaine des Compteurs (SMCV).
-                    </p>
-</div>
-</section>
-<!-- 3. Objectif de l'Étude -->
-<section aria-labelledby="study-objective" class="content-section relative z-10">
-<h3 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="study-objective">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="target"></i>
-</div>
-<span>Objectif de l'Étude</span>
-</h3>
-<p class="theme-text-light leading-relaxed mb-6">L’objectif principal de cette étude est de déterminer la <strong>durée réelle et validée</strong> nécessaire pour que l’écrou en laiton atteigne sa température optimale d’insertion ($\mathbf{170\degreeC}$) lorsqu’il est empilé dans le distributeur automatique.</p>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h4 class="font-bold text-lg theme-text-main mb-3">Sous-objectifs :</h4>
-<ul class="list-disc ml-5 text-sm theme-text-light space-y-3">
-<li><strong>Quantifier les limites analytiques :</strong> établir mathématiquement la courbe de chauffe à l’aide du modèle à capacité concentrée (LCM) afin de déterminer le temps théorique $t_{\text{LCM}}$.</li>
-<li><strong>Modéliser les conditions physiques réelles :</strong> construire dans ANSYS un modèle thermique transitoire de haute fidélité par éléments finis, tenant explicitement compte de la géométrie 3D et des phénomènes de contact.</li>
-<li><strong>Valider et optimiser :</strong> comparer les courbes numériques et théoriques afin d’établir la durée minimale de chauffe validée.</li>
-</ul>
-</div>
-</section>
-<!-- 4. The Comparative Analysis -->
-<section aria-labelledby="section-fea-simulation-approach" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="section-fea-simulation-approach"><i class="w-8 h-8 text-accent" data-lucide="box"></i><span>Approche par simulation aux éléments finis</span></h2>
-<h3 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="comparative-analysis-theory-vs-simulation">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="scale"></i>
-</div>
-<span>Analyse comparative : théorie et simulation</span>
-</h3>
-<div class="grid md:grid-cols-2 gap-8 mb-8">
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h4 class="font-bold text-lg theme-text-main mb-3">Méthode 1 : Modèle à capacité concentrée (LCM)</h4>
-<p class="text-sm theme-text-light leading-relaxed mb-3">Approche théorique simplifiée fondée sur l’hypothèse d’une température interne uniforme et sur un coefficient de transfert thermique effectif estimé.</p>
-<p class="text-lg font-bold text-accent">$t_{\text{LCM}} = 4.22\text{ s}$</p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h4 class="font-bold text-lg theme-text-main mb-3">Méthode 2 : analyse par éléments finis (EF)</h4>
-<p class="text-sm theme-text-light leading-relaxed mb-3">Simulation numérique de haute fidélité réalisée sous ANSYS Mechanical, qui prend en compte le transfert thermique transitoire, la géométrie 3D réelle et la résistance thermique de contact.</p>
-<p class="text-lg font-bold text-green-400">$t_{\text{ANSYS}} = \mathbf{3.28\text{ s}}$</p>
-</div>
-</div>
-<div class="highlight-box border-yellow-500 bg-yellow-900/20">
-<h4 class="font-bold text-lg mb-2 text-yellow-400">Résultat clé : l’écart entre les modèles</h4>
-<p class="text-sm theme-text-light leading-relaxed">L’analyse par éléments finis prévoit une durée de chauffe nettement inférieure à celle estimée par le modèle LCM ; ce dernier surestime la durée validée de <strong>28,7 %</strong>. L’analyse des vecteurs de flux thermique (voir la galerie) confirme que la <strong>conduction thermique axiale</strong> entre les écrous empilés constitue une voie secondaire importante de transfert de chaleur, ignorée par le modèle LCM simplifié.</p>
-</div>
-</section>
-<!-- 5. Visual Evidence -->
-<section aria-labelledby="section-results-findings" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="section-results-findings"><i class="w-8 h-8 text-accent" data-lucide="bar-chart-3"></i><span>Résultats et Découvertes</span></h2>
-<h3 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="visual-evidence-gallery">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="image"></i>
-</div>
-<span>Galerie des résultats</span>
-</h3>
-<div class="grid grid-cols-1 gap-12">
-<img alt="Modèle 3D de la bague chauffante et du cylindre d’adaptation pour l’étude de l’insertion à chaud des écrous" class="gallery-image" decoding="async" height="413" loading="lazy" src="assets/img/3D_model_of_heating_color_and_adapting_cylinder.jpg" width="338"/>
-<img alt="Courbes de chauffe comparant le modèle à capacité concentrée et la simulation par éléments finis sous ANSYS" class="gallery-image" decoding="async" height="625" loading="lazy" src="assets/img/Comparative_Heating_Curves.jpg" width="949"/>
-<img alt="Répartition finale de la température dans les écrous empilés, selon la simulation thermique sous ANSYS" class="gallery-image" decoding="async" height="1079" loading="lazy" src="assets/img/Final_Temperature_Distribution_Nut_Stack.jpg" width="1919"/>
-<img alt="Analyse de sensibilité du cycle de chauffe pour l’insertion à chaud des écrous" class="gallery-image" decoding="async" height="749" loading="lazy" src="assets/img/Heating_Cycle_Sensitivity_Analysis.jpg" width="1586"/>
-<img alt="Visualisation du flux thermique dans les écrous empilés, selon la simulation sous ANSYS" class="gallery-image" decoding="async" height="1079" loading="lazy" src="assets/img/Nut_Stack_Heat_Flux.jpg" width="1919"/>
-</div>
-</section>
-<!-- 6. Résumé des Résultats Quantifiés -->
-<section aria-labelledby="quantified-results-summary" class="content-section relative z-10">
-<h3 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="quantified-results-summary">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="table"></i>
-</div>
-<span>Résumé des Résultats Quantifiés</span>
-</h3>
-<div class="table-responsive">
-<table class="w-full text-left">
-<thead>
-<tr>
-<th>Paramètre</th>
-<th>$t_{\text{LCM}}$ (théorique)</th>
-<th>$t_{\text{ANSYS}}$ (simulation EF validée)</th>
-<th class="text-red-400">Écart du modèle LCM</th>
-</tr>
-</thead>
-<tbody class="theme-text-light">
-<tr>
-<td class="font-medium">Durée pour atteindre $170\degreeC$</td>
-<td>$4.22\text{ s}$</td>
-<td class="font-bold text-lg text-green-400">$\mathbf{3.28\text{ s}}$</td>
-<td class="font-medium text-red-400">+28,7 % (surestimé)</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<!-- 7. Engineering Impact & Final Strategy -->
-<section aria-labelledby="engineering-impact-final-strategy" class="content-section relative z-10">
-<h3 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="engineering-impact-final-strategy">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="settings-2"></i>
-</div>
-<span>Apport pour l’ingénierie et stratégie retenue</span>
-</h3>
-<p class="theme-text-light leading-relaxed mb-6">La principale contribution de ce travail à l’ingénierie réside dans la possibilité de <strong>simplifier la commande du processus</strong> à partir des données validées :</p>
-<div class="bg-green-900/20 p-8 md:p-10 rounded-xl border-green-500">
-<ul class="list-none space-y-4">
-<li class="flex items-start">
-<i class="w-5 h-5 text-green-400 mr-3 mt-1 flex-shrink-0" data-lucide="check-circle"></i>
-<div><strong class="text-green-300 block mb-1">Validation de la cadence du processus :</strong>La durée de chauffe validée ($\mathbf{3.28}$ s) est largement inférieure à la durée du cycle (15 s), ce qui confirme que la chauffe ne constitue pas un goulot d’étranglement.</div>
-</li>
-<li class="flex items-start">
-<i class="w-5 h-5 text-green-400 mr-3 mt-1 flex-shrink-0" data-lucide="check-circle"></i>
-<div><strong class="text-green-300 block mb-1">Commande simple et fiable :</strong>Nous avons mis en œuvre une stratégie robuste dans laquelle l’élément chauffant reste constamment allumé. La sécurité est assurée en limitant la température de la source ($T_{\infty} = 180\degreeC$), afin d’éviter toute dégradation du matériau.</div>
-</li>
-</ul>
-</div>
-</section>
-<!-- 8. Recommandations et Travaux Futurs -->
-<section aria-labelledby="recommendations-and-future-work" class="content-section relative z-10">
-<h3 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="recommendations-and-future-work">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="arrow-right-circle"></i>
-</div>
-<span>Recommandations et travaux futurs</span>
-</h3>
-<div class="space-y-6">
-<!-- A. Experimental Validation -->
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h4 class="font-bold text-lg theme-text-main mb-2">A. Protocole de Validation Expérimentale Proposé</h4>
-<p class="text-sm theme-text-light leading-relaxed mb-2">Il est recommandé de réaliser un essai en conditions réelles, à l’aide d’une caméra thermique à haute vitesse et de thermocouples intégrés, afin de valider $t_{\text{ANSYS}}$.</p>
-</div>
-<!-- C. Required Simulation Elements -->
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h4 class="font-bold text-lg theme-text-main mb-2">B. Étude à venir : analyse thermomécanique
-                        </h4>
-<p class="text-sm theme-text-light leading-relaxed mb-3">L’étape suivante consistera à étudier ce qui se produit pendant l’insertion physique au moyen d’une analyse thermomécanique couplée, avec un modèle de matériau viscoplastique et de grandes déformations.</p>
-</div>
-</div>
-</section>
-<!-- 9. Navigation -->
-<section aria-labelledby="section-9" class="text-center pt-8 relative z-10"><h2 class="sr-only" id="section-9">Retour au portfolio principal</h2>
-<a class="inline-flex items-center font-bold theme-text-main bg-gradient-to-r from-cyan-600 to-blue-600 py-3 px-8 rounded-full shadow-lg hover:shadow-cyan-500/30 hover:-translate-y-1 transition-all" href="index-fr.html#projects">
-<i class="w-5 h-5 mr-2" data-lucide="arrow-left"></i> Retour au portfolio principal
-                </a>
-</section>
-</article>
+        
+      </div>
+    </section>
+<section class="dc-next">
+      <div class="dc-wrap dc-section">
+        <h2>Vérifier la prédiction sur presse</h2>
+        <p>La durée de 3,28 s provient de la simulation. Une caméra infrarouge et des thermocouples intégrés permettraient de la vérifier. Un modèle thermomécanique couplé pourrait ensuite étudier la déformation lors de l’insertion.</p>
+        <div class="study-links">
+          <a class="dc-link" href="index-fr.html#projects"><i data-lucide="arrow-left" aria-hidden="true"></i> Retour au portfolio</a>
+        </div>
+      </div>
+    </section>
+
+  </article>
+  <dialog aria-label="Figure agrandie" class="dc-viewer">
+    <form method="dialog">
+      <button type="button" aria-pressed="false">Agrandir</button>
+      <button>Fermer <i data-lucide="x" aria-hidden="true"></i></button>
+    </form>
+    <div tabindex="0"></div>
+  </dialog>
 </main>
-<!-- Script to initialize Lucide icons -->
-<!-- MathJax Configuration - Corrected for better rendering -->
-<script src="js/mathjax-config.js" defer></script>
-<script id="MathJax-script" async crossorigin="anonymous" integrity="sha384-KKWa9jJ1MZvssLeOoXG6FiOAZfAgmzsIIfw8BXwI9+kYm0lPCbC6yTQPBC00F1/L" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<footer class="theme-bg-main theme-text-main py-8 border-t theme-border-main/50">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<p class="text-sm theme-text-muted">&copy; 2026 <span>Rafi Nasrallah</span> | Doctorant &amp; Ing&eacute;nieur d’&Eacute;tat — Syst&egrave;mes embarqu&eacute;s, IoT &amp; Smart BMS</p>
+<div class="mt-4 flex justify-center space-x-6">
+<a aria-label="Email" class="theme-text-muted hover:text-accent transition-colors" href="mailto:nasrollahrafi@gmail.com"><i class="w-6 h-6" data-lucide="mail"></i></a>
+<a aria-label="LinkedIn" class="inline-flex items-center gap-2 theme-text-muted hover:text-accent transition-colors" href="https://www.linkedin.com/in/nasrallah-rafi-4834862a2" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.1 20.45H3.54V9H7.1v11.45Z"/></svg><span>LinkedIn</span></a>
+</div>
+</div>
+</footer>
+
+
+
+
 
 <!-- Chatbot Dependencies -->
-<script src="js/chatbot.js" defer></script>
+<script src="js/chatbot.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "213d2f3d1c8a4830aecb46267063abd8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

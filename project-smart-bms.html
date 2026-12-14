@@ -2,8 +2,8 @@
 
 <html lang="en">
 <head>
-<script src="js/theme-config.js"></script>
-<script src="js/theme-init.js"></script>
+<script src="js/theme-config.js?v=8"></script>
+<script src="js/theme-init.js?v=8"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Smart BMS: SOC Estimation &amp; Balancing | Rafi Nasrallah</title>
@@ -17,16 +17,15 @@
 <meta content="Rafi Nasrallah Portfolio" property="og:site_name"/>
 <meta content="Smart BMS: SOC Estimation &amp; Balancing | Rafi Nasrallah" property="og:title"/>
 <meta content="Smart BMS engineering case study covering SOC estimation and active balancing with a bidirectional synchronous flyback converter for electric mobility." property="og:description"/>
-<!-- TODO: replace with dedicated BMS hero image -->
-<meta content="https://nasrallahrafi.me/assets/img/Profile_picture.jpg" property="og:image"/>
-<meta content="1254" property="og:image:width"/>
-<meta content="1254" property="og:image:height"/>
+<meta content="https://nasrallahrafi.me/assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg" property="og:image"/>
+<meta content="961" property="og:image:width"/>
+<meta content="506" property="og:image:height"/>
 <meta content="https://nasrallahrafi.me/project-smart-bms.html" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Smart BMS: SOC Estimation &amp; Balancing | Rafi Nasrallah" name="twitter:title"/>
 <meta content="Smart BMS engineering case study covering SOC estimation and active balancing with a bidirectional synchronous flyback converter for electric mobility." name="twitter:description"/>
-<meta content="https://nasrallahrafi.me/assets/img/Profile_picture.jpg" name="twitter:image"/>
+<meta content="https://nasrallahrafi.me/assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg" name="twitter:image"/>
 <meta content="@RafiNasrallah" name="twitter:creator"/>
 <meta content="@RafiNasrallah" name="twitter:site"/>
 <meta content="index, follow" name="robots"/>
@@ -62,7 +61,7 @@
         { "@type": "Thing", "name": "State-of-Charge Estimation" }
       ],
       "proficiencyLevel": "Advanced",
-      "image": "https://nasrallahrafi.me/assets/img/Profile_picture.jpg",
+      "image": "https://nasrallahrafi.me/assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg",
       "isPartOf": { "@id": "https://nasrallahrafi.me/#website" }
     }
   ]
@@ -76,258 +75,353 @@
 <script crossorigin="anonymous" defer integrity="sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt" src="https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.min.css?v=6" rel="stylesheet"/>
-<script src="js/theme.js?v=6" defer></script>
+<script src="js/theme.js?v=8" defer></script>
 <script src="js/site-shell.js" defer></script>
+<script src="js/figure-viewer.js?v=1" defer></script>
+<link rel="stylesheet" href="css/case-study.css?v=2">
+<link rel="stylesheet" href="css/portfolio.css?v=1">
+<script src="js/portfolio.js?v=2" defer></script>
+<link rel="stylesheet" href="css/smart-bms.css?v=1">
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:theme-text-main">
+<body class="portfolio-page antialiased selection:bg-cyan-500 selection:theme-text-main">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="sticky top-0 z-50 glass transition-colors duration-300">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
 <a class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-cyan-200 hover:text-cyan-300 transition-colors truncate" href="index.html#hero">Rafi Nasrallah</a>
 <nav class="hidden lg:flex space-x-6"><a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#about">About</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#experience">Experience</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#projects">Projects</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#skills">Skills</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#patents">Patents</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#dev-focus">Development</a></nav>
 <div class="flex items-center space-x-2 sm:space-x-4">
-<button aria-label="Theme" class="theme-toggle-button theme-text-main transition-colors flex items-center justify-center" id="theme-toggle-button" type="button"><i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i><span class="theme-toggle-copy">Theme</span><span class="theme-toggle-name" id="theme-toggle-name">Glass</span></button>
+<button id="theme-toggle-button" class="theme-toggle-button" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></svg>
+</button>
 <a aria-label="Afficher la version fran&ccedil;aise" class="language-toggle-button theme-text-main transition-colors flex items-center justify-center" href="project-smart-bms-fr.html" hreflang="fr" lang="fr" title="Version fran&ccedil;aise"><i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i><span class="language-toggle-current">EN</span><span aria-hidden="true" class="language-toggle-arrow">&rarr;</span><span class="language-toggle-target">FR</span></a>
-<a class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index.html#projects"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Back</span></a>
+<a aria-label="Back to portfolio" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index.html#projects"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Back</span></a>
 </div>
 </div>
 </header>
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12" id="main-content">
-<article class="smart-bms-case max-w-6xl mx-auto glass p-8 md:p-10 sm:p-8 md:p-12 rounded-2xl relative overflow-hidden">
-<div aria-hidden="true" class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-
-<section aria-labelledby="smart-bms-algorithm" class="smart-bms-hero content-section relative z-10">
-<div class="smart-bms-hero-copy">
-<span class="smart-bms-eyebrow">Smart BMS · Internship Engineering Extract</span>
-<h1 class="smart-bms-title" id="smart-bms-algorithm"><span class="smart-bms-title-line">Smart BMS</span><span class="smart-bms-title-line">Advanced State</span><span class="smart-bms-title-line">Estimation &amp;</span><span class="smart-bms-title-line">Active Balancing</span></h1>
-<p class="smart-bms-subtitle">Emove Véhicules · Battery intelligence, embedded hardware, and active energy redistribution</p>
-<p class="smart-bms-lede">A focused case study on the algorithmic and hardware engineering of a smart battery management system. The work centers on robust state-of-charge (SoC) estimation under dynamic scooter loads and an active balancing architecture based on bidirectional synchronous flyback energy transfer.</p>
-<div class="smart-bms-chip-row" role="group" aria-label="Project technologies">
-<span>BMS</span>
-<span>Active balancing</span>
-<span>Synchronous flyback</span>
-<span>STM32</span>
-<span>MATLAB/Simulink</span>
-<span>Altium Designer</span>
-</div>
-</div>
-<aside class="smart-bms-scope theme-card-bg border theme-border-main rounded-3xl p-8 md:p-10 md:p-8 shadow-2xl relative overflow-hidden" aria-label="Smart BMS engineering scope">
-    <!-- Ambient glow -->
-    <div class="absolute -top-10 -right-10 w-40 h-40 bg-cyan-500/10 blur-3xl rounded-full"></div>
-
-    <div class="mb-8 border-b theme-border-main pb-4">
-        <h2 class="text-xs font-bold theme-text-light tracking-[0.2em] uppercase">Engineering Scope</h2>
-    </div>
-
-    <div class="smart-bms-scope-list space-y-3" role="list">
-        <!-- Item 1 -->
-<div class="smart-bms-scope-item group theme-bg-main border theme-border-main rounded-xl p-4 md:p-5 flex items-center gap-4 md:gap-5 transition-all duration-300 hover:border-red-500/30 hover:theme-card-bg">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full theme-card-bg flex items-center justify-center border theme-border-main group-hover:border-red-500/50 group-hover:shadow-[0_0_12px_rgba(248,113,113,0.3)] transition-all">
-                <i class="w-4 h-4 text-red-400" data-lucide="alert-circle"></i>
-            </div>
-            <div class="flex flex-col justify-center">
-                <p class="text-[11px] font-bold theme-text-muted/70 uppercase tracking-widest mb-0.5 group-hover:text-red-300/90 transition-colors">Primary Faults</p>
-                <p class="text-[15px] theme-text-main font-medium leading-tight">Premature cut-offs &amp; severe SoC instability</p>
-            </div>
+<main id="main-content" class="dc study study-bms">
+  <article>
+    <div class="dc-hero">
+      <div class="dc-wrap dc-cover">
+        <div class="dc-opening">
+          <h1 id="smart-bms-algorithm">Smart BMS <em>Advanced State Estimation &amp; Active Balancing</em></h1>
+          <p><strong>Emove Véhicules</strong> · Battery intelligence, embedded hardware and active energy redistribution</p>
+          <p>A battery management system (BMS) was developed for electric scooters that estimates state of charge (SoC) under changing loads and balances cells through bidirectional synchronous flyback converters.</p>
+          <div class="dc-actions">
+            <a href="#validation">Compare results <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <a class="dc-link" href="#hardware">See the boards <i data-lucide="circuit-board" aria-hidden="true"></i></a>
+          </div>
         </div>
-
-        <!-- Item 2 -->
-<div class="smart-bms-scope-item group theme-bg-main border theme-border-main rounded-xl p-4 md:p-5 flex items-center gap-4 md:gap-5 transition-all duration-300 hover:theme-border-main hover:theme-card-bg">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full theme-card-bg flex items-center justify-center border theme-border-main group-hover:theme-border-main group-hover:shadow-[0_0_12px_rgba(6,182,212,0.3)] transition-all">
-                <i class="w-4 h-4 text-accent" data-lucide="cpu"></i>
-            </div>
-            <div class="flex flex-col justify-center">
-                <p class="text-[11px] font-bold theme-text-muted/70 uppercase tracking-widest mb-0.5 group-hover:text-cyan-300/90 transition-colors">Algorithmic Path</p>
-                <p class="text-[15px] theme-text-main font-medium leading-tight">ECM, UKF &amp; LSTM-based state estimation</p>
-            </div>
+        <div class="study-switch bms-model">
+          <div class="dc-options" role="group" aria-label="PCB side" hidden>
+            <button type="button" aria-pressed="true">Control</button>
+            <button type="button" aria-pressed="false">Balancing</button>
+          </div>
+          <div class="study-panel bms-power">
+            <figure>
+              <svg class="bms-depth" viewBox="0 0 961 506" aria-hidden="true">
+                <path id="plane-961" d="M217 286L831 469L922 198L450 126Z"/>
+                <use href="#plane-961" y="10"/><use href="#plane-961" y="20"/><use href="#plane-961" y="30"/><use href="#plane-961" y="40"/><use href="#plane-961" y="50"/>
+              </svg>
+              <img src="assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg" width="961" height="506" alt="Industrial 16S BMS board with the STM32 controller, protection circuitry and CAN connector" fetchpriority="high">
+            </figure>
+          </div>
+          <div class="study-panel bms-balance">
+            <figure>
+              <svg class="bms-depth" viewBox="0 0 994 487" aria-hidden="true">
+                <path id="plane-994" d="M198 203L785 397L907 146L530 82Z"/>
+                <use href="#plane-994" y="10"/><use href="#plane-994" y="20"/><use href="#plane-994" y="30"/><use href="#plane-994" y="40"/><use href="#plane-994" y="50"/>
+              </svg>
+              <img src="assets/img/Industrial%20BMS%20PCB%20Part%202.jpeg" width="994" height="487" alt="Balancing side of the 16S board with the LTC3300-1 flyback stages" decoding="async">
+            </figure>
+          </div>
         </div>
+      </div>
+      <ul class="dc-wrap bms-tools">
+        <li>BMS</li><li>Active balancing</li><li>Synchronous flyback</li><li>STM32</li><li>MATLAB/Simulink</li><li>Altium Designer</li>
+      </ul>
+    </div>
 
-        <!-- Item 3 -->
-<div class="smart-bms-scope-item group theme-bg-main border theme-border-main rounded-xl p-4 md:p-5 flex items-center gap-4 md:gap-5 transition-all duration-300 hover:border-emerald-500/30 hover:theme-card-bg">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full theme-card-bg flex items-center justify-center border theme-border-main group-hover:border-emerald-500/50 group-hover:shadow-[0_0_12px_rgba(16,185,129,0.3)] transition-all">
-                <i class="w-4 h-4 text-emerald-400" data-lucide="check-circle-2"></i>
-            </div>
-            <div class="flex flex-col justify-center">
-                <p class="text-[11px] font-bold theme-text-muted/70 uppercase tracking-widest mb-0.5 group-hover:text-emerald-300/90 transition-colors">Validation Layer</p>
-                <p class="text-[15px] theme-text-main font-medium leading-tight">MiL scenarios, then a HiL prototype</p>
-            </div>
+    <nav class="dc-wrap bms-scope" aria-labelledby="scope">
+      <h2 id="scope">Engineering scope</h2>
+      <div>
+        <a href="#problem-statement"><strong>Primary faults <i data-lucide="arrow-down-right" aria-hidden="true"></i></strong>Premature cut-offs and an unstable SoC gauge</a>
+        <a href="#engineering-workflow"><strong>Algorithmic path <i data-lucide="arrow-down-right" aria-hidden="true"></i></strong>ECM, UKF and LSTM for SoC estimation</a>
+        <a href="#validation"><strong>Validation <i data-lucide="arrow-down-right" aria-hidden="true"></i></strong>12 MiL scenarios, then a HiL prototype</a>
+        <a href="#industrial"><strong>Hardware target <i data-lucide="arrow-down-right" aria-hidden="true"></i></strong>Six-layer industrial BMS for a 16S pack</a>
+      </div>
+    </nav>
+
+    <section class="dc-wrap dc-section" id="problem-statement">
+      <div class="dc-split">
+        <div>
+          <h2>Problem statement</h2>
+          <p>Two recurring faults stood out in the Emove Véhicules electric scooter fleet.</p>
+          <h3>Premature power cut-offs</h3>
+          <p>The scooter could lose power abruptly while the dashboard still showed about <strong>20% charge</strong>.</p>
+          <h3>Severe SoC instability</h3>
+          <p>During hard acceleration, the motor drew a high current and the charge reading fell sharply and erratically. The gauge made it difficult to judge the remaining range.</p>
         </div>
-
-        <!-- Item 4 -->
-<div class="smart-bms-scope-item group theme-bg-main border theme-border-main rounded-xl p-4 md:p-5 flex items-center gap-4 md:gap-5 transition-all duration-300 hover:border-purple-500/30 hover:theme-card-bg">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full theme-card-bg flex items-center justify-center border theme-border-main group-hover:border-purple-500/50 group-hover:shadow-[0_0_12px_rgba(168,85,247,0.3)] transition-all">
-                <i class="w-4 h-4 text-purple-400" data-lucide="circuit-board"></i>
-            </div>
-            <div class="flex flex-col justify-center">
-                <p class="text-[11px] font-bold theme-text-muted/70 uppercase tracking-widest mb-0.5 group-hover:text-purple-300/90 transition-colors">Hardware Target</p>
-                <p class="text-[15px] theme-text-main font-medium leading-tight">6-layer industrial BMS architecture</p>
-            </div>
+        <div class="study-reel">
+          <figure>
+            <a class="dc-image" data-zoom href="assets/img/Causes%20Diagram.png">
+              <img src="assets/img/Causes%20Diagram.png" width="4098" height="1465" alt="Abrupt shutdown and rapid SoC drops during acceleration lead to three suspected causes, covering the cells, balancing and estimation." loading="lazy" decoding="async">
+              <i data-lucide="expand" aria-hidden="true"></i>
+            </a>
+            <figcaption>Root-cause analysis of the two fleet faults.</figcaption>
+          </figure>
         </div>
-    </div>
-
-
-</aside>
-</section>
-
-<section aria-labelledby="problem-statement" class="content-section relative z-10 mt-12">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="problem-statement"><i class="w-8 h-8 text-accent" data-lucide="alert-triangle"></i><span>Problem Statement</span></h2>
-<p class="theme-text-light leading-relaxed text-lg mb-6">Field observations of the electric scooter fleet revealed critical performance anomalies, specifically:</p>
-<div class="smart-bms-problem-grid grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main"><h2 class="font-bold theme-text-main mb-2">Premature Power Cut-offs</h2><p class="text-sm theme-text-light leading-relaxed">The vehicle would experience abrupt power loss, despite the dashboard State-of-Charge (SOC) indicator displaying approximately 20% remaining capacity.</p></div>
-<section class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main"><h3 class="font-bold theme-text-main mb-2">Severe SOC Instability</h3>
-<figure>
-<figcaption class="text-sm theme-text-light leading-relaxed">The estimated SOC exhibited rapid, erratic drops under high-current discharge profiles (e.g., strong accelerations), indicating severe instability in the fuel gauge algorithm.</figcaption>
-</figure>
-</section>
-</div>
-</section>
-
-<section aria-labelledby="probable-causes" class="content-section relative z-10 mt-12">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="probable-causes"><i class="w-8 h-8 text-accent" data-lucide="search"></i><span>Probable Causes</span></h2>
-<p class="theme-text-light leading-relaxed text-lg mb-6">A root-cause analysis identified three primary factors contributing to these failures:</p>
-
-<div class="mb-8 p-4 theme-card-bg rounded-xl border theme-border-main flex justify-center">
-    <img src="assets/img/Causes%20Diagram.png" alt="Root-cause diagram linking premature shutdown at 20% SoC and energy-gauge instability to hardware, software, and process factors on the electric scooter BMS" class="rounded-lg shadow-md max-w-md md:max-w-xl lg:max-w-2xl h-auto" width="4098" height="1465" loading="lazy" decoding="async">
-</div>
-
-<div class="smart-bms-cause-grid grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main opacity-70"><h3 class="font-bold theme-text-main mb-2">1. Cell Heterogeneity</h3><p class="text-sm theme-text-light leading-relaxed">Inherent variations in cell capacity and internal resistance, resulting in the weakest series element prematurely constraining the entire battery pack.</p></div>
-<section class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main opacity-70"><h3 class="font-bold theme-text-main mb-2">2. Insufficient Balancing Capability</h3>
-<figure>
-<figcaption class="text-sm theme-text-light leading-relaxed">Traditional passive balancing mechanisms proving inadequate to compensate for significant capacity drift over time.</figcaption>
-</figure>
-</section>
-<div class="bg-cyan-900/30 p-8 md:p-10 rounded-xl border border-cyan-500/50 relative overflow-hidden">
-<div class="absolute top-0 right-0 w-16 h-16 bg-cyan-400/20 blur-xl rounded-full"></div>
-<h3 class="font-bold text-cyan-300 mb-2">3. Non-Robust SOC Estimation</h3><p class="text-sm theme-text-main leading-relaxed">The baseline estimation algorithm failing to dynamically and accurately track the true State-of-Charge under transient load conditions.</p>
-</div>
-</div>
-<div class="smart-bms-scope-callout bg-gradient-to-r from-cyan-900/40 to-slate-800/20 border-l-4 border-cyan-500 p-8 md:p-10 rounded-r-xl shadow-lg flex items-start gap-4">
-    <div class="flex-shrink-0 mt-1 p-2 bg-cyan-900/50 rounded-lg border border-cyan-500/30">
-        <i class="w-6 h-6 text-accent" data-lucide="target"></i>
-    </div>
-    <div class="flex-1">
-        <h3 class="text-lg font-bold text-cyan-300 mb-2 uppercase tracking-wide text-sm">Project Scope</h3>
-        <p class="text-cyan-50 leading-relaxed">
-            The ensuing engineering work focuses specifically on mitigating <strong class="theme-text-main font-bold border-b border-cyan-500/50 pb-0.5">Cause #3 (Non-Robust SOC Estimation)</strong>, while simultaneously integrating a high-performance active balancing architecture to address cell heterogeneity.
-        </p>
-    </div>
-</div>
-</section>
-
-<section aria-labelledby="engineering-workflow" class="content-section relative z-10 mt-12">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="engineering-workflow"><i class="w-8 h-8 text-accent" data-lucide="git-merge"></i><span>Engineering Workflow</span></h2>
-
-<div class="smart-bms-workflow">
-    <!-- Step 1 -->
-    <div class="smart-bms-step">
-        <div class="smart-bms-step-index">1</div>
-        <div class="smart-bms-step-body">
-            <h3 class="text-xl font-bold theme-text-main mb-2">Modeling &amp; Algorithm Development</h3>
-            <p class="theme-text-light leading-relaxed text-sm">The engineering cycle began with a high-fidelity virtual battery model (digital twin). The SoC estimator combines an equivalent circuit model (ECM), an unscented Kalman filter (UKF), and a long short-term memory (LSTM) residual observer. This model supported algorithm design and closed-loop testing in MATLAB/Simulink before hardware constraints were introduced.</p>
+      </div>
+      <div class="bms-causes">
+        <div>
+          <h3>Probable causes</h3>
+          <ol>
+            <li><strong>Cell heterogeneity</strong> Capacity and internal resistance vary from cell to cell. In a series pack, the weakest cell can reach its discharge limit while the others still hold energy.</li>
+            <li><strong>Insufficient balancing</strong> As capacity differences grew over time, passive balancing could no longer compensate for the drift.</li>
+            <li><strong>Unreliable SoC estimation</strong> The original algorithm struggled to track the actual charge when the load changed suddenly.</li>
+          </ol>
         </div>
-    </div>
+        <div>
+          <h3>Project scope</h3>
+          <p>The work focused on the third cause by rebuilding the SoC estimator. In parallel, an active balancing stage was designed to move energy between the cells and the pack, reducing the impact of cell differences on usable capacity.</p>
+        </div>
+      </div>
+    </section>
 
-    <div class="my-10 flex justify-center w-full">
-        <img src="assets/img/Algorithm%20Workflow.png?v=5" alt="Hybrid state-of-charge (SoC) estimation algorithm workflow: equivalent circuit model (ECM) with three resistors and three capacitors (3RC), unscented Kalman filter (UKF), and long short-term memory (LSTM) residual observer feeding a finite-state machine (FSM) safety supervisor" class="rounded-lg shadow-lg w-full h-auto border theme-border-main" width="8045" height="1206" loading="lazy" decoding="async">
-    </div>
+    <section id="engineering-workflow">
+      <div class="dc-band">
+        <div class="dc-wrap dc-section">
+          <h2>Engineering workflow</h2>
+          <h3 class="bms-step"><span>1</span> Modeling &amp; algorithm development</h3>
+          <div class="bms-columns">
+            <p>A digital twin of the battery was built in MATLAB/Simulink to test the estimator in a closed loop before moving to hardware. An equivalent circuit model (ECM) with three resistor-capacitor branches (3RC) predicts how the terminal voltage responds to load.</p>
+            <p>An unscented Kalman filter (UKF) combines the prediction with battery measurements to estimate SoC. A long short-term memory (LSTM) network learns the residual error. A finite-state machine (FSM) checks the corrected estimate and sets safety limits.</p>
+          </div>
+          <div class="study-reel">
+            <figure>
+            <a class="dc-image" data-zoom href="assets/img/Algorithm%20Workflow.png?v=5">
+              <img src="assets/img/Algorithm%20Workflow.png?v=5" width="8045" height="1206" alt="Current, voltage and temperature feed the 3RC ECM and UKF. The LSTM corrects the estimated SoC before the FSM supervisor validates it and feeds it back to the model." loading="lazy" decoding="async">
+              <i data-lucide="expand" aria-hidden="true"></i>
+            </a>
+            <figcaption>Closed-loop SoC estimation, residual correction and safety supervision.</figcaption>
+          </figure>
+          </div>
+        </div>
+      </div>
 
-    <!-- Step 2 -->
-    <div class="smart-bms-step">
-        <div class="smart-bms-step-index">2</div>
-        <div class="smart-bms-step-body smart-bms-step-body-wide">
-            <h3 class="text-xl font-bold theme-text-main mb-2">Validation by Simulation</h3>
-            <p class="theme-text-light leading-relaxed text-sm mb-6">To guarantee algorithmic robustness under diverse and highly dynamic load profiles, a comprehensive suite of <strong class="text-cyan-300">12 rigorous test scenarios</strong> was executed via Model-in-the-Loop (MiL) simulation. Three critical scenarios are detailed below:</p>
-
-            <div class="smart-bms-scenarios">
-                <!-- Scenario A -->
-                <div class="smart-bms-scenario-card">
-                    <h4 class="text-lg font-bold theme-text-main mb-3 text-cyan-300">Scenario A: Nominal Dynamic Profile</h4>
-                    <p class="text-sm theme-text-light leading-relaxed mb-4">This scenario evaluates the estimator's response under a nominal yet highly dynamic current profile. The results confirm exceptional estimation stability under heavy dynamic loads, achieving a Root Mean Square Error (RMSE) of just <strong class="theme-text-main">0.23%</strong> and a final estimation error of <strong class="theme-text-main">0.61%</strong>.</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <img src="assets/img/Fig_A1_current.png" alt="Scenario A test current profile used to validate the ECM 3RC + UKF + LSTM SOC estimator against real battery data" class="rounded-lg border theme-border-main shadow-md" width="1399" height="843" loading="lazy" decoding="async">
-                        <img src="assets/img/Fig_A2_soc.png" alt="Scenario A: UKF+LSTM-estimated State of Charge versus real measured SOC over the test cycle" class="rounded-lg border theme-border-main shadow-md" width="1399" height="843" loading="lazy" decoding="async">
-                    </div>
+      <section class="dc-wrap dc-section" id="validation">
+        <h3 class="bms-step"><span>2</span> Validation by simulation</h3>
+        <p>Twelve model-in-the-loop (MiL) scenarios were run in Simulink. These three compare the root mean square error (RMSE) over each cycle with the final SoC error. Both bars use the same 0–1.5% scale.</p>
+        <div class="study-switch bms-tests">
+          <div class="dc-options" role="group" aria-label="Simulation scenario" hidden>
+            <button type="button" aria-pressed="true">A · Nominal</button>
+            <button type="button" aria-pressed="false">B · Aging</button>
+            <button type="button" aria-pressed="false">C · Sensor bias</button>
+          </div>
+          <div class="study-panel">
+            <div class="bms-columns">
+              <div>
+                <h4>A · Nominal dynamic profile</h4>
+                <p>Repeated changes in current reproduce the load swings of a scooter ride. The estimate stays close to the reference SoC throughout the cycle.</p>
+              </div>
+              <figure class="study-chart">
+                <div class="study-bar">
+                  <p>RMSE <strong>0.23%</strong></p>
+                  <div><span style="--fraction:0.15333"></span></div>
                 </div>
-
-                <!-- Scenario B -->
-                <div class="smart-bms-scenario-card">
-                    <h4 class="text-lg font-bold theme-text-main mb-3 text-cyan-300">Scenario B: Battery Aging (80% state of health (SoH))</h4>
-                    <p class="text-sm theme-text-light leading-relaxed mb-4">This scenario assesses algorithmic robustness against battery degradation, specifically simulating a State-of-Health (SOH) of 80%. The estimated SOC accurately tracks the true SOC despite the reduced available capacity. Demonstrating a root-mean-square error (RMSE) of <strong class="theme-text-main">0.89%</strong> and a final error of <strong class="theme-text-main">1.33%</strong>, this scenario validates the architecture's capability to maintain a highly reliable estimation in the presence of moderate capacity fade.</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <img src="assets/img/Fig_B1_soc.png" alt="Scenario B: UKF+LSTM-estimated State of Charge versus real measured SOC over the test cycle" class="rounded-lg border theme-border-main shadow-md" width="1399" height="843" loading="lazy" decoding="async">
-                        <img src="assets/img/Fig_B2_error.png" alt="Scenario B SOC estimation error over time for the hybrid ECM 3RC + UKF + LSTM observer" class="rounded-lg border theme-border-main shadow-md" width="1399" height="843" loading="lazy" decoding="async">
-                    </div>
+                <div class="study-bar">
+                  <p>Final SoC error <strong>0.61%</strong></p>
+                  <div><span style="--fraction:0.40667"></span></div>
                 </div>
-
-                <!-- Scenario C -->
-                <div class="smart-bms-scenario-card">
-                    <h4 class="text-lg font-bold theme-text-main mb-3 text-cyan-300">Scenario C: Sensor Bias and Measurement Noise</h4>
-                    <p class="text-sm theme-text-light leading-relaxed mb-4">To evaluate sensitivity to measurement inaccuracies, realistic sensor biases were introduced to the voltage and current readings. Despite these perturbations, the UKF-LSTM fusion, governed by the supervisory logic, successfully mitigated the impact of sensor uncertainty. The system maintained tight tracking with an RMSE of <strong class="theme-text-main">0.49%</strong> and a final error of only <strong class="theme-text-main">0.25%</strong>.</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <img src="assets/img/Fig_C1_soc.png" alt="Scenario C: UKF+LSTM-estimated State of Charge versus real measured SOC over the test cycle" class="rounded-lg border theme-border-main shadow-md" width="1399" height="843" loading="lazy" decoding="async">
-                        <img src="assets/img/Fig_C3_voltage.png" alt="Scenario C measured versus real terminal voltage used to validate the battery digital twin" class="rounded-lg border theme-border-main shadow-md" width="1399" height="843" loading="lazy" decoding="async">
-                    </div>
+              </figure>
+            </div>
+            <div class="bms-plots">
+              <figure>
+                <a class="dc-image" data-zoom href="assets/img/Fig_A1_current.png">
+                  <img src="assets/img/Fig_A1_current.png" width="1399" height="843" alt="Scenario A — Current profile over the nominal cycle" loading="lazy" decoding="async">
+                  <i data-lucide="expand" aria-hidden="true"></i>
+                </a>
+                <figcaption>Current profile over the nominal cycle.</figcaption>
+              </figure>
+              <figure>
+                <a class="dc-image" data-zoom href="assets/img/Fig_A2_soc.png">
+                  <img src="assets/img/Fig_A2_soc.png" width="1399" height="843" alt="Scenario A — UKF–LSTM estimate against the reference SoC" loading="lazy" decoding="async">
+                  <i data-lucide="expand" aria-hidden="true"></i>
+                </a>
+                <figcaption>UKF–LSTM estimate against the reference SoC.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="study-panel">
+            <div class="bms-columns">
+              <div>
+                <h4>B · Battery aging at 80% state of health (SoH)</h4>
+                <p>Reducing the simulated capacity to 80% of its original value tests how the observer handles aging. The estimate still tracks the reference, with the largest error of these three tests.</p>
+              </div>
+              <figure class="study-chart">
+                <div class="study-bar">
+                  <p>RMSE <strong>0.89%</strong></p>
+                  <div><span style="--fraction:0.59333"></span></div>
                 </div>
+                <div class="study-bar">
+                  <p>Final SoC error <strong>1.33%</strong></p>
+                  <div><span style="--fraction:0.88667"></span></div>
+                </div>
+              </figure>
             </div>
-        </div>
-    </div>
-
-    <!-- Step 3 -->
-    <div class="smart-bms-step">
-        <div class="smart-bms-step-index">3</div>
-        <div class="smart-bms-step-body">
-            <h3 class="text-xl font-bold theme-text-main mb-2">Hardware Prototyping</h3>
-            <p class="theme-text-light leading-relaxed text-sm mb-4">Upon achieving successful simulation metrics, the algorithmic pipeline was ported to a simplified Hardware-in-the-Loop (HiL) prototype for empirical validation. This setup featured a custom Analog Front-End (AFE) for precise acquisition of cell voltages (via precision resistive dividers), pack current (via a 0.22Ω shunt), and temperatures (via negative temperature coefficient (NTC) thermistors).</p>
-            <p class="theme-text-light leading-relaxed text-sm mb-4">Crucially, this phase validated the power-protection architecture: a high-side double-switch topology using P-channel metal-oxide-semiconductor field-effect transistors (MOSFETs; IRF5210), safely driven by a 2N3904 NPN transistor level-shifting stage connected to the microcontroller.</p>
-            <div class="smart-bms-image-frame smart-bms-prototype-frame">
-                <img src="assets/img/Prototype_PCB.jpeg" alt="STM32-based 16S Smart BMS prototype printed circuit board (PCB) with LTC3300-1 active balancing circuitry" class="smart-bms-prototype-img rounded-xl border theme-border-main shadow-lg" width="991" height="536" loading="lazy" decoding="async">
+            <div class="bms-plots">
+              <figure>
+                <a class="dc-image" data-zoom href="assets/img/Fig_B1_soc.png">
+                  <img src="assets/img/Fig_B1_soc.png" width="1399" height="843" alt="Scenario B — UKF–LSTM estimate against the reference SoC" loading="lazy" decoding="async">
+                  <i data-lucide="expand" aria-hidden="true"></i>
+                </a>
+                <figcaption>UKF–LSTM estimate against the reference SoC.</figcaption>
+              </figure>
+              <figure>
+                <a class="dc-image" data-zoom href="assets/img/Fig_B2_error.png">
+                  <img src="assets/img/Fig_B2_error.png" width="1399" height="843" alt="Scenario B — SoC estimation error over the aging test" loading="lazy" decoding="async">
+                  <i data-lucide="expand" aria-hidden="true"></i>
+                </a>
+                <figcaption>SoC estimation error over the aging test.</figcaption>
+              </figure>
             </div>
-        </div>
-    </div>
-
-    <!-- Step 4 -->
-    <div class="smart-bms-step">
-        <div class="smart-bms-step-index">4</div>
-        <div class="smart-bms-step-body">
-            <h3 class="text-xl font-bold theme-text-main mb-2">Industrial Hardware Architecture</h3>
-            <p class="theme-text-light leading-relaxed text-sm mb-4">The validated prototype was subsequently transitioned into a comprehensive six-layer printed circuit board (PCB) layout using Altium Designer. The architecture centers around a high-performance <strong class="theme-text-main">STM32H743VIT6</strong> microcontroller, leveraging its floating-point unit (FPU), direct memory access (DMA), and dual clocks (32.768 kHz / 25 MHz) to guarantee real-time execution of the ECM, UKF, and LSTM networks.</p>
-            <p class="theme-text-light leading-relaxed text-sm mb-4">The board integrates a <strong class="theme-text-main">BQ76952PFBR</strong> analog front end for primary autonomous hardware protection, and an <strong class="theme-text-main">LTC3300-1</strong> active balancing controller to enable bidirectional energy transfer. Strict electromagnetic compatibility (EMC) and signal-integrity constraints were applied, including galvanic isolation (TME 0505S) and a dedicated Controller Area Network (CAN) bus interface for vehicle integration.</p>
-            <div class="smart-bms-pcb-grid">
-                <figure class="smart-bms-figure">
-                    <img src="assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg" alt="Industrial 16S BMS PCB — power and control side, STM32 architecture with EMC protections" class="rounded-xl border theme-border-main shadow-lg" width="961" height="506" loading="lazy" decoding="async">
-                    <figcaption>Industrial BMS PCB — acquisition, protection, and control architecture.</figcaption>
-                </figure>
-                <figure class="smart-bms-figure">
-                    <img src="assets/img/Industrial%20BMS%20PCB%20Part%202.jpeg" alt="Industrial 16S BMS PCB — LTC3300-1 active balancing side" class="rounded-xl border theme-border-main shadow-lg" width="994" height="487" loading="lazy" decoding="async">
-                    <figcaption>Active balancing stage — bidirectional energy transfer layout.</figcaption>
-                </figure>
+          </div>
+          <div class="study-panel">
+            <div class="bms-columns">
+              <div>
+                <h4>C · Sensor bias and measurement noise</h4>
+                <p>Bias and noise were added to the voltage and current readings. With the supervisor checking the UKF–LSTM correction, the estimated SoC stayed close to the reference despite the distorted inputs.</p>
+              </div>
+              <figure class="study-chart">
+                <div class="study-bar">
+                  <p>RMSE <strong>0.49%</strong></p>
+                  <div><span style="--fraction:0.32667"></span></div>
+                </div>
+                <div class="study-bar">
+                  <p>Final SoC error <strong>0.25%</strong></p>
+                  <div><span style="--fraction:0.16667"></span></div>
+                </div>
+              </figure>
             </div>
+            <div class="bms-plots">
+              <figure>
+                <a class="dc-image" data-zoom href="assets/img/Fig_C1_soc.png">
+                  <img src="assets/img/Fig_C1_soc.png" width="1399" height="843" alt="Scenario C — UKF–LSTM estimate against the reference SoC" loading="lazy" decoding="async">
+                  <i data-lucide="expand" aria-hidden="true"></i>
+                </a>
+                <figcaption>UKF–LSTM estimate against the reference SoC.</figcaption>
+              </figure>
+              <figure>
+                <a class="dc-image" data-zoom href="assets/img/Fig_C3_voltage.png">
+                  <img src="assets/img/Fig_C3_voltage.png" width="1399" height="843" alt="Scenario C — Measured and reference terminal voltage" loading="lazy" decoding="async">
+                  <i data-lucide="expand" aria-hidden="true"></i>
+                </a>
+                <figcaption>Measured and reference terminal voltage.</figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <!-- Step 5 -->
-    <div class="smart-bms-step">
-        <div class="smart-bms-step-index">5</div>
-        <div class="smart-bms-step-body">
-            <h3 class="text-xl font-bold theme-text-main mb-2">Conclusion &amp; Future Work</h3>
-            <p class="theme-text-light leading-relaxed text-sm">The proposed intelligent BMS architecture successfully mitigates premature power cut-offs and maximizes the extraction of usable energy. Future engineering directives involve comprehensive real-time validation on full-scale lithium iron phosphate (LFP) packs under actual vehicle operating conditions to certify the system for mass production.</p>
+      <section class="dc-band" id="hardware">
+        <div class="dc-wrap dc-section dc-split">
+          <div>
+            <h3 class="bms-step"><span>3</span> Hardware prototyping</h3>
+            <p>The estimator was ported to a simplified hardware-in-the-loop (HiL) prototype. Its custom analog front end (AFE) measured cell voltages through precision resistor dividers, pack current through a 0.22 Ω shunt and temperature through negative temperature coefficient (NTC) thermistors.</p>
+            <p>The bench test validated the high-side protection switch. A 2N3904 NPN transistor shifted the microcontroller’s logic level to drive two IRF5210 P-channel MOSFETs.</p>
+          </div>
+          <div class="study-reel">
+            <figure>
+              <a class="dc-image" data-zoom href="assets/img/Prototype_PCB.jpeg">
+                <img src="assets/img/Prototype_PCB.jpeg" width="991" height="536" alt="Prototype PCB with cell holders, voltage dividers, shunt and microcontroller module" loading="lazy" decoding="async">
+                <i data-lucide="expand" aria-hidden="true"></i>
+              </a>
+              <figcaption>HiL prototype for sensing and power protection tests.</figcaption>
+            </figure>
+          </div>
         </div>
-    </div>
-</div>
-</section>
+      </section>
 
-<section aria-labelledby="interested-in-this-project" class="text-center pt-10 mt-12 border-t theme-border-main/50 relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-4" id="interested-in-this-project">Interested in this project?</h2>
-<p class="theme-text-light leading-relaxed max-w-2xl mx-auto mb-8">Connect on LinkedIn or contact me to discuss battery modeling, embedded systems, and electric mobility engineering.</p>
-<div class="flex flex-wrap justify-center gap-4">
-<a class="hero-button hero-button-linkedin" href="https://www.linkedin.com/in/nasrallah-rafi-4834862a2" rel="noopener noreferrer" target="_blank">View LinkedIn<i class="w-4 h-4 opacity-80" data-lucide="arrow-up-right"></i></a>
-<a class="hero-button hero-button-primary" href="mailto:nasrollahrafi@gmail.com"><i class="w-4 h-4" data-lucide="mail"></i>Contact Me</a>
-</div>
-</section>
-</article>
+      <section class="dc-wrap dc-section" id="industrial">
+        <h3 class="bms-step"><span>4</span> Industrial hardware architecture</h3>
+        <p>The industrial 16S BMS was laid out as a six-layer printed circuit board in Altium Designer. Its two faces separate the acquisition and control circuitry from the active balancing stage.</p>
+        <div class="bms-boards">
+          <div>
+            <figure>
+              <a class="dc-image" data-zoom href="assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg">
+                <img src="assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg" width="961" height="506" alt="Industrial 16S BMS board with the STM32 controller, protection circuitry and CAN connector" loading="lazy" decoding="async">
+                <i data-lucide="expand" aria-hidden="true"></i>
+              </a>
+              <figcaption>Industrial 16S BMS PCB. Acquisition, protection and control.</figcaption>
+            </figure>
+            <h4>Real-time control and protection</h4>
+            <p>The STM32H743VIT6 runs the ECM, UKF and LSTM using its floating-point unit (FPU), direct memory access (DMA) and two clocks at 32.768 kHz and 25 MHz. The BQ76952PFBR analog front end provides autonomous hardware protection.</p>
+            <p>Signal integrity and electromagnetic compatibility (EMC) guided the layout. The board includes TME 0505S galvanic isolation and a dedicated Controller Area Network (CAN) interface for the scooter.</p>
+          </div>
+          <div>
+            <figure>
+              <a class="dc-image" data-zoom href="assets/img/Industrial%20BMS%20PCB%20Part%202.jpeg">
+                <img src="assets/img/Industrial%20BMS%20PCB%20Part%202.jpeg" width="994" height="487" alt="Balancing side of the 16S board with the LTC3300-1 flyback stages" loading="lazy" decoding="async">
+                <i data-lucide="expand" aria-hidden="true"></i>
+              </a>
+              <figcaption>Active balancing stage. Bidirectional energy transfer layout.</figcaption>
+            </figure>
+            <h4>Bidirectional energy transfer</h4>
+            <p>The LTC3300-1 controls the synchronous flyback stages. Each stage can move energy in either direction between a cell and the stack. This lets the pack use energy that would otherwise remain in the stronger cells at cut-off.</p>
+          </div>
+        </div>
+        <div class="bms-flow">
+          <div class="study-switch">
+            <h4>How active balancing works</h4>
+            <div class="dc-options" role="group" aria-label="Energy transfer direction" hidden>
+              <button type="button" aria-pressed="true">Cell to stack</button>
+              <button type="button" aria-pressed="false">Stack to cell</button>
+            </div>
+            <div class="study-panel"><p>A stronger cell supplies the flyback stage. The transformer stores energy during one switching interval and releases it to the stack during the next.</p></div>
+            <div class="study-panel"><p>The stack supplies the flyback stage. The transformer then releases energy to the weaker cell, helping it stay above its discharge limit for longer.</p></div>
+          </div>
+          <figure class="study-chart">
+            <svg viewBox="0 0 480 118" aria-hidden="true">
+              <g>
+                <rect x="32" y="26" width="44" height="72" rx="5"/>
+                <path d="M46 26V19H62V26M45 44H63M54 35V53M45 82H63"/>
+                <path d="M200 15v8a9 9 0 0 1 0 18a9 9 0 0 1 0 18a9 9 0 0 1 0 18a9 9 0 0 1 0 18v8M230 16v86M240 16v86M270 15v8a9 9 0 0 0 0 18a9 9 0 0 0 0 18a9 9 0 0 0 0 18a9 9 0 0 0 0 18v8"/>
+                <rect x="385" y="25" width="80" height="70" rx="5"/>
+                <path d="M405 25V95M425 25V95M445 25V95M395 25V19M415 25V19M435 25V19M455 25V19"/>
+              </g>
+              <g class="bms-direction">
+                <path d="M92 59H180M289 59H369"/>
+                <path class="bms-arrows" d="M168 49L180 59L168 69M357 49L369 59L357 69"/>
+                <path class="bms-pulse" pathLength="1" d="M92 59H180"/>
+                <path class="bms-pulse" pathLength="1" d="M289 59H369"/>
+              </g>
+            </svg>
+            <figcaption><span>Cell</span><span>Flyback</span><span>16S stack</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="dc-next">
+        <div class="dc-wrap dc-section">
+          <h3 class="bms-step"><span>5</span> Conclusion &amp; future work</h3>
+          <p>Across the three simulations shown here, SoC RMSE stayed below 1%, even at 80% state of health. More reliable charge estimates should make the gauge easier to trust, while active balancing aims to make more of the pack’s energy available before cut-off.</p>
+          <p>The next step is to test both functions together in real time on full-scale lithium iron phosphate (LFP) packs. Scooter trials will measure usable energy and check for early cut-offs before production qualification.</p>
+          <div class="study-links"><a class="dc-link" href="https://www.linkedin.com/in/nasrallah-rafi-4834862a2">View LinkedIn <i data-lucide="arrow-up-right" aria-hidden="true"></i></a><a class="dc-link" href="mailto:nasrollahrafi@gmail.com">Contact Me <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          <a class="dc-link" href="index.html#projects"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+        </div>
+        </div>
+      </section>
+    </section>
+  </article>
+  <dialog aria-label="Enlarged figure" class="dc-viewer">
+    <form method="dialog">
+      <button type="button" aria-pressed="false">Zoom</button>
+      <button>Close <i data-lucide="x" aria-hidden="true"></i></button>
+    </form>
+    <div tabindex="0"></div>
+  </dialog>
 </main>
-<footer class="theme-bg-main theme-text-main py-8 mt-16 border-t theme-border-main/50">
+<footer class="theme-bg-main theme-text-main py-8 border-t theme-border-main/50">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
 <p class="text-sm theme-text-muted">&copy; 2026 <span>Rafi Nasrallah</span> | PhD Researcher &amp; Electrical Engineer — Embedded Systems, IoT &amp; Smart BMS</p>
 <div class="mt-4 flex justify-center space-x-6">
@@ -337,7 +431,7 @@
 </div>
 </footer>
 <!-- Chatbot Dependencies -->
-<script src="js/chatbot.js" defer></script>
+<script src="js/chatbot.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "213d2f3d1c8a4830aecb46267063abd8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

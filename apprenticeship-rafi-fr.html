@@ -2,8 +2,8 @@
 
 <html lang="fr">
 <head>
-<script src="js/theme-config.js?v=7"></script>
-<script src="js/theme-init.js"></script>
+<script src="js/theme-config.js?v=8"></script>
+<script src="js/theme-init.js?v=8"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Rafi Nasrallah | Apprentissage en CNC et robotique</title>
@@ -52,187 +52,136 @@
 <script crossorigin="anonymous" defer integrity="sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt" src="https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.min.css?v=9" rel="stylesheet"/>
-<script src="js/theme.js?v=7" defer></script>
+<script src="js/theme.js?v=8" defer></script>
 <script src="js/site-shell.js" defer></script>
+<script src="js/figure-viewer.js?v=1" defer></script>
+<link rel="stylesheet" href="css/case-study.css?v=2">
+<link rel="stylesheet" href="css/portfolio.css?v=1">
+<script src="js/portfolio.js?v=2" defer></script>
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:theme-text-main">
+<body class="portfolio-page antialiased selection:bg-cyan-500 selection:theme-text-main">
 <!-- Header -->
+<a href="#main-content" class="skip-link">Aller au contenu</a>
 <header class="sticky top-0 z-50 glass transition-colors duration-300">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
 <a class="text-2xl font-bold text-accent hover:text-cyan-300 transition-colors truncate" href="index-fr.html#hero">Rafi Nasrallah</a>
-<nav class="hidden lg:flex space-x-6"><a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#about">Profil</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#experience">Parcours</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#projects">Projets</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#skills">Comp&eacute;tences</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#patents">Brevet</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#dev-focus">D&eacute;veloppement</a></nav>
+<nav class="hidden lg:flex space-x-6"><a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#about">Profil</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#work-experience">Parcours</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#projects">Projets</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#skills">Comp&eacute;tences</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#patents">Brevet</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index-fr.html#dev-focus">D&eacute;veloppement</a></nav>
 <div class="flex items-center space-x-2 sm:space-x-4">
-<button aria-label="Th&egrave;me" class="theme-toggle-button theme-text-main transition-colors flex items-center justify-center" id="theme-toggle-button" type="button"><i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i><span class="theme-toggle-copy">Th&egrave;me</span><span class="theme-toggle-name" id="theme-toggle-name">Classique</span></button>
+<button id="theme-toggle-button" class="theme-toggle-button" type="button" role="switch" aria-checked="false" aria-label="Mode sombre">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></svg>
+</button>
 <a aria-label="Voir la version anglaise" class="language-toggle-button theme-text-main transition-colors flex items-center justify-center" href="apprenticeship-rafi.html" hreflang="en" lang="en" title="Version anglaise"><i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i><span class="language-toggle-current">FR</span><span aria-hidden="true" class="language-toggle-arrow">&rarr;</span><span class="language-toggle-target">EN</span></a>
-<a aria-label="Retour au parcours" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index-fr.html#experience"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Retour</span></a>
+<a aria-label="Retour au parcours" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index-fr.html#work-experience"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Retour</span></a>
 </div>
 </div>
 </header>
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- Main Content Card -->
-<article class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-2xl relative overflow-hidden">
-<!-- Retourground Blob -->
-<div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none">
+<main id="main-content" class="dc study study-rafi">
+  <article>
+    <div class="dc-hero">
+      <div class="dc-wrap dc-cover">
+        <div class="dc-opening">
+          <h1 id="rafi-robotiques-et-machineries">Maintenance CNC <em>et robotique</em></h1>
+          <p>Trois ans chez Rafi Robotiques et Machineries, de 2020 à 2023. Chaque intervention commençait par la même question. Pourquoi la machine s’est-elle arrêtée ?</p>
+          <div class="dc-actions">
+            <a href="#industrial-interventions">Voir les interventions <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <a class="dc-link" href="#robotics">Robots de soudage <i data-lucide="move-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <figure><img src="assets/img/5_Axis_Industrial_Welding_Robot_Testing_Phase_1.jfif" width="1280" height="576" alt="Essai de soudage à l’atelier"></figure>
+      </div>
+    </div>
+
+    <section class="study-block " id="industrial-interventions">
+      <div class="dc-wrap dc-section dc-split">
+        <div class="study-copy">
+          <h2>Refaire un pignon en bronze</h2>
+          <p><strong>Sharmaann</strong></p>
+<p>Diagnostic de l&#x27;usure des pignons de vis sans fin, soutien au démontage, aide à la fabrication de pièces de rechange sur mesure en bronze et participation au réassemblage de précision pour restaurer la fiabilité de la machine.</p>
+<p>Diagnostics mécaniques, fabrication de composants sur mesure, contrôle des tolérances, assemblage de précision.</p>
+        </div>
+        <div class="study-reel" role="group" aria-label="Images du projet">
+    <figure><a class="dc-image" data-zoom href="assets/img/Repair_of_boring_machine.jfif"><img src="assets/img/Repair_of_boring_machine.jfif" width="800" height="800" alt="Aléseuse horizontale Scharmann réparée dans l’atelier." loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Réparation de l&#x27;aléseuse horizontale après intervention mécanique.</figcaption></figure>
 </div>
-<!-- Title & Metadata -->
-<section aria-labelledby="rafi-robotiques-et-machineries" class="content-section text-center relative z-10">
-<span class="text-xs font-bold theme-text-main bg-cyan-600/80 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block shadow-lg shadow-cyan-500/20">Apprentissage</span>
-<h1 class="text-3xl md:text-5xl font-extrabold theme-text-main mb-4 leading-tight" id="rafi-robotiques-et-machineries">
-                    Rafi Robotiques et Machineries
-                </h1>
-<p class="text-lg theme-text-light leading-relaxed max-w-3xl mx-auto mb-6">
-                    Apprentissage en atelier de trois ans couvrant la réparation de machines à commande numérique par ordinateur (CNC), la restauration de machines industrielles, les systèmes de soudage robotisé 5 axes et le dépannage de production basé sur des automates programmables industriels (API).
-                </p>
-<p class="text-base font-medium text-cyan-200 mb-8">
-                    2020 - 2023 | Réparation mécanique, usinage CNC, robotique, automatisation
-                </p>
-<div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-left">
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Durée</p>
-<p class="text-xl font-extrabold theme-text-main">3 ans</p>
-<p class="text-sm theme-text-muted mt-2">Immersion industrielle de longue durée.</p>
+        
+      </div>
+    </section>
+
+    <section class="study-block dc-band " id="robotics">
+      <div class="dc-wrap dc-section dc-split">
+        <div class="study-copy">
+          <h2>Deux robots de soudage pour Armasteel</h2>
+          <p><strong>5 axes · course de 16 m</strong></p>
+<p>Contribution à la construction de deux robots de soudage 5 axes intégrant un déplacement étendu, un suivi de trajectoire par capteur infrarouge et un ajustement de la vitesse de mouvement en fonction de l&#x27;angle de soudure.</p>
+<p>Modélisation par conception assistée par ordinateur (CAO), assemblage mécanique, intégration de capteurs, cinématique robotique et procédés de fabrication.</p>
+        </div>
+        <div class="study-reel" role="group" aria-label="Images du projet">
+    <figure><a class="dc-image" data-zoom href="assets/img/5_Axis_Industrial_Welding_Robot_Testing_Phase.jfif"><img src="assets/img/5_Axis_Industrial_Welding_Robot_Testing_Phase.jfif" width="800" height="600" alt="Robot de soudage industriel à 5 axes en phase d’essai." loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Essai du robot de soudage à 5 axes.</figcaption></figure>
 </div>
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Pile CNC</p>
-<p class="text-xl font-extrabold theme-text-main">840D / 611</p>
-<p class="text-sm theme-text-muted mt-2">Siemens Sinumerik et Simodrive.</p>
+        
+      </div>
+    </section>
+
+    <section class="study-block " id="cnc">
+      <div class="dc-wrap dc-section dc-split">
+        <div class="study-copy">
+          <h2>Quand l’axe Z se bloque</h2>
+          <p><strong>Geminis · Longofer</strong></p>
+<p>Soutien au diagnostic de l&#x27;immobilisation de l&#x27;axe Z et des défauts d&#x27;alarme, puis aide à la récupération du système d&#x27;exploitation, restauration des paramètres machine et réintégration de Siemens Sinumerik 840D avec Simodrive 611.</p>
+<p>Diagnostics CNC, récupération de système d&#x27;exploitation, configuration de paramètres, intégration système, mise en service de machine.</p>
+        </div>
+        <div class="study-reel" role="group" aria-label="Images du projet">
+    <figure><a class="dc-image" data-zoom href="assets/img/Lathe.jfif"><img src="assets/img/Lathe.jfif" width="1280" height="720" alt="Tour CNC Geminis piloté par un système Siemens." loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Contexte de réparation de tour CNC et de restauration du système de contrôle.</figcaption></figure>
 </div>
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Robotique</p>
-<p class="text-xl font-extrabold theme-text-main">5 axes</p>
-<p class="text-sm theme-text-muted mt-2">Travaux de fabrication de robots de soudage.</p>
+        
+      </div>
+    </section>
+
+    <section class="study-block dc-band " id="automation">
+      <div class="dc-wrap dc-section dc-split">
+        <div class="study-copy">
+          <h2>Remettre la ligne de ressorts en service</h2>
+          <p><strong>Matissar</strong></p>
+<p>Aide au diagnostic d&#x27;un arrêt de production causé par la suppression d&#x27;un programme API, puis soutien à la récupération de la logique et à la reprogrammation de la machine afin de permettre la reprise de la ligne.</p>
+<p>Débogage d&#x27;API, dépannage industriel, récupération logique, travaux de réparation en clientèle.</p>
+        </div>
+        <div class="study-reel" role="group" aria-label="Images du projet">
+    <figure><a class="dc-image" data-zoom href="assets/img/Spring_assembly_machine.jfif"><img src="assets/img/Spring_assembly_machine.jfif" width="800" height="600" alt="Machine d’assemblage de ressorts Matissar après reprogrammation de l’API." loading="lazy" decoding="async"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption>Machine d&#x27;assemblage de ressorts restaurée via la récupération de logique d&#x27;API.</figcaption></figure>
 </div>
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Automatisation</p>
-<p class="text-xl font-extrabold theme-text-main">>API<</p>
-<p class="text-sm theme-text-muted mt-2">Restauration de machines et réparation de logique.</p>
-</div>
-</div>
-</section>
-<!-- Périmètre de l’atelier -->
-<section aria-labelledby="workshop-scope" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="workshop-scope">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="target"></i>
-</div>
-<span>Périmètre de l’atelier</span>
-</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Contexte industriel</h3>
-<p class="theme-text-light leading-relaxed">
-                            Le travail s'est déroulé dans un environnement pratique de réparation de machines où les temps d'arrêt, les programmes manquants, les pièces mécaniques usées et les contraintes urgentes des clients devaient être gérés directement sur les équipements industriels.
-                        </p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Valeur en ingénierie</h3>
-<p class="theme-text-light leading-relaxed">
-                            Cet apprentissage a forgé un jugement pratique en mécanique, commandes CNC, assemblage robotique, intégration de capteurs, débogage d'API et restauration de machines avant d'entamer le cycle académique d'ingénieur.
-                        </p>
-</div>
-</div>
-</section>
-<!-- Interventions industrielles -->
-<section aria-labelledby="industrial-interventions" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="industrial-interventions">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="list-checks"></i>
-</div>
-<span>Interventions industrielles</span>
-</h2>
-<div class="space-y-6">
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main hover:theme-border-main transition-colors">
-<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-<div>
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Restauration de machines</p>
-<h3 class="text-xl font-bold theme-text-main">Réparation de l'aléseuse horizontale Sharmaann</h3>
-</div>
-<span class="text-sm font-semibold theme-text-light bg-cyan-500/10 border border-cyan-500/30 rounded-full px-3 py-1">Reconstruction de pignon en bronze</span>
-</div>
-<p class="theme-text-light leading-relaxed mb-4">
-                            Diagnostic de l'usure des pignons de vis sans fin, soutien au démontage, aide à la fabrication de pièces de rechange sur mesure en bronze et participation au réassemblage de précision pour restaurer la fiabilité de la machine.
-                        </p>
-<p class="text-sm font-semibold text-accent">Diagnostics mécaniques, fabrication de composants sur mesure, contrôle des tolérances, assemblage de précision.</p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main hover:theme-border-main transition-colors">
-<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-<div>
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Fabrication robotique</p>
-<h3 class="text-xl font-bold theme-text-main">Robots de soudage 5 axes pour Armasteel</h3>
-</div>
-<span class="text-sm font-semibold theme-text-light bg-cyan-500/10 border border-cyan-500/30 rounded-full px-3 py-1">Course linéaire de 16 m</span>
-</div>
-<p class="theme-text-light leading-relaxed mb-4">
-                            Contribution à la construction de deux robots de soudage 5 axes intégrant un déplacement étendu, un suivi de trajectoire par capteur infrarouge et un ajustement de la vitesse de mouvement en fonction de l'angle de soudure.
-                        </p>
-<p class="text-sm font-semibold text-accent">Modélisation par conception assistée par ordinateur (CAO), assemblage mécanique, intégration de capteurs, cinématique robotique et procédés de fabrication.</p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main hover:theme-border-main transition-colors">
-<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-<div>
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Restauration CNC</p>
-<h3 class="text-xl font-bold theme-text-main">Réparation d'un tour CNC Geminis pour Longofer</h3>
-</div>
-<span class="text-sm font-semibold theme-text-light bg-cyan-500/10 border border-cyan-500/30 rounded-full px-3 py-1">Sinumerik 840D</span>
-</div>
-<p class="theme-text-light leading-relaxed mb-4">
-                            Soutien au diagnostic de l'immobilisation de l'axe Z et des défauts d'alarme, puis aide à la récupération du système d'exploitation, restauration des paramètres machine et réintégration de Siemens Sinumerik 840D avec Simodrive 611.
-                        </p>
-<p class="text-sm font-semibold text-accent">Diagnostics CNC, récupération de système d'exploitation, configuration de paramètres, intégration système, mise en service de machine.</p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main hover:theme-border-main transition-colors">
-<div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-<div>
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Restauration d'automatisation</p>
-<h3 class="text-xl font-bold theme-text-main">Reprogrammation d'une machine d'assemblage de ressorts Matissar</h3>
-</div>
-<span class="text-sm font-semibold theme-text-light bg-cyan-500/10 border border-cyan-500/30 rounded-full px-3 py-1">Restauration logique d'API</span>
-</div>
-<p class="theme-text-light leading-relaxed mb-4">
-                            Aide au diagnostic d'un arrêt de production causé par la suppression d'un programme API, puis soutien à la récupération de la logique et à la reprogrammation de la machine afin de permettre la reprise de la ligne.
-                        </p>
-<p class="text-sm font-semibold text-accent">Débogage d'API, dépannage industriel, récupération logique, travaux de réparation en clientèle.</p>
-</div>
-</div>
-</section>
-<!-- Galerie des réalisations -->
-<section aria-labelledby="evidence-gallery" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="evidence-gallery">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="image"></i>
-</div>
-<span>Galerie des réalisations</span>
-</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<figure>
-<img alt="Aléseuse horizontale Scharmann réparée dans l’atelier." class="rounded-lg shadow-lg w-full gallery-image" decoding="async" height="800" loading="lazy" src="assets/img/Repair_of_boring_machine.jfif" width="800"/>
-<figcaption class="text-xs text-center theme-text-muted mt-2">Réparation de l'aléseuse horizontale après intervention mécanique.</figcaption>
-</figure>
-<figure>
-<img alt="Robot de soudage industriel à 5 axes en phase d’essai." class="rounded-lg shadow-lg w-full gallery-image" decoding="async" height="800" loading="lazy" src="assets/img/5_Axis_Industrial_Welding_Robot_Testing_Phase.jfif" width="800"/>
-<figcaption class="text-xs text-center theme-text-muted mt-2">Essai du robot de soudage à 5 axes.</figcaption>
-</figure>
-<figure>
-<img alt="Tour CNC Geminis piloté par un système Siemens." class="rounded-lg shadow-lg w-full gallery-image" decoding="async" height="600" loading="lazy" src="assets/img/Lathe.jfif" width="800"/>
-<figcaption class="text-xs text-center theme-text-muted mt-2">Contexte de réparation de tour CNC et de restauration du système de contrôle.</figcaption>
-</figure>
-<figure>
-<img alt="Machine d’assemblage de ressorts Matissar après reprogrammation de l’API." class="rounded-lg shadow-lg w-full gallery-image" decoding="async" height="600" loading="lazy" src="assets/img/Spring_assembly_machine.jfif" width="800"/>
-<figcaption class="text-xs text-center theme-text-muted mt-2">Machine d'assemblage de ressorts restaurée via la récupération de logique d'API.</figcaption>
-</figure>
-</div>
-</section>
-<!-- Navigation -->
-<section aria-labelledby="return-to-portfolio" class="text-center pt-8 relative z-10"><h2 class="sr-only" id="return-to-portfolio">Retour au portfolio</h2>
-<a class="inline-flex items-center font-bold theme-text-main bg-gradient-to-r from-cyan-600 to-blue-600 py-3 px-8 rounded-full shadow-lg hover:shadow-cyan-500/30 hover:-translate-y-1 transition-all" href="index-fr.html#experience">
-<i class="w-5 h-5 mr-2" data-lucide="arrow-left"></i> Retour au Portfolio Principal
-                </a>
-</section>
-</article>
+        
+      </div>
+    </section>
+<section class="dc-next">
+      <div class="dc-wrap dc-section">
+        <h2>Ce que l’atelier m’a appris</h2>
+        <p>Un engrenage usé, un programme perdu ou un défaut de variateur peuvent tous arrêter une ligne. Cet apprentissage m’a appris à suivre les symptômes de la mécanique aux capteurs et au logiciel de commande avant d’intervenir.</p>
+        <div class="study-links">
+          <a class="dc-link" href="index-fr.html#work-experience"><i data-lucide="arrow-left" aria-hidden="true"></i> Retour au portfolio</a>
+        </div>
+      </div>
+    </section>
+
+  </article>
+  <dialog aria-label="Figure agrandie" class="dc-viewer">
+    <form method="dialog">
+      <button type="button" aria-pressed="false">Agrandir</button>
+      <button>Fermer <i data-lucide="x" aria-hidden="true"></i></button>
+    </form>
+    <div tabindex="0"></div>
+  </dialog>
 </main>
-<!-- Script to initialize Lucide icons -->
+<footer class="theme-bg-main theme-text-main py-8 border-t theme-border-main/50">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<p class="text-sm theme-text-muted">&copy; 2026 <span>Rafi Nasrallah</span> | Doctorant &amp; Ing&eacute;nieur d’&Eacute;tat — Syst&egrave;mes embarqu&eacute;s, IoT &amp; Smart BMS</p>
+<div class="mt-4 flex justify-center space-x-6">
+<a aria-label="Email" class="theme-text-muted hover:text-accent transition-colors" href="mailto:nasrollahrafi@gmail.com"><i class="w-6 h-6" data-lucide="mail"></i></a>
+<a aria-label="LinkedIn" class="inline-flex items-center gap-2 theme-text-muted hover:text-accent transition-colors" href="https://www.linkedin.com/in/nasrallah-rafi-4834862a2" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.1 20.45H3.54V9H7.1v11.45Z"/></svg><span>LinkedIn</span></a>
+</div>
+</div>
+</footer>
+
 <!-- Chatbot Dependencies -->
-<script src="js/chatbot.js" defer></script>
+<script src="js/chatbot.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "213d2f3d1c8a4830aecb46267063abd8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

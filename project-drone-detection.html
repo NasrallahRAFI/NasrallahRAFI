@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="js/theme-config.js"></script><script src="js/theme-init.js"></script>
+<script src="js/theme-config.js?v=8"></script><script src="js/theme-init.js?v=8"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Acoustic Drone Detection from PC to ESP32 | Rafi Nasrallah</title><meta name="description" content="How a PC sound monitor led to an INT8 CNN for the ESP32, with playback tests, model comparisons and QEMU results.">
+<title>AI-based acoustic drone detection with a CNN | Rafi Nasrallah</title><meta name="description" content="An AI-based acoustic drone detector with an interactive frontend and TinyML optimization for ESP32.">
 <link rel="canonical" href="https://nasrallahrafi.me/project-drone-detection.html">
 <link rel="alternate" hreflang="en" href="https://nasrallahrafi.me/project-drone-detection.html"><link rel="alternate" hreflang="fr" href="https://nasrallahrafi.me/project-drone-detection-fr.html"><link rel="alternate" hreflang="x-default" href="https://nasrallahrafi.me/project-drone-detection.html">
-<meta content="website" property="og:type"><meta content="Rafi Nasrallah Portfolio" property="og:site_name"><meta content="Acoustic Drone Detection from PC to ESP32 | Rafi Nasrallah" property="og:title"><meta content="How a PC sound monitor led to an INT8 CNN for the ESP32, with playback tests, model comparisons and QEMU results." property="og:description"><meta content="https://nasrallahrafi.me/project-drone-detection.html" property="og:url"><meta content="en_US" property="og:locale">
+<meta content="website" property="og:type"><meta content="Rafi Nasrallah Portfolio" property="og:site_name"><meta content="AI-based acoustic drone detection with a CNN | Rafi Nasrallah" property="og:title"><meta content="An AI-based acoustic drone detector with an interactive frontend and TinyML optimization for ESP32." property="og:description"><meta content="https://nasrallahrafi.me/project-drone-detection.html" property="og:url"><meta content="en_US" property="og:locale">
 <link href="/Icon.png" rel="icon" type="image/png">
 <link href="https://unpkg.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -15,93 +15,141 @@
 <script crossorigin="anonymous" defer integrity="sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt" src="https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.min.css?v=6" rel="stylesheet"/>
-<script src="js/theme.js?v=6" defer></script>
+<script src="js/theme.js?v=8" defer></script>
 <script src="js/site-shell.js" defer></script>
-<link href="css/drone-visuals.css?v=3" rel="stylesheet">
-<link href="css/drone-tinyml.css?v=2" rel="stylesheet">
-<script src="js/drone-tinyml.js?v=2" defer></script>
+<link href="css/case-study.css?v=2" rel="stylesheet">
+<link href="css/drone-tinyml.css?v=15" rel="stylesheet">
+<script src="js/figure-viewer.js?v=1" defer></script>
+<script src="js/drone-tinyml.js?v=6" defer></script>
 </head>
 <body class="drone-page antialiased selection:bg-cyan-500 selection:theme-text-main">
 <header class="sticky top-0 z-50 glass transition-colors duration-300">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
-<a class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-cyan-200 hover:text-cyan-300 transition-colors truncate" href="index.html#hero">Rafi Nasrallah</a>
+<a class="text-2xl font-bold transition-colors truncate" href="index.html#hero">Rafi Nasrallah</a>
 <nav class="hidden lg:flex space-x-6"><a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#about">About</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#experience">Experience</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#projects">Projects</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#skills">Skills</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#patents">Patents</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#dev-focus">Development</a></nav>
 <div class="flex items-center space-x-2 sm:space-x-4">
-<button aria-label="Theme" class="theme-toggle-button theme-text-main transition-colors flex items-center justify-center" id="theme-toggle-button" type="button"><i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i><span class="theme-toggle-copy">Theme</span><span class="theme-toggle-name" id="theme-toggle-name">Glass</span></button>
+<button id="theme-toggle-button" class="theme-toggle-button" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></svg>
+</button>
 <a aria-label="Afficher la version fran&ccedil;aise" class="language-toggle-button theme-text-main transition-colors flex items-center justify-center" href="project-drone-detection-fr.html" hreflang="fr" lang="fr" title="Version fran&ccedil;aise"><i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i><span class="language-toggle-current">EN</span><span aria-hidden="true" class="language-toggle-arrow">&rarr;</span><span class="language-toggle-target">FR</span></a>
 <a aria-label="Back to projects" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index.html#projects"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Back</span></a>
 </div>
 </div>
 </header>
 <main id="main-content" class="dc">
-  <article>
+  <article aria-labelledby="drone-title">
     <div class="dc-hero">
       <div class="dc-wrap dc-cover">
         <div class="dc-opening">
-          <h1 id="drone-title">Acoustic drone <em>detection</em></h1>
-          <p>We built and tested a sound monitor on a PC. Could the same detector fit on a classic ESP32?</p>
+          <h1 id="drone-title">AI-based acoustic <em>drone detection</em></h1>
+          <p>A convolutional neural network (CNN) classifies one-second audio windows as drone or non-drone.</p>
           <div class="dc-actions">
-            <a href="#drone-interface">See the PC test <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <a href="#drone-processing">How it works <i data-lucide="arrow-down" aria-hidden="true"></i></a>
             <a href="#comparison">Compare models <i data-lucide="chart-no-axes-column" aria-hidden="true"></i></a>
           </div>
         </div>
         <figure>
           <img src="assets/img/drone-cfd-4cad-source.webp" width="750" height="750" fetchpriority="high" alt="Simulated airflow beneath the four rotors of a drone">
-          <figcaption><a href="https://www.4cadgroup.com/fr/produits/ansys-fluent" target="_blank" rel="noopener noreferrer">Airflow simulation · 4CAD / Ansys Fluent <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></figcaption>
+          <figcaption><a href="https://www.4cadgroup.com/fr/produits/ansys-fluent" target="_blank" rel="noopener noreferrer">Airflow · 4CAD / Ansys Fluent <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></figcaption>
         </figure>
       </div>
     </div>
 
-    <section id="drone-interface" class="dc-wrap dc-section">
-      <div class="dc-split">
+    <section id="drone-why" class="dc-wrap dc-section">
+      <h2>Why acoustic drone detection?</h2>
+      <p>When radar visibility is limited, sound offers an additional sensing channel. Acoustic sensing can complement radar in challenging environments where low-altitude flight, ground clutter, urban obstructions, and weak radar returns make small drones harder to detect.</p>
+    </section>
+
+    <section id="drone-sound" class="dc-wrap dc-section dc-split">
+      <div>
+        <h2>What makes a drone sound different?</h2>
+        <p>A drone's noise has two parts: a periodic hum and broadband aerodynamic noise.</p>
+        <p><strong>The hum</strong> comes from the spinning blades.</p>
+        <p><strong>The broadband noise</strong> comes from air turbulence around the blades and motors.</p>
+      </div>
+      <figure class="dc-method dc-rotor-wakes">
+        <a class="dc-image" href="assets/img/drone-rotor-wake-nasa-ames.webp" data-zoom><img src="assets/img/drone-rotor-wake-nasa-ames.webp" width="2000" height="1612" alt="Visualization of turbulent wakes beneath a drone's rotors" loading="lazy" decoding="async"></a>
+        <figcaption><a href="https://www.nas.nasa.gov/pubs/gallery.html?#gal-26" target="_blank" rel="noopener noreferrer">Rotor wakes by Patricia Ventura Diaz, NASA Ames <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></figcaption>
+      </figure>
+    </section>
+
+    <div class="dc-band">
+      <section id="drone-processing" class="dc-wrap dc-section dc-split">
         <div>
-          <h2>Listening for a drone on a PC</h2>
-          <p>A small drone can be hard to spot behind buildings or against ground clutter. Its rotors give us another clue. Each passing blade produces a repeating tone, while turbulent air adds noise across a wider range of frequencies.</p>
-          <p>We converted microphone audio into mel spectrograms. A convolutional neural network (CNN) used those patterns to distinguish drone noise from background sound. Our PC interface showed the waveform, spectrogram and prediction in real time.</p>
-          <p id="drone-result"><strong>The 15 m playback test.</strong> We played a drone recording through a phone speaker. The PC microphone picked it up 15 metres away. The detection range for a drone in flight remains an open question.</p>
+          <h2>How sound becomes a detection</h2>
+          <p>Audio is collected in overlapping windows and converted into a spectrogram. A CNN analyzes the sound pattern and classifies each window as drone or non-drone.</p>
+          <a class="dc-link" href="assets/img/drone-mel-review-sheet.webp" data-zoom>Explore 40 labelled Mel spectrograms <i data-lucide="expand" aria-hidden="true"></i></a>
         </div>
+        <figure class="dc-method">
+          <a class="dc-image" href="assets/img/drone-processing-flow-en.svg" data-zoom><img src="assets/img/drone-processing-flow-en.svg" width="1200" height="1000" alt="Audio buffering, overlapping windows, STFT, Mel filtering, normalization and CNN decision" loading="lazy" decoding="async"></a>
+          <figcaption>Audio processing diagram · Select to enlarge</figcaption>
+        </figure>
+      </section>
+
+      <section id="drone-interface" class="dc-wrap dc-section">
+        <h2>Drone detection frontend</h2>
         <div class="dc-gallery" data-gallery>
-        <div class="dc-options" role="group" aria-label="PC monitor screenshots" hidden>
+        <div class="dc-options" role="group" aria-label="Frontend screenshots" hidden>
           <button type="button" aria-pressed="true">Drone detected</button>
           <button type="button" aria-pressed="false">No drone</button>
         </div>
-        <figure><a class="dc-image" href="assets/img/drone-detector-drone-detected.webp" data-zoom><img src="assets/img/drone-detector-drone-detected.webp" width="1889" height="891" alt="PC monitor showing a drone detection, waveform and spectrogram" loading="lazy" decoding="async"></a></figure>
-        <figure><a class="dc-image" href="assets/img/drone-detector-no-drone.webp" data-zoom><img src="assets/img/drone-detector-no-drone.webp" width="1885" height="908" alt="PC monitor showing no drone detected" loading="lazy" decoding="async"></a></figure>
-      </div>
-      </div>
-      <details id="drone-sound" class="dc-more">
-        <summary>How the CNN reads sound</summary>
-        <div class="dc-split">
-          <div id="drone-processing">
-            <h3>From audio to a prediction</h3>
-            <p>We buffer the microphone samples, split them into overlapping windows and use a short-time Fourier transform to measure power across frequencies. We group the results into mel bands and normalize them. The CNN looks for patterns in this time–frequency map to distinguish a drone from background sound.</p>
-            <a class="dc-link" href="assets/img/drone-processing-flow-en.svg" data-zoom>Audio processing diagram <i data-lucide="expand" aria-hidden="true"></i></a>
-            <a class="dc-link" href="assets/img/drone-mel-review-sheet.webp" data-zoom>40 labelled mel spectrograms <i data-lucide="expand" aria-hidden="true"></i></a>
-            <a class="dc-link" href="assets/img/drone-rotor-wake-nasa-ames.webp" data-zoom>Rotor wakes by Patricia Ventura Diaz, NASA Ames <i data-lucide="expand" aria-hidden="true"></i></a>
-            <a class="dc-link" href="https://www.nas.nasa.gov/pubs/gallery.html?#gal-26">NASA image source <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-          </div>
-          <div id="drone-cnn-visuals"><div class="dc-gallery" data-gallery>
-        <div class="dc-options" role="group" aria-label="Audio samples" hidden>
-          <button type="button" aria-pressed="true">Drone</button>
-          <button type="button" aria-pressed="false">Bebop</button>
-          <button type="button" aria-pressed="false">Membo</button>
+        <figure><a class="dc-image" href="assets/img/drone-detector-drone-detected.webp" data-zoom><img src="assets/img/drone-detector-drone-detected.webp" width="1889" height="891" alt="Detection frontend showing a drone detection, waveform and spectrogram" loading="lazy" decoding="async"></a></figure>
+        <figure><a class="dc-image" href="assets/img/drone-detector-no-drone.webp" data-zoom><img src="assets/img/drone-detector-no-drone.webp" width="1885" height="908" alt="Detection frontend showing no drone detected" loading="lazy" decoding="async"></a></figure>
         </div>
-        <figure><a class="dc-image" href="assets/img/drone-audio-spectrogram.webp" data-zoom><img src="assets/img/drone-audio-spectrogram.webp" width="540" height="270" alt="Audio spectrogram · Drone" loading="lazy" decoding="async"></a></figure>
-        <figure><a class="dc-image" href="assets/img/bebop-audio-spectrogram.webp" data-zoom><img src="assets/img/bebop-audio-spectrogram.webp" width="540" height="270" alt="Audio spectrogram · Bebop" loading="lazy" decoding="async"></a></figure>
-        <figure><a class="dc-image" href="assets/img/membo-audio-spectrogram.webp" data-zoom><img src="assets/img/membo-audio-spectrogram.webp" width="540" height="270" alt="Audio spectrogram · Membo" loading="lazy" decoding="async"></a></figure>
-      </div></div>
+      </section>
+    </div>
+
+    <section id="drone-cnn" class="dc-wrap dc-section">
+      <div class="dc-split">
+        <div>
+          <h2>Training the CNN</h2>
+          <p><strong>Non-drone examples</strong> included music, individual instruments, helicopters, speech in several languages, cars, engines, rain and a wider range of background noise.</p>
+          <p><strong>Drone examples</strong> cover several drone types, including combustion-engine drones. Varied sound levels represent close and distant recordings. Intelligent data augmentation adds further variation to positive samples.</p>
         </div>
-      </details>
+        <div class="dc-scores">
+          <h3>Metrics</h3>
+          <dl>
+            <div><dt>Average precision</dt><dd>98.82%</dd></div>
+            <div><dt>Accuracy</dt><dd>95.8%</dd></div>
+            <div><dt>Precision</dt><dd>95.1%</dd></div>
+            <div><dt>Drone recall</dt><dd>95.4%</dd></div>
+            <div><dt>F1 score</dt><dd>95.2%</dd></div>
+            <div><dt>False-positive rate</dt><dd>3.9%</dd></div>
+          </dl>
+        </div>
+      </div>
     </section>
+
+    <div class="dc-limit">
+      <svg aria-hidden="true" viewBox="0 0 440 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 24H47l4-4 4 9 4-5h12l4-8 4 16 5-24 5 32 5-25 4 15 4-6h12l4-4 4 10 4-6h10l4-9 5 19 5-29 5 38 5-28 5 14 4-5h23"/>
+        <g class="dc-chip">
+          <rect x="204" y="8" width="32" height="32" rx="4"/>
+          <rect x="213" y="17" width="14" height="14" rx="2" fill="currentColor" fill-opacity=".22"/>
+          <path d="M212 3v5m8-5v5m8-5v5m-16 32v5m8-5v5m8-5v5M199 16h5m-12 8h12m-5 8h5m32-16h5m-5 8h12m-12 8h5"/>
+        </g>
+        <path d="M248 24h192M241 16h21l11-11h21M262 16h42l10-10h26M241 32h37l10 10h37M301 32h40l8-8" opacity=".75"/>
+        <g fill="currentColor" stroke="none"><circle cx="294" cy="5" r="2.5"/><circle cx="340" cy="6" r="2.5"/><circle cx="325" cy="42" r="2.5"/><circle cx="301" cy="32" r="2.5"/></g>
+      </svg>
+      <p>With <strong>97,521 parameters</strong>, fitting the model alongside the costly DSP in a resource-constrained microcontroller would be challenging.</p>
+    </div>
 
     <section id="drone-tinyml" class="dc-band">
       <div class="dc-wrap dc-section dc-split">
-        <div>
-          <h2>Fitting the CNN into memory</h2>
-          <p>The PC model needed about 183 KiB of contiguous working memory for its tensors. The first firmware build couldn’t allocate that block. The ESP32-WROOM-32E has 520 KB of on-chip SRAM, but the application can only use part of it in one block.</p>
-          <p>We kept the original FP32 network as a frozen <strong>Teacher</strong> and trained a smaller <strong>Student</strong> to reproduce its decisions.</p>
-          <h3>Pruning and distillation</h3>
-          <p>Taylor importance scores guided which 25% of channels to keep in each block. The Student inherited their weights and learned from the Teacher’s outputs and attention maps. During training, it also learned the quantization steps for 8-bit inference (LSQ-QAT).</p>
+        <div class="dc-tinyml-result">
+          <p class="dc-fix-eyebrow">The fix</p>
+          <h2>61× less storage. 97% mean AP retained.</h2>
+          <p class="dc-tinyml-method">Taylor-Guided Structured Pruning with Quantization-Aware Knowledge Distillation (TGSP-QAKD)</p>
+          <div class="dc-tinyml-stats" aria-label="Compression results">
+            <div><strong>61.3×</strong><span>less parameter storage</span></div>
+            <div><strong>96.93%</strong><span>of Teacher mean AP retained</span></div>
+          </div>
+          <ol class="dc-tinyml-steps" aria-label="Optimization steps">
+            <li><strong>Prune</strong><span>keep 25% of channels</span></li>
+            <li><strong>Quantize</strong><span>INT8</span></li>
+            <li><strong>Distill</strong><span>Teacher guides Student</span></li>
+          </ol>
         </div>
         <figure class="dc-method">
           <a class="dc-image" href="assets/img/drone-tgsp-qakd.svg" data-zoom><img src="assets/img/drone-tgsp-qakd.svg" width="1317" height="1064" alt="TGSP-QAKD training diagram from the FP32 Teacher to the INT8 Student for ESP32" loading="lazy" decoding="async"></a>
@@ -111,18 +159,14 @@
     </section>
 
     <section id="comparison" class="dc-wrap dc-section">
-      <h2>What did compression cost?</h2>
-      <p class="dc-intro">The smaller model uses about 7% of the original multiply–accumulate operations (MACs). Validation accuracy fell from 96.61% to 92.30%. The optimized model fell short of our original acceptance criteria.</p>
+      <h2>Compression gains and accuracy trade-offs</h2>
       <div class="dc-chart" data-chart>
         <div class="dc-tools">
           <div class="dc-options" role="group" aria-label="Highlight model" data-model hidden>
             <button type="button" aria-pressed="false">FP32 Teacher</button>
             <button type="button" aria-pressed="true">INT8 Student</button>
           </div>
-          <div class="dc-options" role="group" aria-label="Show compression as" data-units hidden>
-            <button type="button" aria-pressed="true">Factor ×</button>
-            <button type="button" aria-pressed="false">Reduction %</button>
-          </div>
+          <span class="dc-factor-label">Factor ×</span>
         </div>
         <div class="dc-legend"><span>FP32 Teacher</span><span>INT8 Student</span></div>
         <div class="dc-allocation" aria-live="polite" aria-atomic="true">
@@ -130,12 +174,12 @@
           <p hidden><strong>INT8 Student</strong> The firmware reserved 40 KiB and the model used 33.52 KiB during inference in QEMU.</p>
         </div>
         <div class="dc-row">
-          <h3>Parameters</h3>
+          <h3>Trainable parameters</h3>
           <div class="dc-lines">
             <div><span class="dc-track"><i style="--size:100%"></i></span><span><span class="sr-only">FP32 Teacher </span>97,521</span></div>
-            <div><span class="dc-track"><i style="--size:6.334%"></i></span><span><span class="sr-only">INT8 Student </span>6,177</span></div>
+            <div><span class="dc-track"><i style="--size:6.395%"></i></span><span><span class="sr-only">INT8 Student </span>6,237</span></div>
           </div>
-          <strong><span data-factor>15.8×</span><span data-percent hidden>93.67%</span></strong>
+          <strong><span data-factor>15.6×</span></strong>
         </div>
         <div class="dc-row">
           <h3>MACs per inference</h3>
@@ -143,7 +187,7 @@
             <div><span class="dc-track"><i style="--size:100%"></i></span><span><span class="sr-only">FP32 Teacher </span>22.75 M</span></div>
             <div><span class="dc-track"><i style="--size:7.017%"></i></span><span><span class="sr-only">INT8 Student </span>1.60 M</span></div>
           </div>
-          <strong><span data-factor>14.3×</span><span data-percent hidden>92.98%</span></strong>
+          <strong><span data-factor>14.3×</span></strong>
         </div>
         <div class="dc-row">
           <h3>Parameter storage</h3>
@@ -151,7 +195,7 @@
             <div><span class="dc-track"><i style="--size:100%"></i></span><span><span class="sr-only">FP32 Teacher </span>380.94 KiB</span></div>
             <div><span class="dc-track"><i style="--size:1.63%"></i></span><span><span class="sr-only">INT8 Student </span>6.21 KiB</span></div>
           </div>
-          <strong><span data-factor>61.3×</span><span data-percent hidden>98.37%</span></strong>
+          <strong><span data-factor>61.3×</span></strong>
         </div>
         <div class="dc-row">
           <h3>Tensor arena</h3>
@@ -159,15 +203,23 @@
             <div><span class="dc-track"><i style="--size:100%"></i></span><span><span class="sr-only">FP32 Teacher </span>≈183 KiB</span></div>
             <div><span class="dc-track"><i style="--size:21.858%"></i></span><span><span class="sr-only">INT8 Student </span>40 KiB</span></div>
           </div>
-          <strong><span data-factor>≈4.6×</span><span data-percent hidden>≈78.1%</span></strong>
+          <strong><span data-factor>≈4.6×</span></strong>
         </div>
         <div class="dc-row">
-          <h3>Validation accuracy</h3>
+          <h3>Average precision</h3>
+          <div class="dc-lines">
+            <div><span class="dc-track"><i style="--size:98.16%"></i></span><span><span class="sr-only">FP32 Teacher </span>98.16%</span></div>
+            <div><span class="dc-track"><i style="--size:95.15%"></i></span><span><span class="sr-only">INT8 Student </span>95.15%</span></div>
+          </div>
+          <strong>−3.01 <small>points</small></strong>
+        </div>
+        <div class="dc-row">
+          <h3>Accuracy</h3>
           <div class="dc-lines">
             <div><span class="dc-track"><i style="--size:96.61%"></i></span><span><span class="sr-only">FP32 Teacher </span>96.61%</span></div>
             <div><span class="dc-track"><i style="--size:92.30%"></i></span><span><span class="sr-only">INT8 Student </span>92.30%</span></div>
           </div>
-          <strong>95.55% <small>retained</small></strong>
+          <strong>−4.31 <small>points</small></strong>
         </div>
         <div class="dc-row">
           <h3>Drone recall</h3>
@@ -175,51 +227,15 @@
             <div><span class="dc-track"><i style="--size:96.37%"></i></span><span><span class="sr-only">FP32 Teacher </span>96.37%</span></div>
             <div><span class="dc-track"><i style="--size:93.69%"></i></span><span><span class="sr-only">INT8 Student </span>93.69%</span></div>
           </div>
-          <strong>97.23% <small>retained</small></strong>
+          <strong>−2.68 <small>points</small></strong>
         </div>
-        <p class="dc-caption">Each resource bar uses the Teacher as its full scale. Accuracy and recall use a 0–100% scale.</p>
       </div>
-      <details class="dc-more">
-        <summary>How to read the results</summary>
-        <p>Student scores are means across three validation seeds. Fewer MACs indicate less computation. Actual speed on the board remains to be measured.</p>
-        <p>Storage compares theoretical FP32 parameters with raw INT8 weights and INT32 biases. The serialized Student model occupies 11.30 KiB. Parameter counts can differ slightly after layer folding. The arena comparison uses the earlier Teacher requirement and the final Student reservation.</p>
-      </details>
-    </section>
-
-    <section class="dc-wrap dc-section dc-split dc-budget" id="emulation">
-      <div>
-        <h2>The smaller CNN runs in emulation</h2>
-        <p>We used QEMU to emulate the target hardware. We compiled the firmware for a dual-core ESP32-DevKitC at 240 MHz with 4 MB of flash and no external PSRAM. In QEMU, the Student ran inference with a 40 KiB tensor arena. The run with seed 42 left 146.68 KiB of internal heap free.</p>
-        <p>The target is one decision every 250 ms. We estimate 135.67–198.37 ms for the full pipeline, including audio processing. Only a board test can confirm that timing.</p>
-      </div>
-      <div class="dc-meters">
-        <div>
-          <h3>Application partition</h3>
-          <span class="dc-track"><i style="--size:28.6%"></i></span>
-          <p><span>293 / 1,024 KiB</span><span>71.4% free</span></p>
-        </div>
-        <div>
-          <h3>Tensor arena</h3>
-          <span class="dc-track"><i style="--size:83.8%"></i></span>
-          <p><span>33.52 / 40 KiB</span><span>6.48 KiB free</span></p>
-        </div>
-        <div>
-          <h3>Estimated pipeline time</h3>
-          <span class="dc-track"><i style="--size:64.764%"></i></span>
-          <p><span>161.91 / 250 ms</span><span>88.09 ms margin</span></p>
-        </div>
-        <p class="dc-caption">Flash includes the firmware and model. Tensor usage comes from QEMU. The timing bar shows an analytical estimate.</p>
-      </div>
-      <details class="dc-more">
-        <summary>Timing and energy estimates</summary>
-        <p>The CNN alone accounts for an estimated 106.76 ms and 20.43 mJ per inference (13.51–28.76 mJ at 3.3 V). Estimated average power for the module and microphone is 171.91 mW. Equivalent final estimates for the original model are unavailable.</p>
-      </details>
     </section>
 
     <section class="dc-next" id="hardware">
       <div class="dc-wrap dc-section">
         <h2>Next step on the ESP32 board</h2>
-        <p>We’ll connect a microphone to the board and run the optimized model on live audio. The key questions are how much memory it uses at peak load, whether it meets the 250 ms deadline and how much energy each inference consumes.</p>
+        <p>Future work includes full pipeline implementation and live microphone testing on a physical ESP32. Measurements will cover latency, peak memory and energy per update against the 250 ms decision interval.</p>
         <a class="dc-link" href="index.html#projects"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to projects</a>
       </div>
     </section>
@@ -241,5 +257,6 @@
 </div>
 </div>
 </footer>
+<script src="js/chatbot.js?v=3" defer></script>
 </body>
 </html>

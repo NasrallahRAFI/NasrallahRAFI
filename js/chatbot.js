@@ -26,6 +26,11 @@
     if (window.__nrChatbotInitialized) return;
     window.__nrChatbotInitialized = true;
 
+    const script = document.currentScript;
+    const siteRoot = new URL('../', script?.src || new URL('js/chatbot.js', document.baseURI));
+    const isolated = script?.hasAttribute('data-isolated');
+    let widgetRoot = document;
+
     document.addEventListener('DOMContentLoaded', init);
 
     // ---------------------------------------------------------------
@@ -55,7 +60,6 @@
     const PAGE_CONTENT = {
         default: {
             en: {
-                teaser: "Want to know what Rafi works on? I can walk you through his projects and experience.",
                 suggestions: [
                     'Give me a quick overview',
                     "Walk me through Rafi's key projects",
@@ -64,7 +68,6 @@
                 ]
             },
             fr: {
-                teaser: 'Vous voulez découvrir le travail de Rafi ? Je peux vous présenter ses projets et son parcours.',
                 suggestions: [
                     'Donnez-moi un aperçu rapide',
                     'Présentez-moi les projets clés de Rafi',
@@ -75,7 +78,6 @@
         },
         bms: {
             en: {
-                teaser: 'Curious about this BMS project? Ask me.',
                 suggestions: [
                     'Give me a recruiter summary of this project',
                     'What did Rafi actually build?',
@@ -84,7 +86,6 @@
                 ]
             },
             fr: {
-                teaser: 'Curieux de ce projet BMS ? Demandez-moi.',
                 suggestions: [
                     'Donnez-moi un résumé recruteur de ce projet',
                     "Qu'a réellement construit Rafi ?",
@@ -95,7 +96,6 @@
         },
         waveguide: {
             en: {
-                teaser: 'Want the story behind this waveguide design? Ask me.',
                 suggestions: [
                     'Give me a recruiter summary of this project',
                     'What was Rafi responsible for?',
@@ -104,7 +104,6 @@
                 ]
             },
             fr: {
-                teaser: 'Envie de connaître l’histoire de ce guide d’ondes ? Demandez-moi.',
                 suggestions: [
                     'Donnez-moi un résumé recruteur de ce projet',
                     'Quelle était la responsabilité de Rafi ?',
@@ -115,7 +114,6 @@
         },
         thermal: {
             en: {
-                teaser: 'Curious how this thermal analysis was done? Ask me.',
                 suggestions: [
                     'Explain the thermal model',
                     'What simulation tools were used?',
@@ -124,7 +122,6 @@
                 ]
             },
             fr: {
-                teaser: 'Curieux de savoir comment cette analyse thermique a été menée ? Demandez-moi.',
                 suggestions: [
                     'Expliquez le modèle thermique',
                     'Quels outils de simulation ont été utilisés ?',
@@ -135,7 +132,6 @@
         },
         rendezvous: {
             en: {
-                teaser: 'Curious about the GNC research? Ask me.',
                 suggestions: [
                     'Explain the Clohessy-Wiltshire dynamics',
                     'What is a Luenberger observer?',
@@ -144,7 +140,6 @@
                 ]
             },
             fr: {
-                teaser: 'Curieux de cette recherche en GNC ? Demandez-moi.',
                 suggestions: [
                     'Expliquez la dynamique de Clohessy-Wiltshire',
                     "Qu'est-ce qu'un observateur de Luenberger ?",
@@ -155,8 +150,6 @@
         },
         internship: {
             en: {
-                teaser: 'Reviewing this experience? I can connect the SMCV work to concrete skills and evidence.',
-                greeting: 'Ask about the SMCV work or open the PLC/HMI proof.',
                 suggestions: [
                     'Summarize this SMCV experience for a recruiter',
                     'Open the PLC/HMI evidence',
@@ -165,8 +158,6 @@
                 ]
             },
             fr: {
-                teaser: 'Vous examinez cette expérience ? Je peux relier le travail chez SMCV à des compétences et preuves concrètes.',
-                greeting: 'Posez vos questions sur l’expérience SMCV ou consultez les preuves PLC/IHM.',
                 suggestions: [
                     'Résumez cette expérience SMCV pour un recruteur',
                     'Ouvrir les preuves PLC/IHM',
@@ -180,30 +171,46 @@
     const LOCAL_EVIDENCE_REPLIES = {
         default: {
             en: {
-                summary: `Rafi is a PhD researcher at UM6P and a State Engineer in Electrical Engineering. His research focuses on embedded systems and IoT for electric mobility, with a particular interest in making battery systems more reliable.
+                summary: `Rafi is an electrical engineer and PhD researcher at UM6P. He studies how embedded electronics and connected sensors can make batteries more reliable in electric vehicles.
 
-At Emove Véhicules, he worked on a Smart BMS for electric scooters. The project brought together battery modeling, SOC/SOH estimation, STM32 hardware, active balancing, and hardware-in-the-loop validation. He has also worked on Siemens PLC and HMI systems at SMCV, as well as thermal analysis and control systems.
+At Emove Véhicules, he investigated why scooters sometimes shut down while the gauge still showed 20% charge.
 
-[Review academic background](#academic-background) · [Review professional experience](#experience) · [Explore key projects](#projects) · [Open skills and tools](#skills)`,
-                projects: `The strongest portfolio evidence is concentrated in four areas: Doctoral BMS research at UM6P, Smart BMS for electric mobility at Emove Véhicules, SMCV industrial automation, and thermal/mechanical engineering studies.
+[Education](#academic-background) · [Work experience](#work-experience)`,
+                projects: `Here are three ways to explore Rafi’s work.
 
-[Open Smart BMS](project-smart-bms.html) · [Open SMCV evidence](internship-smcv.html) · [Review key projects](#projects)`,
-                skills: `The portfolio backs Rafi’s skills with concrete work: STM32, UKF/LSTM SOC estimation, Altium, TIA Portal, Siemens S7-1200, Autodesk Inventor, ANSYS, MQTT/REST, and HiL/MiL validation.
+- [Smart BMS](project-smart-bms.html) follows a scooter battery problem from simulation to circuit board design.
+- [Acoustic drone detection](project-drone-detection.html) shows how the team compressed a desktop model for an emulated ESP32.
+- [Smart water meter](project-smart-water-meter.html) lets you follow the piston through a full cycle.
 
-[Review academic background](#academic-background) · [Review the evidence in experience](#experience) · [Open skills and tools](#skills)`
+[See all projects](#projects)`,
+                skills: `Rafi works across electronics, software and industrial automation.
+
+- **Embedded systems** — STM32 firmware, PCB design in Altium and battery monitoring.
+- **Modeling** — battery state estimation, machine learning and thermal simulation.
+- **Automation** — Siemens PLCs, operator interfaces and industrial telemetry.
+
+[Skills and tools](#skills) · [Work experience](#work-experience)`
             },
             fr: {
-                summary: `Rafi est doctorant à l'UM6P et ingénieur d'État en génie électrique. Ses recherches portent sur les systèmes embarqués et l'IoT pour la mobilité électrique, avec un intérêt particulier pour la fiabilité des batteries.
+                summary: `Rafi est ingénieur en génie électrique et doctorant à l’UM6P. Il étudie comment les systèmes embarqués et les capteurs connectés peuvent améliorer la fiabilité des batteries des véhicules électriques.
 
-Chez Emove Véhicules, il a travaillé sur un Smart BMS destiné aux scooters électriques. Le projet associait la modélisation des batteries, l'estimation du SOC et du SOH, du matériel STM32, l'équilibrage actif et la validation HiL. Il a également travaillé sur les systèmes PLC/IHM Siemens chez SMCV, ainsi qu'en analyse thermique et en commande des systèmes.
+Chez Emove Véhicules, il a cherché pourquoi des scooters s’arrêtaient alors que la jauge affichait encore 20 % de charge.
 
-[Voir le parcours académique](#academic-background) · [Voir l’expérience professionnelle](#experience) · [Explorer les projets principaux](#projects) · [Ouvrir les compétences et outils](#skills)`,
-                projects: `Les preuves les plus solides du portfolio se concentrent sur quatre axes : la recherche doctorale BMS à l'UM6P, le Smart BMS pour la mobilité électrique chez Emove Véhicules, l’automatisation industrielle chez SMCV et les études thermiques et mécaniques.
+[Formation](#academic-background) · [Expériences](#work-experience)`,
+                projects: `Voici trois projets de Rafi à découvrir.
 
-[Ouvrir le Smart BMS](project-smart-bms-fr.html) · [Ouvrir les preuves SMCV](internship-smcv-fr.html) · [Voir les projets principaux](#projects)`,
-                skills: `Le portfolio relie les compétences de Rafi à des réalisations concrètes : STM32, estimation du SOC par UKF/LSTM, Altium, TIA Portal, Siemens S7-1200, Autodesk Inventor, ANSYS, MQTT/REST et validation HiL/MiL.
+- [BMS intelligent](project-smart-bms-fr.html) suit une panne de scooter de la simulation à la conception de la carte électronique.
+- [Détection acoustique de drones](project-drone-detection-fr.html) montre comment l’équipe a réduit un modèle pour un ESP32 émulé.
+- [Compteur d’eau intelligent](project-smart-water-meter-fr.html) permet de suivre le piston sur un cycle complet.
 
-[Voir le parcours académique](#academic-background) · [Voir les preuves dans l’expérience](#experience) · [Ouvrir les compétences et outils](#skills)`
+[Voir tous les projets](#projects)`,
+                skills: `Rafi travaille en électronique, programmation et automatisation industrielle.
+
+- **Systèmes embarqués** — programmation STM32, cartes sous Altium et suivi des batteries.
+- **Modélisation** — estimation de charge, apprentissage automatique et simulation thermique.
+- **Automatisation** — automates Siemens, interfaces opérateur et télémétrie industrielle.
+
+[Compétences et outils](#skills) · [Expériences](#work-experience)`
             }
         },
         bms: {
@@ -216,15 +223,15 @@ Chez Emove Véhicules, il a travaillé sur un Smart BMS destiné aux scooters é
 - RMSE results below 1% in the highlighted scenarios.
 - STM32H743VIT6 industrial architecture with BQ76952 protection and LTC3300-1 active balancing.
 
-[Review the engineering workflow](#engineering-workflow) · [See the problem statement](#problem-statement) · [Discuss the project](#interested-in-this-project)`,
+[Review the engineering workflow](#engineering-workflow) · [See the problem statement](#problem-statement) · [See the board](#hardware)`,
                 build: `Rafi built a complete Smart BMS engineering stack: a digital-twin battery model, hybrid SOC estimator, simplified HiL prototype, and 6-layer industrial PCB architecture.
 
 The embedded architecture uses STM32H743VIT6, a BQ76952PFBR AFE, LTC3300-1 bidirectional active balancing, CAN integration, and protected power switching.
 
-[Review the workflow and hardware evidence](#engineering-workflow) · [Discuss the project](#interested-in-this-project)`,
+[Review the workflow and hardware evidence](#engineering-workflow) · [See the board](#hardware)`,
                 soc: `The SOC work combines an ECM 3RC physical model with an Unscented Kalman Filter and an LSTM residual observer. The page documents validation across 12 MiL scenarios, including dynamic loads, battery aging at 80% SOH, and sensor bias/noise.
 
-[Review the SOC workflow](#engineering-workflow) · [See the original problem](#problem-statement) · [Explore the project scope](#probable-causes)`
+[Review the SOC workflow](#engineering-workflow) · [See the original problem](#problem-statement) · [Explore the project scope](#validation)`
             },
             fr: {
                 summary: `Ce projet Smart BMS traite les coupures prématurées et l’estimation instable du SOC dans la mobilité électrique grâce à une démarche combinant algorithmes, matériel embarqué et validation.
@@ -235,15 +242,15 @@ The embedded architecture uses STM32H743VIT6, a BQ76952PFBR AFE, LTC3300-1 bidir
 - Résultats RMSE inférieurs à 1 % dans les scénarios présentés.
 - Architecture industrielle STM32H743VIT6 avec protection BQ76952 et équilibrage actif LTC3300-1.
 
-[Consulter le flux d’ingénierie](#engineering-workflow) · [Voir la problématique](#problem-statement) · [Discuter du projet](#interested-in-this-project)`,
+[Consulter le flux d’ingénierie](#engineering-workflow) · [Voir la problématique](#problem-statement) · [Voir la carte](#hardware)`,
                 build: `Rafi a construit une chaîne Smart BMS complète : modèle de batterie numérique, estimateur hybride du SOC, prototype HiL simplifié et architecture de PCB industriel 6 couches.
 
 L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équilibrage bidirectionnel LTC3300-1, une intégration CAN et une commutation de puissance protégée.
 
-[Consulter les preuves du flux et du matériel](#engineering-workflow) · [Discuter du projet](#interested-in-this-project)`,
+[Consulter les preuves du flux et du matériel](#engineering-workflow) · [Voir la carte](#hardware)`,
                 soc: `Le travail sur le SOC combine un modèle physique ECM 3RC, un filtre de Kalman non linéaire UKF et un observateur résiduel LSTM. La page documente 12 scénarios MiL, dont les charges dynamiques, le vieillissement à 80 % SOH et les biais/bruits de mesure.
 
-[Consulter le flux SOC](#engineering-workflow) · [Voir la problématique initiale](#problem-statement) · [Explorer le périmètre du projet](#probable-causes)`
+[Consulter le flux SOC](#engineering-workflow) · [Voir la problématique initiale](#problem-statement) · [Explorer le périmètre du projet](#validation)`
             }
         },
         internship: {
@@ -260,11 +267,11 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
 [Open the PLC/HMI evidence](#section-1) · [Review engineering deliverables](#section-2)`,
                 plc: `At SMCV, Rafi worked with Siemens S7-1200 and TIA Portal to develop sequence logic and HMI screens for an industrial insertion process.
 
-[Open SMCV PLC/HMI evidence](#section-1) · [View the press HMI and thermal evidence](#3-nut-insertion-press-design-and-programming) · [Review engineering deliverables](#section-2)`,
+[Open SMCV PLC/HMI evidence](#section-1) · [View the press HMI and thermal evidence](#press) · [Review engineering deliverables](#section-2)`,
                 // Hidden from visitor answers and kept in source: [View the supervisor evaluation](#evaluation)
                 design: `Rafi designed and assessed two insertion concepts: a manual mechanical arm and a pneumatic press concept. The work connected Autodesk Inventor modelling, PLC/HMI control logic, and thermal validation.
 
-[Open the mechanical design evidence](#section-2) · [Review the press design](#3-nut-insertion-press-design-and-programming)`
+[Open the mechanical design evidence](#section-2) · [Review the press design](#press)`
             },
             fr: {
                 // Masqué des réponses aux visiteurs et conservé dans le code : [Voir l’évaluation du superviseur](#evaluation)
@@ -279,33 +286,34 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
 [Ouvrir les preuves PLC/IHM](#section-1) · [Consulter les livrables d’ingénierie](#section-2)`,
                 plc: `Chez SMCV, Rafi a travaillé avec Siemens S7-1200 et TIA Portal pour développer la logique séquentielle et les écrans IHM d’un procédé industriel d’insertion.
 
-[Ouvrir les preuves PLC/IHM](#section-1) · [Voir les preuves IHM de la presse et l’analyse thermique](#3-nut-insertion-press-design-and-programming) · [Consulter les livrables d’ingénierie](#section-2)`,
+[Ouvrir les preuves PLC/IHM](#section-1) · [Voir les preuves IHM de la presse et l’analyse thermique](#press) · [Consulter les livrables d’ingénierie](#section-2)`,
                 // Masqué des réponses aux visiteurs et conservé dans le code : [Voir l’évaluation du superviseur](#evaluation)
                 design: `Rafi a conçu et évalué deux concepts d’insertion : un bras mécanique manuel et un concept de presse pneumatique. Le travail a relié la modélisation Autodesk Inventor, la logique de commande PLC/IHM et la validation thermique.
 
-[Ouvrir les preuves de conception mécanique](#section-2) · [Consulter la conception de la presse](#3-nut-insertion-press-design-and-programming)`
+[Ouvrir les preuves de conception mécanique](#section-2) · [Consulter la conception de la presse](#press)`
             }
         }
     };
 
     const UI_COPY = {
         en: {
-            identity: 'JARVIS — Rafi’s AI Assistant',
-            assistantName: "JARVIS — Rafi's AI Assistant",
+            identity: 'Rafi’s AI assistant',
+            intro: 'Explore Rafi’s work',
+            topics: 'Topics', back: 'Back to chat', verify: 'Human verification',
+            hint: 'Pick a topic or ask your own question.',
+            checking: 'Connecting…',
             dialogLabel: "Chat with JARVIS — Rafi's AI Assistant",
-            greeting: "Ask me about Rafi’s experience, see the project proof, or contact him.",
-            online: 'Online',
+            online: 'Live chat available',
             offline: 'Offline',
-            apiUnavailable: 'API unavailable',
+            apiUnavailable: 'Live chat unavailable',
             openChat: 'Open JARVIS assistant',
             closeChat: 'Close chat',
-            dismiss: 'Dismiss',
             clearConversation: 'Clear conversation',
             sendMessage: 'Send message',
             message: 'Message',
-            inputPlaceholder: 'Type your message...',
+            inputPlaceholder: 'Ask JARVIS…',
             typing: 'Typing...',
-            newMessages: 'New messages',
+            newMessages: 'Jump to latest',
             copy: 'Copy',
             copied: 'Copied!',
             copyCode: 'Copy Code',
@@ -316,8 +324,8 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             emailRafi: 'Email Rafi',
             viewLinkedIn: 'View LinkedIn',
             exploreProject: 'Explore another project',
-            offlineBanner: "You're offline — messages can't be sent right now.",
-            privacy: 'Please don’t share confidential information.',
+            offlineBanner: 'You’re offline. Topics still work.',
+            privacy: 'Avoid sensitive details.',
             mistakes: 'AI can make mistakes',
             unexpected: 'An unexpected error occurred. Please try again.',
             offlineError: 'You’re offline. Reconnect and try again.',
@@ -333,26 +341,26 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             errorFallback: 'In the meantime, feel free to email Rafi directly at',
             interested: 'Interested in Rafi’s work?',
             ctaDescription: 'Explore the project evidence or contact Rafi about a potential collaboration.',
-            welcomeBack: 'Welcome back — what would you like to review next in Rafi’s work?',
             assistantReplied: 'Assistant replied: '
         },
         fr: {
-            identity: 'JARVIS — Assistant IA de Rafi',
-            assistantName: 'JARVIS — Assistant IA de Rafi',
+            identity: 'Assistant IA de Rafi',
+            intro: 'Découvrir le travail de Rafi',
+            topics: 'Sujets', back: 'Discussion', verify: 'Vérification humaine',
+            hint: 'Choisissez un sujet ou posez votre question.',
+            checking: 'Connexion…',
             dialogLabel: 'Discussion avec JARVIS — Assistant IA de Rafi',
-            greeting: 'Posez vos questions sur l’expérience de Rafi, consultez les preuves de ses projets ou contactez-le.',
-            online: 'En ligne',
+            online: 'Chat disponible',
             offline: 'Hors ligne',
-            apiUnavailable: 'API indisponible',
+            apiUnavailable: 'Chat indisponible',
             openChat: 'Ouvrir l’assistant JARVIS',
             closeChat: 'Fermer le chat',
-            dismiss: 'Fermer',
             clearConversation: 'Effacer la conversation',
             sendMessage: 'Envoyer le message',
             message: 'Message',
-            inputPlaceholder: 'Écrivez votre message...',
+            inputPlaceholder: 'Votre question…',
             typing: "En train d'écrire...",
-            newMessages: 'Nouveaux messages',
+            newMessages: 'Dernier message',
             copy: 'Copier',
             copied: 'Copié !',
             copyCode: 'Copier le code',
@@ -363,8 +371,8 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             emailRafi: 'Envoyer un e-mail à Rafi',
             viewLinkedIn: 'Voir LinkedIn',
             exploreProject: 'Explorer un autre projet',
-            offlineBanner: 'Vous êtes hors ligne — les messages ne peuvent pas être envoyés pour le moment.',
-            privacy: 'Ne partagez pas d’informations confidentielles.',
+            offlineBanner: 'Hors ligne. Les sujets restent accessibles.',
+            privacy: 'Évitez les données privées.',
             mistakes: 'L’IA peut se tromper',
             unexpected: 'Une erreur inattendue s’est produite. Veuillez réessayer.',
             offlineError: 'Vous êtes hors ligne. Reconnectez-vous et réessayez.',
@@ -380,7 +388,6 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             errorFallback: 'En attendant, vous pouvez écrire directement à Rafi à l’adresse',
             interested: 'Le travail de Rafi vous intéresse ?',
             ctaDescription: 'Explorez les preuves des projets ou contactez Rafi au sujet d’une éventuelle collaboration.',
-            welcomeBack: 'Bon retour — que souhaitez-vous examiner ensuite dans le travail de Rafi ?',
             assistantReplied: 'Réponse de l’assistant : '
         }
     };
@@ -390,7 +397,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     // ---------------------------------------------------------------
     let toggleBtn, closeBtn, clearBtn, windowEl, form, input, messages,
         sendBtn, stopBtn, scrollFab, charCounter, offlineBanner,
-        statusText, statusDot, statusPulse, announcer, badgeEl;
+        statusText, statusDot, topicsBtn, greeting, announcer, badgeEl;
 
     let isChatOpen = false;
     let isWaiting = false;
@@ -412,6 +419,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     let scrollFrame = null;
     let pendingSmoothScroll = false;
     let isRestoring = false;
+    let formatRestored = null;
     const analyticsQueue = [];
 
     function loadMarkdownLibs() {
@@ -431,13 +439,19 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             });
             return new Promise(function (resolve, reject) {
                 const script = document.createElement('script');
-                script.src = library.src;
+                script.src = new URL(library.src, siteRoot).href;
                 script.async = true;
-                script.integrity = library.integrity;
-                script.crossOrigin = 'anonymous';
+                // Local previews cannot use CORS for adjacent file URLs.
+                if (siteRoot.protocol !== 'file:') {
+                    script.integrity = library.integrity;
+                    script.crossOrigin = 'anonymous';
+                }
                 script.dataset.chatbotVendor = library.globalName;
                 script.addEventListener('load', resolve, { once: true });
-                script.addEventListener('error', reject, { once: true });
+                script.addEventListener('error', event => {
+                    script.remove();
+                    reject(event);
+                }, { once: true });
                 document.head.appendChild(script);
             });
         })).catch(function (error) {
@@ -447,10 +461,26 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         return markdownLibsPromise;
     }
 
-    function getWidgetCopy() {
+    // The short labels are separate from the complete questions sent in chat.
+    const TOPICS = {
+        default: [['About Rafi', 'Featured projects', 'Technical skills'],
+                  ['À propos de Rafi', 'Projets clés', 'Compétences techniques']],
+        bms: [['Project overview', 'What Rafi built', 'Charge estimation results'],
+              ['Le projet en bref', 'Réalisations de Rafi', 'Estimation de la charge']],
+        internship: [['Internship overview', 'PLC and operator screens', 'Design and testing'],
+                     ['Le stage en bref', 'Automate et écrans IHM', 'Conception et essais']],
+        thermal: [['Thermal model', 'Simulation tools', 'Key findings', 'Link to battery research'],
+                  ['Modèle thermique', 'Outils de simulation', 'Résultats', 'Lien avec les batteries']],
+        rendezvous: [['Orbital dynamics', 'Luenberger observer', 'Spacecraft rendezvous', 'Research status'],
+                     ['Dynamique orbitale', 'Observateur de Luenberger', 'Rendez-vous orbital', 'Avancement']],
+        waveguide: [['Project overview', 'Rafi’s contribution', 'Simulation results', 'Skills used'],
+                    ['Le projet en bref', 'Contribution de Rafi', 'Résultats de simulation', 'Compétences']]
+    };
+
+    function getWidgetCopy(key = getPageKey()) {
         const lang = getClientLang();
-        const pageKey = getPageKey();
-        return Object.assign({}, UI_COPY[lang], PAGE_CONTENT[pageKey]?.[lang] || PAGE_CONTENT.default[lang], { lang: lang, pageKey: pageKey });
+        return { ...UI_COPY[lang], ...PAGE_CONTENT[key][lang], lang, pageKey: key,
+            topicsList: TOPICS[key][lang === 'fr' ? 1 : 0] };
     }
 
     function getPageKey() {
@@ -459,7 +489,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         if (path.includes('project-waveguide')) return 'waveguide';
         if (path.includes('project-thermal')) return 'thermal';
         if (path.includes('project-rendezvous')) return 'rendezvous';
-        if (path.includes('internship-onee') || path.includes('internship-smcv')) return 'internship';
+        if (path.includes('internship-smcv')) return 'internship';
         return 'default';
     }
 
@@ -480,7 +510,14 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         return 'homepage';
     }
 
+    function topicCopy() {
+        const page = getPageKey();
+        return getWidgetCopy(connectionState === 'online' || LOCAL_EVIDENCE_REPLIES[page] ? page : 'default');
+    }
+
     function getLocalEvidenceReply(text, copy) {
+        // Pages without built-in project answers can still offer profile topics.
+        if (!LOCAL_EVIDENCE_REPLIES[copy.pageKey]) copy = getWidgetCopy('default');
         const replies = LOCAL_EVIDENCE_REPLIES[copy.pageKey]?.[copy.lang];
         if (!replies) return null;
         if (text === copy.suggestions[0]) return replies.summary;
@@ -522,430 +559,152 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         cacheDom();
         wireEvents();
         setupVisualViewport();
-        setupTeaser();
         restoreConversation();
         loadUnreadCount();
-        setupReturningVisitor();
         setOfflineState(!navigator.onLine);
         refreshIcons();
     }
 
     function injectMarkup() {
-        if (document.getElementById('chatbot-container')) return;
-        document.body.insertAdjacentHTML('beforeend', widgetMarkup());
+        if (widgetRoot.getElementById('chatbot-container')) return;
+        const styles = document.createElement('link');
+        styles.rel = 'stylesheet';
+        styles.href = new URL('css/chatbot.css?v=1', siteRoot).href;
+        if (!isolated) {
+            document.head.appendChild(styles);
+            document.body.insertAdjacentHTML('beforeend', widgetMarkup());
+            return;
+        }
+
+        // Standalone pages have their own layouts. Keep the widget's utilities local.
+        const host = document.createElement('div');
+        host.id = 'jarvis-widget';
+        document.body.appendChild(host);
+        widgetRoot = host.attachShadow({ mode: 'open' });
+        widgetRoot.innerHTML = widgetMarkup();
+        const utilities = document.createElement('link');
+        utilities.rel = 'stylesheet';
+        utilities.href = new URL('css/tailwind.min.css', siteRoot).href;
+        widgetRoot.prepend(utilities, styles);
     }
 
     function cacheDom() {
-        toggleBtn = document.getElementById('chatbot-toggle-btn');
-        closeBtn = document.getElementById('chatbot-close-btn');
-        clearBtn = document.getElementById('chatbot-clear-btn');
-        windowEl = document.getElementById('chatbot-window');
-        form = document.getElementById('chatbot-form');
-        input = document.getElementById('chatbot-input');
-        messages = document.getElementById('chatbot-messages');
-        sendBtn = document.getElementById('chatbot-send-btn');
-        stopBtn = document.getElementById('chatbot-stop-btn');
-        scrollFab = document.getElementById('chatbot-scroll-fab');
-        charCounter = document.getElementById('chatbot-char-counter');
-        offlineBanner = document.getElementById('chatbot-offline-banner');
-        statusText = document.getElementById('chatbot-status-text');
-        statusDot = document.getElementById('chatbot-status-dot');
-        statusPulse = document.getElementById('chatbot-status-pulse');
-        announcer = document.getElementById('chatbot-sr-announcer');
-        badgeEl = document.getElementById('chatbot-badge');
+        toggleBtn = widgetRoot.getElementById('chatbot-toggle-btn');
+        closeBtn = widgetRoot.getElementById('chatbot-close-btn');
+        clearBtn = widgetRoot.getElementById('chatbot-clear-btn');
+        windowEl = widgetRoot.getElementById('chatbot-window');
+        form = widgetRoot.getElementById('chatbot-form');
+        input = widgetRoot.getElementById('chatbot-input');
+        messages = widgetRoot.getElementById('chatbot-messages');
+        sendBtn = widgetRoot.getElementById('chatbot-send-btn');
+        stopBtn = widgetRoot.getElementById('chatbot-stop-btn');
+        scrollFab = widgetRoot.getElementById('chatbot-scroll-fab');
+        charCounter = widgetRoot.getElementById('chatbot-char-counter');
+        offlineBanner = widgetRoot.getElementById('chatbot-offline-banner');
+        statusText = widgetRoot.getElementById('chatbot-status-text');
+        statusDot = widgetRoot.getElementById('chatbot-status-dot');
+        topicsBtn = widgetRoot.getElementById('chatbot-topics-btn');
+        greeting = widgetRoot.getElementById('chatbot-greeting');
+        announcer = widgetRoot.getElementById('chatbot-sr-announcer');
+        badgeEl = widgetRoot.getElementById('chatbot-badge');
     }
 
     // ---------------------------------------------------------------
     // Markup (template strings, no framework dependency)
     // ---------------------------------------------------------------
+    function jarvisMark() {
+        return `<svg class="jr-mark" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+            <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-opacity=".32"/>
+            <ellipse cx="20" cy="20" rx="20" ry="8" transform="rotate(-38 20 20)" stroke="currentColor" stroke-width="1.2"/>
+            <path fill="currentColor" d="M20 7c1.4 9 4 11.6 13 13-9 1.4-11.6 4-13 13-1.4-9-4-11.6-13-13 9-1.4 11.6-4 13-13Z"/>
+            <circle cx="33.6" cy="6.5" r="2.2" fill="currentColor"/>
+        </svg>`;
+    }
+
     function widgetMarkup() {
         const copy = getWidgetCopy();
-        return `
-        <style>
-            /* ── Chatbot self-contained styles ─────────────────────────── */
-            /* Sizing & layout classes missing from compiled Tailwind */
-            #chatbot-window {
-                height: min(550px, calc(100vh - 7rem));
-                height: min(550px, calc(100dvh - 7rem));
-                min-height: min(300px, calc(100vh - 7rem));
-                min-height: min(300px, calc(100dvh - 7rem));
-                background-color: rgba(5,5,5,0.98) !important;
-                backdrop-filter: blur(24px) !important;
-                -webkit-backdrop-filter: blur(24px) !important;
-            }
-            .w-\\[350px\\] { width: 350px; }
-            @media (min-width:640px) { .sm\\:w-\\[400px\\] { width: 400px; } }
-            .h-\\[auto\\] { height: auto; }
-            .min-h-\\[300px\\] { min-height: 300px; }
-            .max-h-\\[550px\\] { max-height: 550px; max-height: min(550px, calc(100vh - 7rem)); max-height: min(550px, calc(100dvh - 7rem)); }
-            .max-h-\\[80vh\\] { max-height: 80vh; }
-            .max-w-\\[90\\%\\] { max-width: 90%; }
-            .max-w-\\[85\\%\\] { max-width: 85%; }
-            .min-h-0 { min-height: 0; }
-            .z-\\[100\\] { z-index: 100; }
-            #chatbot-window > :first-child,
-            #chatbot-window > :last-child,
-            #chatbot-offline-banner { flex: 0 0 auto; }
-            #chatbot-window > .relative,
-            #chatbot-messages { min-height: 0; }
-
-            /* Custom font sizes */
-            .text-\\[15px\\] { font-size: 15px; }
-            .text-\\[13\\.5px\\] { font-size: 13.5px; }
-            .text-\\[13px\\] { font-size: 13px; }
-            .text-\\[11\\.5px\\] { font-size: 11.5px; }
-            .text-\\[11px\\] { font-size: 11px; }
-            .text-\\[10\\.5px\\] { font-size: 10.5px; }
-            .text-\\[10px\\] { font-size: 10px; }
-            .text-\\[9px\\] { font-size: 9px; }
-
-            /* Background colors */
-            .bg-\\[\\#050505\\]\\/80 { background-color: rgba(5,5,5,0.8); }
-            .bg-black { background-color: rgb(0,0,0); }
-            .bg-black\\/80 { background-color: rgba(0,0,0,0.8); }
-            .bg-black\\/50 { background-color: rgba(0,0,0,0.5); }
-            .bg-black\\/40 { background-color: rgba(0,0,0,0.4); }
-            .hover\\:bg-black:hover { background-color: rgb(0,0,0); }
-            .bg-white\\/5 { background-color: rgba(255,255,255,0.05); }
-            .bg-white\\/10 { background-color: rgba(255,255,255,0.1); }
-            .hover\\:bg-white\\/5:hover { background-color: rgba(255,255,255,0.05); }
-            .hover\\:bg-white\\/10:hover { background-color: rgba(255,255,255,0.1); }
-            .hover\\:bg-white\\/20:hover { background-color: rgba(255,255,255,0.2); }
-            .focus\\:bg-white\\/10:focus { background-color: rgba(255,255,255,0.1); }
-
-            /* Border colors */
-            .border-white\\/10 { border-color: rgba(255,255,255,0.1); }
-            .border-white\\/5 { border-color: rgba(255,255,255,0.05); }
-            .border-black\\/50 { border-color: rgba(0,0,0,0.5); }
-
-            /* Error state (red) */
-            .bg-red-950\\/40 { background-color: rgba(69,10,10,0.4); }
-            .border-red-500\\/30 { border-color: rgba(239,68,68,0.3); }
-            .text-red-100 { color: rgb(254,226,226); }
-            .text-red-200 { color: rgb(254,202,202); }
-            .text-red-300 { color: rgb(252,165,165); }
-            .text-red-400 { color: rgb(248,113,113); }
-            .hover\\:text-red-200:hover { color: rgb(254,202,202); }
-
-            /* Offline banner (amber) */
-            .bg-amber-500\\/10 { background-color: rgba(245,158,11,0.1); }
-            .text-amber-300 { color: rgb(252,211,77); }
-            .border-amber-500\\/20 { border-color: rgba(245,158,11,0.2); }
-
-            /* Transition duration */
-            .duration-400 { transition-duration: 400ms; }
-
-            /* Shadow utilities — applied via IDs to avoid CSS escape conflicts in JS template literals */
-            #chatbot-window { box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(var(--primary-rgb, 6, 182, 212), 0.15), 0 0 40px -12px rgba(var(--primary-rgb, 6, 182, 212), 0.25); }
-            #chatbot-container .bot-toggle-btn { box-shadow: none; }
-            [id="chatbot-toggle-btn"] [data-lucide="bot"] { filter: drop-shadow(0 0 8px rgba(var(--primary-rgb, 6, 182, 212), 0.8)); }
-
-            /* Group toggle for open/close icon swap */
-            .group.chat-open .group-\\[\\.chat-open\\]\\:hidden { display: none; }
-            .group.chat-open .group-\\[\\.chat-open\\]\\:block { display: block; }
-
-            /* Missing Tailwind Utilities */
-            .pointer-events-auto { pointer-events: auto !important; }
-
-            /* ── Adaptive theming ──────────────────────────────────────────
-               The widget is self-contained and looks right dropped onto any
-               page (falls back to the original cyan brand color below). But
-               if the host page defines --accent-color / --primary-rgb (this
-               portfolio's Glass/Volt/Deep Sea/Obsidian theme system), the
-               widget picks those up automatically — including live, the
-               instant the visitor switches themes, since CSS variables
-               re-cascade the moment the theme class changes. No JS wiring
-               needed for this to stay in sync. */
-            .text-cyan-300, .text-cyan-400,
-            .hover\\:text-cyan-300:hover, .hover\\:text-cyan-400:hover {
-                color: var(--accent-color, #06b6d4) !important;
-            }
-            .text-cyan-400\\/70 { color: rgba(var(--primary-rgb, 6, 182, 212), 0.7) !important; }
-            .bg-cyan-400, .bg-cyan-500 { background-color: var(--accent-color, #06b6d4) !important; }
-            .bg-cyan-500\\/50 { background-color: rgba(var(--primary-rgb, 6, 182, 212), 0.5) !important; }
-            .hover\\:border-cyan-400:hover { border-color: var(--accent-color, #06b6d4) !important; }
-            .border-cyan-500\\/50, .focus\\:border-cyan-500\\/50:focus { border-color: rgba(var(--primary-rgb, 6, 182, 212), 0.5) !important; }
-            .border-cyan-500\\/40, .hover\\:border-cyan-500\\/40:hover { border-color: rgba(var(--primary-rgb, 6, 182, 212), 0.4) !important; }
-            .border-cyan-500\\/30 { border-color: rgba(var(--primary-rgb, 6, 182, 212), 0.3) !important; }
-            .from-cyan-500\\/30.to-cyan-500\\/5 {
-                background-image: linear-gradient(to bottom right, rgba(var(--primary-rgb, 6, 182, 212), 0.3), rgba(var(--primary-rgb, 6, 182, 212), 0.05)) !important;
-            }
-
-            /* ── Animations ────────────────────────────────────────────── */
-            @keyframes slideUpFade { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-            @keyframes typingPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
-            @keyframes chatbotStatusPulse { 0%, 100% { transform: scale(0.9); opacity: 0.65; } 50% { transform: scale(1.18); opacity: 1; } }
-            @keyframes chatbotButtonIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-            @keyframes chatbotButtonSquish { 0% { transform: scale(1); } 45% { transform: scale(0.94); } 100% { transform: scale(1); } }
-            @keyframes chatbotLauncherNudge { 0%, 88%, 100% { transform: translateY(0) rotate(0); } 92% { transform: translateY(-3px) rotate(-2deg); } 96% { transform: translateY(0) rotate(2deg); } }
-            @keyframes chatbotPanelDrift { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } }
-            @keyframes chatbotCursorBlink { 0%, 45% { opacity: 1; } 46%, 100% { opacity: 0; } }
-            .chat-msg-animate { animation: slideUpFade 0.22s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
-            .bot-icon-animate { transition: opacity 150ms ease, color 150ms ease; }
-            .typing-dot { animation: typingPulse 1.1s ease-in-out infinite; }
-            #chatbot-status-pulse { animation: chatbotStatusPulse 1.8s ease-in-out infinite; transform-origin: center; }
-            #chatbot-toggle-btn:not(.hidden) { animation: chatbotLauncherNudge 12s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
-            #chatbot-window { background-image: radial-gradient(circle at 15% 10%, rgba(var(--primary-rgb, 6, 182, 212), 0.07), transparent 38%), linear-gradient(135deg, rgba(5,5,5,0.98), rgba(8,12,16,0.98), rgba(5,5,5,0.98)); background-size: 180% 180%; animation: chatbotPanelDrift 18s ease-in-out infinite; }
-            .chatbot-typewriter-cursor { display: inline-block; margin-left: 0.08em; color: var(--accent-color, #67e8f9); animation: chatbotCursorBlink 720ms steps(1, end) infinite; }
-            .chatbot-fab-in { animation: slideUpFade 0.18s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
-            #chatbot-messages { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.35) transparent; }
-            #chatbot-messages::-webkit-scrollbar { width: 6px; }
-            #chatbot-messages::-webkit-scrollbar-track { background: transparent; }
-            #chatbot-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.35); border-radius: 4px; }
-            #chatbot-messages::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.55); }
-            #chatbot-messages { mask-image: linear-gradient(to bottom, transparent 0, black 20px, black calc(100% - 20px), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 20px, black calc(100% - 20px), transparent 100%); }
-            .chatbot-first-open-actions { align-items: stretch; }
-            .chatbot-first-open-actions .suggestion-chip {
-                min-width: 0;
-                min-height: 3.25rem;
-                padding: 0.65rem 0.7rem;
-                border-radius: 0.9rem;
-                line-height: 1.25;
-                border-color: rgba(255,255,255,0.18);
-                background: rgba(255,255,255,0.07);
-                color: rgb(226 232 240);
-                opacity: 0;
-                animation: chatbotButtonIn 320ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
-            }
-            .chatbot-first-open-actions .suggestion-chip:nth-child(1) { animation-delay: 80ms; }
-            .chatbot-first-open-actions .suggestion-chip:nth-child(2) { animation-delay: 170ms; }
-            .chatbot-first-open-actions .suggestion-chip:nth-child(3) { animation-delay: 260ms; }
-            .chatbot-first-open-actions .suggestion-chip:nth-child(4) { animation-delay: 350ms; }
-            .chatbot-first-open-actions .suggestion-chip.is-pressed {
-                animation: chatbotButtonSquish 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
-            }
-            .chatbot-first-open-actions .suggestion-chip:hover {
-                border-color: rgba(var(--primary-rgb, 34, 211, 238), 0.58);
-                background: rgba(var(--primary-rgb, 34, 211, 238), 0.1);
-                color: rgb(207 250 254);
-            }
-            .chatbot-quick-links {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 0.5rem 0.8rem;
-                margin: 0.75rem 0 0 2.25rem;
-            }
-            .chatbot-quick-link {
-                color: rgba(203, 213, 225, 0.92);
-                font-size: 11px;
-                font-weight: 650;
-                text-decoration: underline;
-                text-decoration-color: rgba(var(--primary-rgb, 34, 211, 238), 0.55);
-                text-underline-offset: 3px;
-            }
-            .chatbot-quick-link:hover {
-                color: rgb(165 243 252);
-            }
-            .chatbot-first-open-actions .suggestion-chip--primary {
-                border-color: rgba(var(--primary-rgb, 34, 211, 238), 0.62);
-                background: rgba(var(--primary-rgb, 34, 211, 238), 0.13);
-                color: rgb(165 243 252);
-                box-shadow: inset 0 0 0 1px rgba(var(--primary-rgb, 34, 211, 238), 0.08);
-            }
-            .chatbot-first-open-actions .suggestion-chip--primary:hover {
-                border-color: rgba(var(--primary-rgb, 34, 211, 238), 0.9);
-                background: rgba(var(--primary-rgb, 34, 211, 238), 0.2);
-                color: white;
-            }
-            .chatbot-cta-card [data-cta="email"] {
-                border-color: rgba(var(--primary-rgb, 34, 211, 238), 0.5);
-                background: rgba(var(--primary-rgb, 34, 211, 238), 0.14);
-                color: rgb(165 243 252);
-            }
-            #chatbot-input { resize: none; max-height: ${CONFIG.MAX_TEXTAREA_PX}px; overflow-y: hidden; }
-            #chatbot-input::-webkit-scrollbar { width: 4px; }
-            #chatbot-input::-webkit-scrollbar-track { background: transparent; }
-            #chatbot-input::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
-            #chatbot-input::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
-            #chatbot-input:focus { box-shadow: 0 0 0 1px rgba(var(--primary-rgb, 34, 211, 238), 0.26), 0 0 18px rgba(var(--primary-rgb, 34, 211, 238), 0.12); }
-            .chatbot-msg-actions { opacity: 0.72; min-height: 1.5rem; flex-wrap: wrap; transition: opacity 0.15s ease; }
-            .chatbot-ai-row:hover .chatbot-msg-actions,
-            .chatbot-msg-actions:focus-within { opacity: 1; }
-            #chatbot-clear-btn,
-            #chatbot-close-btn,
-            #chatbot-send-btn,
-            #chatbot-stop-btn,
-            .chatbot-msg-action-btn {
-                min-width: 44px;
-                min-height: 44px;
-            }
-            #chatbot-clear-btn,
-            #chatbot-close-btn { padding: 0.625rem; }
-            #chatbot-send-btn,
-            #chatbot-stop-btn { width: auto; height: auto; padding: 0.75rem; }
-            .chatbot-msg-action-btn { padding: 0.75rem 0.625rem; border-radius: 0.375rem; }
-            .suggestion-chip,
-            .chatbot-retry-btn,
-            .chatbot-cta-btn,
-            #chatbot-teaser-close,
-            .code-copy-btn {
-                min-width: 44px;
-                min-height: 44px;
-            }
-            .suggestion-chip { padding: 0.75rem 1rem; }
-            .chatbot-retry-btn { padding: 0.75rem 0.625rem; }
-            .chatbot-cta-btn { padding: 0.75rem; }
-            #chatbot-teaser-close { padding: 0.75rem; }
-            .code-copy-btn { padding: 0.75rem; }
-            /* Keep the teaser as a compact notification card, not a full-width bar. */
-            #chatbot-teaser {
-                width: min(300px, calc(100vw - 2rem));
-                max-width: 300px;
-                box-sizing: border-box;
-            }
-            #chatbot-teaser > div {
-                width: 100%;
-                min-width: 0;
-            }
-            #chatbot-teaser .flex-1 {
-                min-width: 0;
-            }
-            #chatbot-teaser p {
-                overflow-wrap: anywhere;
-            }
-            #chatbot-teaser-close {
-                flex: 0 0 44px;
-                width: 44px;
-                height: 44px;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-            .chatbot-teaser-identity {
-                letter-spacing: 0;
-                text-transform: none;
-            }
-            #chatbot-toggle-btn:focus-visible,
-            #chatbot-close-btn:focus-visible,
-            #chatbot-clear-btn:focus-visible,
-            #chatbot-send-btn:focus-visible,
-            #chatbot-stop-btn:focus-visible,
-            .suggestion-chip:focus-visible,
-            .chatbot-msg-action-btn:focus-visible,
-            #chatbot-input:focus-visible { outline: 2px solid rgba(var(--primary-rgb, 34, 211, 238), 0.8); outline-offset: 2px; }
-            @media (prefers-reduced-motion: reduce) {
-                .bot-toggle-btn, .bot-icon-animate, .typing-dot, .chat-msg-animate, .chatbot-fab-in,
-                #chatbot-status-pulse, #chatbot-toggle-btn:not(.hidden), #chatbot-window, .chatbot-typewriter-cursor,
-                .chatbot-first-open-actions .suggestion-chip { animation: none !important; opacity: 1 !important; transform: none !important; }
-                #chatbot-window, #chatbot-teaser { transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease !important; transform: none !important; }
-            }
-            @media (max-width: 479px) {
-                #chatbot-container { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; }
-                #chatbot-window {
-                    width: 100%;
-                    height: min(550px, calc(100dvh - 5.5rem));
-                    max-height: calc(100dvh - 5.5rem);
-                }
-                #chatbot-toggle-btn { width: 3rem; height: 3rem; }
-                .chatbot-first-open-actions { padding-left: 2.25rem; }
-                .chatbot-first-open-actions .suggestion-chip {
-                    min-height: 2.8rem;
-                    padding: 0.48rem 0.5rem;
-                    font-size: 10.5px;
-                }
-                #chatbot-greeting > .flex > .chat-markdown {
-                    padding: 0.75rem 0.9rem;
-                    font-size: 12.5px;
-                }
-            }
-        </style>
-        <div id="chatbot-container" class="fixed bottom-6 right-6 z-[100] font-sans flex flex-col items-end gap-4 pointer-events-none">
-                <div id="chatbot-window" role="dialog" aria-label="${copy.dialogLabel}" class="hidden flex-col w-[350px] sm:w-[400px] h-auto min-h-[300px] max-h-[550px] bg-[#050505]/80 backdrop-blur-2xl border-t border-l border-white/10 border-b border-r border-black/50 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] overflow-hidden transition-[transform,opacity] duration-200 ease-out transform scale-95 opacity-0 origin-bottom-right pointer-events-auto">
-                <div class="flex items-center justify-between px-5 py-4 bg-white/5 border-b border-white/10 backdrop-blur-md">
-                    <div class="flex items-center gap-3">
-                        <div class="relative flex h-2.5 w-2.5 mt-0.5">
-                            <span id="chatbot-status-pulse" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                            <span id="chatbot-status-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500" style="box-shadow: 0 0 8px rgba(var(--primary-rgb, 6, 182, 212), 0.8);"></span>
-                        </div>
-                        <div>
-                        <h3 class="text-white font-semibold text-[15px] tracking-wide m-0 leading-none antialiased">${copy.identity}</h3>
-                            <p id="chatbot-status-text" aria-live="polite" aria-atomic="true" class="text-[10.5px] text-cyan-400/70 m-0 leading-none mt-1">${copy.online}</p>
-                        </div>
+        return `<div id="chatbot-container">
+            <div id="chatbot-window" class="hidden" role="dialog" tabindex="-1" aria-label="${copy.dialogLabel}">
+                <div class="jr-header">
+                    ${jarvisMark()}
+                    <div class="jr-brand">
+                        <strong>JARVIS</strong>
+                        <span>${copy.identity}</span>
                     </div>
-                    <div class="flex items-center gap-1">
-                        <button id="chatbot-clear-btn" type="button" class="text-slate-500 hover:text-white transition-colors duration-300 p-1.5 rounded-full hover:bg-white/5" aria-label="${copy.clearConversation}" title="${copy.clearConversation}">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                        </button>
-                    <button id="chatbot-close-btn" type="button" class="text-slate-400 hover:text-white transition-colors duration-300 hover:rotate-90 p-1.5 rounded-full hover:bg-white/5" aria-label="${copy.closeChat}">
-                            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </div>
-                <div id="chatbot-offline-banner" class="hidden px-4 py-2 text-[11px] text-center bg-amber-500/10 text-amber-300 border-b border-amber-500/20">${copy.offlineBanner}</div>
-                <div class="relative flex-1 flex flex-col min-h-0">
-                    <div id="chatbot-messages" role="log" aria-label="Conversation" class="flex-1 min-h-0 p-5 overflow-y-auto flex flex-col gap-4 scroll-smooth text-[13.5px] tracking-wide antialiased">
-                        ${greetingBlockHTML()}
-                    </div>
-                    <button id="chatbot-scroll-fab" type="button" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/80 border border-cyan-500/40 text-cyan-300 text-[11px] font-medium shadow-lg hover:bg-black transition-colors chatbot-fab-in">
-                        <i data-lucide="arrow-down" class="w-3 h-3" aria-hidden="true"></i> ${copy.newMessages}
+                    <button id="chatbot-clear-btn" type="button" hidden aria-label="${copy.clearConversation}" title="${copy.clearConversation}">
+                        <i data-lucide="trash-2" aria-hidden="true"></i>
+                    </button>
+                    <button id="chatbot-close-btn" type="button" aria-label="${copy.closeChat}" title="${copy.closeChat}">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                     </button>
                 </div>
-                <div class="p-4 bg-black/40 border-t border-white/5 backdrop-blur-md">
-                    <form id="chatbot-form" class="relative flex items-end">
-                        <span id="chatbot-char-counter" class="hidden absolute -top-5 right-1 text-[10px] text-slate-500"></span>
-                        <textarea id="chatbot-input" rows="1" maxlength="${CONFIG.MAX_MESSAGE_LENGTH}" class="w-full bg-white/5 border border-white/10 focus:border-cyan-500/50 focus:bg-white/10 focus:ring-0 rounded-2xl pl-4 pr-12 py-3 mb-0 text-[14px] text-white placeholder-slate-400 outline-none transition-[border-color,background-color,box-shadow] duration-200 ease-out shadow-inner" placeholder="${copy.inputPlaceholder}" aria-label="${copy.message}"></textarea>
-                        <button type="submit" id="chatbot-send-btn" class="absolute w-9 h-9 flex items-center justify-center rounded-full bg-transparent hover:bg-white/10 text-cyan-400 transition-colors duration-300 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed" style="right: 0.5rem; bottom: 0.5rem;" aria-label="${copy.sendMessage}">
-                            <i data-lucide="send" class="w-4 h-4 ml-0.5" aria-hidden="true"></i>
+                <div id="chatbot-offline-banner" class="hidden" role="status">${copy.offlineBanner}</div>
+                <div class="jr-thread">
+                    <div id="chatbot-messages" hidden role="log" aria-label="Conversation"></div>
+                    <button id="chatbot-scroll-fab" type="button" class="hidden" aria-label="${copy.newMessages}" title="${copy.newMessages}">
+                        <i data-lucide="arrow-down" aria-hidden="true"></i>
+                    </button>
+                    ${greetingBlockHTML()}
+                </div>
+                <div class="jr-composer">
+                    <div class="jr-tools">
+                        <span class="jr-status"><span id="chatbot-status-dot"></span><span id="chatbot-status-text" aria-live="polite"></span></span>
+                        <button id="chatbot-topics-btn" type="button" aria-controls="chatbot-greeting" aria-expanded="true" hidden>
+                            <i data-lucide="list" aria-hidden="true"></i><span>${copy.topics}</span>
                         </button>
-                        <button type="button" id="chatbot-stop-btn" class="hidden absolute w-9 h-9 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-red-400 transition-colors duration-300" style="right: 0.5rem; bottom: 0.5rem;" aria-label="${copy.cancel}" title="${copy.cancel}">
-                            <i data-lucide="square" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </div>
+                    <form id="chatbot-form">
+                        <textarea id="chatbot-input" rows="1" maxlength="${CONFIG.MAX_MESSAGE_LENGTH}" placeholder="${copy.inputPlaceholder}" aria-label="${copy.message}"></textarea>
+                        <span id="chatbot-char-counter" class="hidden"></span>
+                        <button type="submit" id="chatbot-send-btn" disabled aria-label="${copy.sendMessage}">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button type="button" id="chatbot-stop-btn" class="hidden" aria-label="${copy.cancel}" title="${copy.cancel}">
+                            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor"/></svg>
                         </button>
                     </form>
-                    <div id="chatbot-turnstile" class="mt-2 flex justify-center" role="group" aria-label="Human verification"></div>
-                    <div class="text-[11px] leading-relaxed text-center text-slate-400 pt-3 mt-1 font-medium">${copy.mistakes} · ${copy.privacy}</div>
+                    <div id="chatbot-turnstile" role="group" aria-label="${copy.verify}"></div>
+                    <p class="jr-privacy">${copy.mistakes} · ${copy.privacy}</p>
                 </div>
             </div>
-            <div id="chatbot-teaser" style="background-color: rgba(8, 8, 12, 0.9);" class="hidden relative mb-3 p-3.5 rounded-2xl bg-[#08080c]/90 backdrop-blur-xl border border-cyan-500/30 text-white shadow-[0_10px_30px_rgba(0,0,0,0.6),0_0_20px_rgba(var(--primary-rgb,6,182,212),0.2)] pointer-events-auto cursor-pointer max-w-[280px] transition-[transform,opacity] duration-200 ease-out transform scale-95 opacity-0 origin-bottom-right">
-                <div class="flex items-start gap-3">
-                    <div class="relative flex-shrink-0 mt-0.5">
-                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500/30 to-cyan-500/10 border border-cyan-500/40 flex items-center justify-center">
-                            <i data-lucide="bot" class="w-4 h-4 text-cyan-400"></i>
-                        </div>
-                        <span class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-black"></span>
-                    </div>
-                    <div class="flex-1 min-w-0 pr-2">
-                        <div class="flex items-center gap-1.5 mb-0.5">
-                            <span class="chatbot-teaser-identity text-[11px] font-semibold text-cyan-300">${copy.identity}</span>
-                        </div>
-                        <p class="text-[12.5px] text-slate-200 m-0 leading-snug font-normal">${copy.teaser}</p>
-                    </div>
-                    <button id="chatbot-teaser-close" type="button" class="text-slate-400 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10 -mt-1 -mr-1" aria-label="${copy.dismiss}">
-                        <i data-lucide="x" class="w-3.5 h-3.5 pointer-events-none"></i>
-                    </button>
-                </div>
-            </div>
-            <button id="chatbot-toggle-btn" type="button" class="relative w-14 h-14 rounded-full bg-black/80 backdrop-blur-md border border-cyan-500/50 text-white hover:bg-black hover:border-cyan-400 transition-[transform,background-color,border-color] duration-180 flex items-center justify-center group bot-toggle-btn pointer-events-auto" aria-labelledby="chatbot-toggle-label" aria-expanded="false" aria-controls="chatbot-window">
-                <i data-lucide="bot" class="w-6 h-6 group-[.chat-open]:hidden text-cyan-400 bot-icon-animate" style="filter: drop-shadow(0 0 8px rgba(var(--primary-rgb, 6, 182, 212), 0.8));" aria-hidden="true"></i>
-                <i data-lucide="chevron-down" class="w-6 h-6 hidden group-[.chat-open]:block text-cyan-300" aria-hidden="true"></i>
+            <button id="chatbot-toggle-btn" type="button" aria-labelledby="chatbot-toggle-label" aria-expanded="false" aria-controls="chatbot-window">
+                ${jarvisMark()}
                 <span id="chatbot-toggle-label" class="sr-only">${copy.openChat}</span>
-                <span id="chatbot-badge" class="hidden absolute -top-1 -right-1 flex h-5.5 w-5.5 items-center justify-center rounded-full bg-red-500 text-[11px] font-bold text-white shadow-lg ring-2 ring-black animate-pulse" aria-hidden="true">1</span>
+                <span id="chatbot-badge" class="hidden" aria-hidden="true"></span>
             </button>
         </div>
         <div id="chatbot-sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>`;
     }
 
     function greetingBlockHTML() {
-        const copy = getWidgetCopy();
-        const chips = copy.suggestions.map(function (prompt) {
-            const isPrimary = copy.pageKey === 'default'
-                ? prompt === copy.suggestions[0]
-                : prompt.toLowerCase().includes('recruiter') || prompt.toLowerCase().includes('recruteur');
-            const action = copy.pageKey === 'default' && isPrimary ? 'recruiter-snapshot' : 'page-recruiter-action';
-            return '<button type="button" class="suggestion-chip ' + (isPrimary ? 'suggestion-chip--primary ' : '') + 'px-4 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-cyan-500/40 text-[12px] text-slate-300 hover:text-cyan-300 transition-[background-color,border-color,color,transform] duration-180" data-action="' + action + '" data-prompt="' + prompt.replace(/"/g, '&quot;') + '">' + prompt + '</button>';
+        const copy = topicCopy();
+        const fr = copy.lang === 'fr';
+        const intro = copy.pageKey === 'bms' ? (fr ? 'Le BMS intelligent' : 'Smart battery management')
+            : copy.pageKey === 'internship' ? (fr ? 'Le stage chez SMCV' : 'Rafi’s work at SMCV') : copy.intro;
+        const icons = ['user-round', 'layers-3', 'cpu', 'lightbulb'];
+        const chips = copy.topicsList.map((title, i) => {
+            const prompt = copy.suggestions[i].replace(/"/g, '&quot;');
+            return `<button type="button" class="suggestion-chip" data-prompt="${prompt}">
+                <i data-lucide="${icons[i]}" aria-hidden="true"></i>
+                <span>${title}</span>
+                <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>`;
         }).join('');
-        return '<div id="chatbot-greeting" class="self-start max-w-[90%] chat-msg-animate">'
-            + '<div class="flex items-start gap-3">' + avatarHTML()
-            + '<div class="inline-block px-5 py-4 rounded-2xl rounded-tl-sm bg-black/50 border border-white/5 text-slate-300 chat-markdown shadow-sm">'
-            + '<p class="leading-relaxed m-0">' + copy.greeting + '</p></div></div>'
-            + '<div id="chatbot-suggestions" class="chatbot-first-open-actions grid grid-cols-2 gap-2 mt-3 pl-9">' + chips + '</div>'
-            + '<div class="chatbot-quick-links" aria-label="Direct actions">'
-            + '<a class="chatbot-quick-link" href="mailto:nasrollahrafi@gmail.com">' + copy.emailRafi + '</a>'
-            + '</div></div>';
+        return `<div id="chatbot-greeting" data-page="${copy.pageKey}">
+            <h3>${intro}</h3>
+            <p>${copy.hint}</p>
+            <div id="chatbot-suggestions">${chips}</div>
+            <div class="jr-contact">
+                <a href="mailto:nasrollahrafi@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>${copy.emailRafi}</a>
+                <a href="https://www.linkedin.com/in/nasrallah-rafi-4834862a2" rel="noopener noreferrer" target="_blank"><i data-lucide="external-link" aria-hidden="true"></i>LinkedIn</a>
+            </div>
+        </div>`;
     }
 
     function avatarHTML() {
-        return '<div class="flex-shrink-0 w-6 h-6 rounded-full bg-gradient-to-br from-cyan-500/30 to-cyan-500/5 border border-cyan-500/30 flex items-center justify-center mt-0.5" aria-hidden="true"><i data-lucide="bot" class="w-3 h-3 text-cyan-400"></i></div>';
+        return '<span class="jr-avatar" aria-hidden="true">' + jarvisMark() + '</span>';
     }
+
 
     // ---------------------------------------------------------------
     // Event wiring
@@ -953,10 +712,17 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     function wireEvents() {
         toggleBtn.addEventListener('click', toggleChat);
         closeBtn.addEventListener('click', toggleChat);
+        topicsBtn.addEventListener('click', () => {
+            showTopics(greeting.hidden);
+            if (!greeting.hidden) greeting.querySelector('button').focus({ preventScroll: true });
+        });
         clearBtn.addEventListener('click', clearConversation);
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && isChatOpen) toggleChat();
+            if (e.key === 'Escape' && isChatOpen) {
+                if (hasInteracted && !greeting.hidden) showTopics(false);
+                else toggleChat();
+            }
             if (e.key === 'Tab' && isChatOpen) trapFocus(e);
         });
 
@@ -966,7 +732,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         });
 
         input.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
+            if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
                 e.preventDefault();
                 sendMessage(input.value);
             }
@@ -992,16 +758,17 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             scrollFab.classList.toggle('hidden', isNearBottom());
         });
 
-        // Event delegation: covers greeting chips, dynamic chips, and CTA buttons
-        messages.addEventListener('click', function (e) {
+        windowEl.addEventListener('click', function (e) {
+            const anchor = e.target.closest('a[href]');
+            if (anchor && !anchor.target && anchor.hash && anchor.pathname === location.pathname) toggleChat();
             const chip = e.target.closest('.suggestion-chip');
             if (chip) {
                 trackEvent('chip_click', { label: chip.textContent, prompt: chip.dataset.prompt, action: chip.dataset.action || 'suggestion' });
-                chip.classList.add('is-pressed');
+                if (isWaiting) return;
                 cancelPendingChipSend();
                 pendingChipTimer = setTimeout(function () {
                     pendingChipTimer = null;
-                    sendMessage(chip.dataset.prompt);
+                    sendMessage(chip.dataset.prompt, { fromTopic: true });
                 }, 110);
                 return;
             }
@@ -1024,7 +791,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         const copy = getWidgetCopy();
         isChatOpen = !isChatOpen;
         toggleBtn.setAttribute('aria-expanded', String(isChatOpen));
-        const toggleLabel = document.getElementById('chatbot-toggle-label');
+        const toggleLabel = widgetRoot.getElementById('chatbot-toggle-label');
         if (toggleLabel) toggleLabel.textContent = isChatOpen ? copy.closeChat : copy.openChat;
 
         if (isChatOpen) {
@@ -1033,20 +800,28 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
                 clearTimeout(closeAnimationTimeoutId);
                 closeAnimationTimeoutId = null;
             }
-            loadMarkdownLibs();
+            loadMarkdownLibs().then(() => {
+                if (!formatRestored) return;
+                formatRestored();
+                formatRestored = null;
+                if (!messages.hidden) scrollToBottom();
+            });
             startApiHealthMonitor();
+            lastFocusedBeforeOpen = toggleBtn;
             toggleBtn.classList.add('hidden');
             trackEvent('chat_open');
-            lastFocusedBeforeOpen = document.activeElement;
             windowEl.classList.remove('hidden');
             windowEl.classList.add('flex');
+            windowEl.classList.add('opacity-0');
             requestAnimationFrame(function () {
                 windowEl.classList.remove('opacity-0', 'scale-95');
                 windowEl.classList.add('opacity-100', 'scale-100');
-                if (hasInteracted) scrollToBottom();
+                if (hasInteracted && !messages.hidden) scrollToBottom();
             });
-            toggleBtn.classList.add('chat-open');
-            input.focus();
+            windowEl.inert = false;
+            fitViewport();
+            if (coarsePointer() || input.disabled) windowEl.focus({ preventScroll: true });
+            else input.focus({ preventScroll: true });
             refreshIcons();
         } else {
             trackEvent('chat_close');
@@ -1055,12 +830,13 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             toggleBtn.classList.remove('hidden');
             windowEl.classList.remove('opacity-100', 'scale-100');
             windowEl.classList.add('opacity-0', 'scale-95');
-            toggleBtn.classList.remove('chat-open');
+            windowEl.inert = true;
+            windowEl.parentElement.style.removeProperty('--jr-keyboard');
             closeAnimationTimeoutId = setTimeout(function () {
                 windowEl.classList.add('hidden');
                 windowEl.classList.remove('flex');
                 closeAnimationTimeoutId = null;
-            }, 300);
+            }, prefersReducedMotion() ? 0 : 180);
             if (lastFocusedBeforeOpen && lastFocusedBeforeOpen.focus) lastFocusedBeforeOpen.focus();
         }
     }
@@ -1082,32 +858,44 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         if (!text || isWaiting || text.length > CONFIG.MAX_MESSAGE_LENGTH) return;
 
         const localEvidenceReply = getLocalEvidenceReply(text, copy);
+
         if (!navigator.onLine && !localEvidenceReply) {
+            hasInteracted = true;
+            showTopics(false);
             renderAssistantBubble(copy.offlineError, { isError: true, retryText: text });
             return;
         }
 
         hasInteracted = true;
-        hideSuggestions();
-        input.value = '';
-        autoGrowInput();
-        updateCharCounter();
+        showTopics(false);
+        if (!options.fromTopic) {
+            input.value = '';
+            autoGrowInput();
+            updateCharCounter();
+        } else {
+            windowEl.focus({ preventScroll: true });
+        }
 
         if (!options.reuseVisibleUserBubble) renderUserBubble(text);
         history.push({ role: 'user', content: text });
         persistState();
 
         if (localEvidenceReply) {
-            const typingStartedAt = Date.now();
-            showTyping();
-            await waitForTypingBeat(typingStartedAt);
-            hideTyping();
-            history.push({ role: 'assistant', content: localEvidenceReply });
-            persistState();
-            await renderAssistantBubble(localEvidenceReply, { animate: true, latest: true });
-            notifyUnreadMessage();
-            checkAndTriggerCta();
-            input.focus();
+            isWaiting = true;
+            setBusyUI(true, false);
+            try {
+                showTyping();
+                await Promise.all([loadMarkdownLibs(), waitForTypingBeat(Date.now())]);
+                hideTyping();
+                history.push({ role: 'assistant', content: localEvidenceReply });
+                persistState();
+                await renderAssistantBubble(localEvidenceReply, { latest: false });
+                notifyUnreadMessage();
+                checkAndTriggerCta();
+            } finally {
+                isWaiting = false;
+                setBusyUI(false);
+            }
             return;
         }
 
@@ -1198,7 +986,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             currentController = null;
             isWaiting = false;
             setBusyUI(false);
-            input.focus();
+            if (isChatOpen && !coarsePointer() && widgetRoot.activeElement === document.body) input.focus();
         }
     }
 
@@ -1231,7 +1019,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         if (!CONFIG.TURNSTILE_SITE_KEY) throw new Error('Turnstile sitekey is missing');
         const turnstile = await loadTurnstileScript();
         if (signal.aborted) throw new DOMException('Cancelled', 'AbortError');
-        const container = document.getElementById('chatbot-turnstile');
+        const container = widgetRoot.getElementById('chatbot-turnstile');
         if (!container) throw new Error('Turnstile container is missing');
 
         return new Promise(function (resolve, reject) {
@@ -1276,10 +1064,10 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         }
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (e.shiftKey && (document.activeElement === first || !windowEl.contains(document.activeElement))) {
+        if (e.shiftKey && (widgetRoot.activeElement === first || !windowEl.contains(widgetRoot.activeElement))) {
             e.preventDefault();
             last.focus();
-        } else if (!e.shiftKey && (document.activeElement === last || !windowEl.contains(document.activeElement))) {
+        } else if (!e.shiftKey && (widgetRoot.activeElement === last || !windowEl.contains(widgetRoot.activeElement))) {
             e.preventDefault();
             first.focus();
         }
@@ -1291,25 +1079,24 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         const status = state === 'online' ? copy.online
             : state === 'api-unreachable' ? copy.apiUnavailable
                 : copy.offline;
-        const colors = {
-            online: { dot: '#22c55e', text: '#86efac' },
-            'api-unreachable': { dot: '#f59e0b', text: '#fbbf24' },
-            'browser-offline': { dot: '#ef4444', text: '#fca5a5' }
-        };
-        const color = colors[state] || colors['browser-offline'];
-        if (statusText && !isWaiting) {
-            statusText.textContent = status;
-            statusText.style.color = color.text;
+        const live = state === 'online';
+        statusText.textContent = isWaiting ? copy.typing : state === 'checking' ? copy.checking : status;
+        statusDot.dataset.state = state;
+        const topics = topicCopy();
+        if (greeting.dataset.page !== topics.pageKey) {
+            greeting.outerHTML = greetingBlockHTML();
+            greeting = widgetRoot.getElementById('chatbot-greeting');
+            greeting.hidden = !messages.hidden;
+            refreshIcons();
         }
-        if (statusDot) {
-            statusDot.style.backgroundColor = color.dot;
-            statusDot.style.boxShadow = '0 0 8px ' + color.dot;
-        }
-        if (statusPulse) statusPulse.style.backgroundColor = color.dot;
+        const hint = greeting.querySelector('p');
+        hint.hidden = !live && state !== 'checking';
+        if (!hint.hidden) hint.textContent = copy.hint;
     }
 
     function startApiHealthMonitor() {
         stopApiHealthMonitor();
+        setConnectionStatus('checking');
         checkApiHealth();
         apiHealthTimer = setInterval(checkApiHealth, CONFIG.API_HEALTH_INTERVAL_MS);
     }
@@ -1353,14 +1140,17 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         }
     }
 
-    function setBusyUI(busy) {
-        sendBtn.classList.toggle('hidden', busy);
-        stopBtn.classList.toggle('hidden', !busy);
-        sendBtn.disabled = busy;
-        if (busy) messages.setAttribute('aria-busy', 'true');
-        else messages.removeAttribute('aria-busy');
-        const copy = getWidgetCopy();
-        statusText.textContent = busy ? copy.typing : (connectionState === 'online' ? copy.online : connectionState === 'api-unreachable' ? copy.apiUnavailable : copy.offline);
+    function updateSendButton() {
+        sendBtn.disabled = isWaiting || input.disabled || !input.value.trim();
+    }
+
+    function setBusyUI(busy, cancellable = true) {
+        sendBtn.classList.toggle('hidden', busy && cancellable);
+        stopBtn.classList.toggle('hidden', !busy || !cancellable);
+        clearBtn.disabled = topicsBtn.disabled = busy;
+        updateSendButton();
+        messages.setAttribute('aria-busy', String(busy));
+        setConnectionStatus(connectionState);
     }
 
     function checkAndTriggerCta() {
@@ -1390,7 +1180,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             + '<div class="flex flex-wrap gap-2">'
             + '<a href="mailto:nasrollahrafi@gmail.com" class="chatbot-cta-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-500/30 transition-colors" data-cta="email"><i data-lucide="mail" class="w-3.5 h-3.5"></i> ' + copy.emailRafi + '</a>'
             + '<a href="https://www.linkedin.com/in/nasrallah-rafi-4834862a2" target="_blank" rel="noopener" class="chatbot-cta-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-slate-300 hover:bg-white/10 transition-colors" data-cta="linkedin"><i data-lucide="linkedin" class="w-3.5 h-3.5"></i> ' + copy.viewLinkedIn + '</a>'
-            + '<a href="' + project.href + '" class="chatbot-cta-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-slate-300 hover:bg-white/10 transition-colors" data-cta="project"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> ' + copy.exploreProject + '</a>'
+            + '<a href="' + new URL(project.href, siteRoot).href + '" class="chatbot-cta-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-slate-300 hover:bg-white/10 transition-colors" data-cta="project"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> ' + copy.exploreProject + '</a>'
             + '</div>';
 
         row.appendChild(inner);
@@ -1417,14 +1207,22 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         clearPersistedState();
         hasInteracted = false;
         hasShownCtaCard = false;
-        messages.innerHTML = greetingBlockHTML();
+        messages.replaceChildren();
+        showTopics(true);
+        windowEl.focus({ preventScroll: true });
         refreshIcons();
         scrollFab.classList.add('hidden');
     }
 
-    function hideSuggestions() {
-        const el = document.getElementById('chatbot-suggestions');
-        if (el) el.remove();
+    function showTopics(open) {
+        greeting.hidden = !open;
+        messages.hidden = open;
+        clearBtn.hidden = topicsBtn.hidden = !hasInteracted;
+        topicsBtn.setAttribute('aria-expanded', String(open));
+        const copy = getWidgetCopy();
+        topicsBtn.querySelector('span').textContent = open ? copy.back : copy.topics;
+        scrollFab.classList.add('hidden');
+        if (open) greeting.scrollTop = 0;
     }
 
     // ---------------------------------------------------------------
@@ -1432,7 +1230,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     // ---------------------------------------------------------------
     function renderUserBubble(text) {
         const outer = document.createElement('div');
-        outer.className = 'self-end max-w-[85%] chat-msg-animate';
+        outer.className = 'jr-user chat-msg-animate';
         const inner = document.createElement('div');
         inner.className = 'inline-block px-5 py-4 rounded-2xl rounded-tr-sm bg-gradient-to-br from-zinc-800 to-zinc-900 border border-white/5 text-slate-200 shadow-sm leading-relaxed';
         inner.textContent = text;
@@ -1465,6 +1263,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         outer.appendChild(timestampEl('pl-10'));
 
         if (isError) {
+            outer.classList.add('jr-error');
             trackEvent('error_occurred', { message: text });
             inner.textContent = text;
             const emailFallback = document.createElement('div');
@@ -1487,22 +1286,33 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         }
 
         const shouldStick = isNearBottom();
-        appendToLog(outer, true);
+        messages.appendChild(outer);
 
-        if (opts.animate) {
+        if (opts.animate && text.length < 330 && !text.includes('](')) {
             return revealText(inner, text, shouldStick).then(function () {
                 attachMessageActions(row, text, !!opts.latest);
                 renderResponseLinks(outer, opts.metadata);
+                revealReply(outer, shouldStick);
                 if (!isRestoring) refreshIcons();
                 announce(text);
             });
         }
 
         renderMarkdownInto(inner, text);
+        if (!isRestoring) announce(text);
         attachMessageActions(row, text, !!opts.latest);
         renderResponseLinks(outer, opts.metadata);
+        revealReply(outer, shouldStick);
         if (!isRestoring) refreshIcons();
         return Promise.resolve();
+    }
+
+    function revealReply(outer, shouldStick) {
+        if (!shouldStick || isRestoring || messages.hidden) return;
+        // For a long reply, show its first paragraph and let the visitor read down.
+        const top = messages.scrollTop + outer.getBoundingClientRect().top - messages.getBoundingClientRect().top - 12;
+        messages.scrollTo({ top, behavior: 'instant' });
+        scrollFab.classList.toggle('hidden', isNearBottom());
     }
 
     function appendToLog(el, skipIconRefresh) {
@@ -1516,6 +1326,16 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
             try {
                 el.innerHTML = DOMPurify.sanitize(marked.parse(text));
+                el.querySelectorAll('a[href]').forEach(link => {
+                    const path = link.getAttribute('href');
+                    if (/^#[\w-]+$/.test(path)) {
+                        let page;
+                        if (['#experience', '#work-experience', '#projects', '#skills', '#academic-background'].includes(path)) page = 'index';
+                        if (['#section-1', '#section-2', '#press'].includes(path)) page = 'internship-smcv';
+                        if (['#hardware', '#problem-statement', '#engineering-workflow', '#validation'].includes(path)) page = 'project-smart-bms';
+                        if (page) link.href = new URL(page + (getClientLang() === 'fr' ? '-fr' : '') + '.html' + path, siteRoot).href;
+                    } else if (/^[\w-]+\.html(?:[?#]|$)/.test(path)) link.href = new URL(path, siteRoot).href;
+                });
                 attachCodeBlockCopy(el);
             } catch (error) {
                 console.warn('[chatbot] Markdown rendering failed; using plain text:', error);
@@ -1599,41 +1419,21 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         return 'en';
     }
 
+    function coarsePointer() {
+        return window.matchMedia('(pointer: coarse)').matches;
+    }
+
+    function fitViewport() {
+        const vv = window.visualViewport;
+        if (!vv || !isChatOpen) return;
+        windowEl.style.setProperty('--jr-viewport', vv.height + 'px');
+        windowEl.parentElement.style.setProperty('--jr-keyboard', Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px');
+    }
+
     function setupVisualViewport() {
         if (!window.visualViewport) return;
-        window.visualViewport.addEventListener('resize', function () {
-            if (!isChatOpen) return;
-            const vv = window.visualViewport;
-            if (window.innerWidth < 640) {
-                const maxHeight = Math.min(550, vv.height - 80);
-                windowEl.style.maxHeight = maxHeight + 'px';
-                if (document.activeElement === input) {
-                    input.scrollIntoView({ block: 'nearest' });
-                }
-            }
-        });
-    }
-
-    function setupTeaser() {
-        const teaser = document.getElementById('chatbot-teaser');
-        if (!teaser) return;
-
-        // Keep the localized teaser markup available for an intentional future
-        // trigger, but do not auto-open a floating notification over page content.
-        teaser.classList.add('hidden');
-    }
-
-    function setupReturningVisitor() {
-        try {
-            const hasSessionVisited = sessionStorage.getItem('nr-session-visited-v1');
-            sessionStorage.setItem('nr-session-visited-v1', 'true');
-            // Keep each page's recruiter context on a fresh visit. Only replace
-            // it with a return message when a saved conversation was restored.
-            if (hasSessionVisited && history.length > 0) {
-                const greetingPara = messages.querySelector('#chatbot-greeting p');
-                if (greetingPara) greetingPara.textContent = getWidgetCopy().welcomeBack;
-            }
-        } catch (e) {}
+        window.visualViewport.addEventListener('resize', fitViewport);
+        window.visualViewport.addEventListener('scroll', fitViewport);
     }
 
     // Lightweight client-side "typewriter" reveal. Plain text is
@@ -1670,7 +1470,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             el.addEventListener('click', skip, { once: true });
 
             function paint() {
-                el.textContent = fullText.slice(0, index);
+                el.textContent = characters.slice(0, index).join('');
                 el.appendChild(cursor);
                 if (shouldStick) requestScrollToBottom(true);
             }
@@ -1683,7 +1483,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
                     while (index < cumulativeDelays.length && cumulativeDelays[index] <= elapsed) index += 1;
                 }
                 paint();
-                if (index < fullText.length) {
+                if (index < characters.length) {
                     requestAnimationFrame(tick);
                 } else {
                     el.removeEventListener('click', skip);
@@ -1724,7 +1524,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         });
         bar.appendChild(copyBtn);
 
-        if (isLatest) {
+        if (isLatest && !Object.values(LOCAL_EVIDENCE_REPLIES).some(group => Object.values(group).some(lang => Object.values(lang).includes(rawText)))) {
             const regenBtn = document.createElement('button');
             regenBtn.type = 'button';
             regenBtn.dataset.regenerate = 'true';
@@ -1766,7 +1566,6 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
             });
             if (row.children.length) { section.appendChild(row); outer.appendChild(section); }
         });
-        requestScrollToBottom(true);
     }
 
     function removeStaleRegenerateButtons() {
@@ -1820,7 +1619,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     }
 
     function hideTyping() {
-        const el = document.getElementById('chatbot-typing-indicator');
+        const el = widgetRoot.getElementById('chatbot-typing-indicator');
         if (el) el.remove();
     }
 
@@ -1847,7 +1646,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     }
 
     function scrollToBottom(smooth) {
-        if (smooth) {
+        if (smooth && !prefersReducedMotion()) {
             messages.scrollTo({ top: messages.scrollHeight, behavior: 'smooth' });
         } else {
             messages.scrollTop = messages.scrollHeight;
@@ -1871,7 +1670,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     // ---------------------------------------------------------------
     function autoGrowInput() {
         input.style.height = 'auto';
-        const atCap = input.scrollHeight > CONFIG.MAX_TEXTAREA_PX;
+        const atCap = input.scrollHeight > Math.min(CONFIG.MAX_TEXTAREA_PX, windowEl.clientHeight * .25);
         input.style.height = Math.min(input.scrollHeight, CONFIG.MAX_TEXTAREA_PX) + 'px';
         // Only show a scrollbar once content genuinely exceeds the cap —
         // otherwise rows="1" plus padding can make the box report 1-2px
@@ -1881,6 +1680,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     }
 
     function updateCharCounter() {
+        updateSendButton();
         const len = input.value.length;
         const threshold = CONFIG.MAX_MESSAGE_LENGTH * 0.8;
         if (len >= threshold) {
@@ -1896,7 +1696,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     function setOfflineState(isOffline) {
         offlineBanner.classList.toggle('hidden', !isOffline);
         input.disabled = isOffline;
-        sendBtn.disabled = isOffline || isWaiting;
+        updateSendButton();
         if (isOffline) {
             setConnectionStatus('browser-offline');
         } else if (isChatOpen) {
@@ -1919,7 +1719,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
 
     function refreshIcons() {
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
-            window.lucide.createIcons();
+            window.lucide.createIcons({ root: widgetRoot });
         }
     }
 
@@ -1933,8 +1733,15 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
         if (!saved || !saved.history.length) return;
 
         history = saved.history;
+        formatRestored = () => {
+            if (history !== saved.history) return;
+            const bubbles = messages.querySelectorAll('.chatbot-ai-row .chat-markdown');
+            saved.history.filter(turn => turn.role === 'assistant').forEach((turn, i) => {
+                if (bubbles[i]) renderMarkdownInto(bubbles[i], turn.content);
+            });
+        };
         hasInteracted = true;
-        hideSuggestions();
+        showTopics(false);
 
         const lastAssistantIndex = history.reduce(function (latest, turn, index) {
             return turn.role === 'assistant' ? index : latest;
@@ -1982,7 +1789,7 @@ L’architecture embarquée utilise STM32H743VIT6, un AFE BQ76952PFBR, l’équi
     function updateUnreadBadge() {
         if (!badgeEl || !toggleBtn) return;
         const copy = getWidgetCopy();
-        const toggleLabel = document.getElementById('chatbot-toggle-label');
+        const toggleLabel = widgetRoot.getElementById('chatbot-toggle-label');
         const label = unreadCount > 0 ? copy.openChat + ' (' + unreadLabel(unreadCount, copy) + ')' : copy.openChat;
 badgeEl.textContent = String(unreadCount);
         badgeEl.classList.toggle('hidden', unreadCount === 0 || isChatOpen);

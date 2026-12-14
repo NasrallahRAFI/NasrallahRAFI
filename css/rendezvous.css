@@ -1,0 +1,94 @@
+.study-rendezvous .dc-hero { background: #030609; }
+.study-rendezvous .dc-cover { min-height: 0; }
+.study-rendezvous .dc-opening { width: 100%; padding-block: clamp(3rem, 5.5vw, 5rem); }
+.study-rendezvous.study .dc-opening h1 {
+  font-size: clamp(2.2rem, 4.25vw, 3.65rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.study-rendezvous:lang(fr) .dc-opening h1 { font-size: clamp(2rem, 3.8vw, 3.3rem); }
+.study-rendezvous .dc-opening p { max-width: 65ch; font-size: clamp(1.06rem, 1.42vw, 1.25rem); }
+.rv-context {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid #30373e;
+  color: #cad3dd;
+  font-size: .96rem;
+}
+.rv-context strong { color: var(--dc-light); }
+.rv-context span + span { padding-inline-start: 1.5rem; border-inline-start: 1px solid #59616b; }
+.rv-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding-block: clamp(2rem, 3vw, 3rem);
+}
+.rv-facts dt, .rv-status { color: var(--accent-color); font-weight: 600; font-size: .95rem; }
+.rv-facts dd:first-of-type { margin-block: .3rem; font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.25; }
+.rv-facts dd:last-child { font-size: 1rem; color: var(--text-light); }
+.study-rendezvous var { font-family: Georgia, serif; white-space: nowrap; font-size: 1.09em; }
+.study-rendezvous var sub { font-style: normal; }
+.study-rendezvous h2 { text-wrap: balance; }
+.study-rendezvous .dc-section > h2 { margin-bottom: 2rem; }
+.rv-pair, .rv-design, .rv-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2.5rem, 5vw, 5rem);
+}
+.rv-design { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.rv-loop svg { width: 100%; height: auto; max-width: 27.5rem; margin: 2.5rem auto 0; font: 600 21px Outfit, sans-serif; }
+.rv-estimator { fill: var(--accent-color); fill-opacity: .09; stroke: var(--accent-color); }
+.rv-steps li + li { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--dc-rule); }
+.rv-status, .rv-status span { display: flex; align-items: center; gap: .35rem; }
+.rv-status { justify-content: space-between; margin-bottom: .4rem; }
+.rv-status span { color: var(--text-light); font-size: .89rem; }
+.rv-status svg { color: var(--accent-color); }
+.rv-steps h3 + p { margin-top: .4rem; font-size: 1rem; }
+.rv-plots { gap: 3rem clamp(1.5rem, 3vw, 3rem); }
+.rv-plots > div { align-self: center; max-width: 46ch; }
+.rv-plots .dc-image { overflow: visible; border-radius: .5rem; }
+.rv-plots img { border-radius: inherit; }
+.rv-plots .dc-image svg {
+  position: absolute;
+  top: calc(100% + .6rem);
+  right: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: .45rem;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  color: var(--accent-color);
+}
+.rv-plots .dc-image:is(:hover,:focus-visible) svg { background: var(--accent-color); color: var(--bg-color); }
+.rv-plots figcaption { padding: .8rem 3rem 0 0; color: var(--text-light); font-size: 1rem; line-height: 1.45; }
+.rv-plots strong { display: block; color: var(--text-color); font-size: 1.1rem; margin-bottom: .15rem; }
+.study-rendezvous .dc-next h3, .study-rendezvous li::marker { color: var(--dc-light); }
+.rv-pair ul { list-style: disc; margin-top: .9rem; padding-left: 1.2rem; color: #d4dae0; }
+.rv-pair li + li { margin-top: .65rem; }
+@media (min-width: 851px) {
+  .rv-design > div { align-self: start; position: sticky; top: 6rem; }
+}
+@media (max-width: 1100px) {
+  .rv-context span + span { flex-basis: 100%; padding: 0; border: 0; }
+}
+@media (max-width: 850px) {
+  .study-rendezvous .dc-opening { padding-block: 2.5rem; }
+  .study-rendezvous.study .dc-opening h1 { font-size: clamp(1.85rem, 8.6vw, 3.6rem); }
+  .study-rendezvous:lang(fr) .dc-opening h1 { font-size: clamp(1.75rem, 7.7vw, 3.25rem); }
+  .rv-context { gap: .25rem 1rem; font-size: .91rem; }
+  .rv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rv-pair, .rv-design, .rv-plots { grid-template-columns: minmax(0, 1fr); }
+  .rv-plots { row-gap: 2rem; }
+  .rv-loop svg { margin-top: 1.5rem; }
+  .rv-plots > div { max-width: none; }
+}
+@media (max-width: 420px) {
+  .rv-facts { column-gap: 1rem; }
+  .rv-facts dt, .rv-facts dd:last-child { font-size: .9rem; }
+  .rv-facts dd:first-of-type { font-size: 1.35rem; }
+  .rv-context strong { flex-basis: 100%; }
+}

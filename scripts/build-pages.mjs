@@ -13,6 +13,8 @@ for (const fileName of pageFiles) {
     source = source.replace(/<script>\s*\(function \(\) \{\s*var THEMES = \[[\s\S]*?<\/script>/i, '<script src="js/theme-config.js"></script>\n<script src="js/theme-init.js"></script>');
 
     if (source.includes('css/style.min.css')) {
+        const assets = sharedHeadAssets.replace(/(?:css\/style\.min\.css|js\/theme\.js)\?v=\d+/g, asset =>
+            source.match(new RegExp(asset.split('?')[0].replaceAll('.', '\\.') + '\\?v=\\d+'))?.[0] ?? asset);
         source = source
             .replace(/<link\b[^>]*href=["'][^"']*tailwind\.min\.css[^"']*["'][^>]*>\s*/gi, '')
             .replace(/<script\b[^>]*src=["'][^"']*lucide\.min\.js[^"']*["'][^>]*><\/script>\s*/gi, '')
@@ -24,7 +26,9 @@ for (const fileName of pageFiles) {
             .replace(/<link\b[^>]*href=["']https:\/\/unpkg\.com["'][^>]*>\s*/gi, '')
             .replace(/<link\b[^>]*href=["']https:\/\/fonts\.googleapis\.com["'][^>]*>\s*/gi, '')
             .replace(/<link\b[^>]*href=["']https:\/\/fonts\.gstatic\.com["'][^>]*>\s*/gi, '')
-            .replace('</head>', `${sharedHeadAssets}\n<script src="js/site-shell.js" defer></script>${fileName.startsWith('index') ? '\n<script src="js/home-shell.js" defer></script>' : ''}\n</head>`);
+            // Page-specific styles must follow the shared base stylesheet.
+            .replace(/(?=<link\b[^>]*href="css\/case-study\.css|<\/head>)/i,
+                `${assets}\n<script src="js/site-shell.js" defer></script>${fileName.startsWith('index') ? '\n<script src="js/home-shell.js?v=2" defer></script>' : ''}\n`);
     }
 
     // Keep structured data inline, but move executable page chrome and MathJax

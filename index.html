@@ -2,8 +2,8 @@
 
 <html lang="en">
 <head>
-<script src="js/theme-config.js"></script>
-<script src="js/theme-init.js"></script>
+<script src="js/theme-config.js?v=8"></script>
+<script src="js/theme-init.js?v=8"></script>
 <meta charset="utf-8"/>
 <meta name="theme-color" content="#06b6d4"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/><link as="image" fetchpriority="high" href="assets/img/Profile_picture.webp" rel="preload"/><title>Rafi Nasrallah | UM6P PhD Researcher in Smart BMS</title>
@@ -136,11 +136,14 @@
 <script crossorigin="anonymous" defer integrity="sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt" src="https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.min.css?v=6" rel="stylesheet"/>
-<script src="js/theme.js?v=6" defer></script>
+<script src="js/theme.js?v=8" defer></script>
 <script src="js/site-shell.js" defer></script>
-<script src="js/home-shell.js" defer></script>
+<script src="js/home-shell.js?v=2" defer></script>
+<link rel="stylesheet" href="css/case-study.css?v=2">
+<link rel="stylesheet" href="css/portfolio.css?v=2">
+<script src="js/portfolio.js?v=2" defer></script>
 </head>
-<body class="tracking-wide antialiased selection:bg-accent selection:theme-text-main overflow-x-hidden">
+<body class="portfolio-page portfolio-home tracking-wide antialiased selection:bg-accent selection:theme-text-main overflow-x-hidden">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <!-- Global Animated Background -->
 <div class="animated-background">
@@ -167,10 +170,9 @@
 </nav>
 <!-- Action Buttons -->
 <div class="flex items-center space-x-2 sm:space-x-4">
-<!-- Theme Toggle Button --><button aria-label="Change theme" class="theme-toggle-button theme-text-muted transition-colors flex items-center justify-center" id="theme-toggle-button" type="button">
-<i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i>
-<span class="theme-toggle-copy">Theme</span>
-<span class="theme-toggle-name" id="theme-toggle-name">Glass</span>
+<!-- Theme Toggle Button --><button id="theme-toggle-button" class="theme-toggle-button" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></svg>
 </button>
 <a aria-label="Afficher la version française" class="language-toggle-button theme-text-muted transition-colors flex items-center justify-center" href="index-fr.html" hreflang="fr" lang="fr" title="Version française">
 <i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i>
@@ -197,17 +199,13 @@
 </div>
 </header>
 <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12" id="main-content">
-<!-- Hero Section -->
+<span id="about"></span>
 <section aria-labelledby="rafi-nasrallah" class="hero-section mb-16 relative" id="hero">
-<!-- Animated Blobs -->
-<div class="hero-blob hero-blob-primary w-64 h-64 md:w-96 md:h-96 top-0 left-0 -translate-x-1/2 -translate-y-1/2 blur-3xl rounded-full absolute">
-</div>
-<div class="hero-blob hero-blob-secondary w-64 h-64 md:w-96 md:h-96 bottom-0 right-0 translate-x-1/2 translate-y-1/2 blur-3xl rounded-full absolute" style="animation-delay: -5s;"></div>
-<div class="hero-content hero-layout fade-in-up">
+<div class="hero-content hero-layout">
 <div class="hero-copy">
-<p class="hero-availability"><span aria-hidden="true"></span>PhD Researcher at UM6P · Smart BMS &amp; E-Mobility</p>
+
 <h1 class="hero-name" id="rafi-nasrallah">Rafi <span>Nasrallah</span></h1>
-<h2 class="hero-role">PhD Researcher &amp; Electrical Engineer — Next-Generation BMS, Embedded Systems &amp; IoT for Electric Mobility</h2>
+<p class="hero-role">PhD researcher at UM6P and electrical engineer working on battery management, embedded systems and IoT for electric mobility.</p>
 <div class="hero-actions mb-6 mt-6 flex flex-wrap items-center gap-3">
 <!-- Primary Action: View Key Projects -->
 <a href="#projects" class="hero-button hero-button-primary">
@@ -240,7 +238,7 @@
 </div>
 <aside class="hero-profile" aria-label="Profile and contact information">
 <figure class="hero-portrait">
-<img alt="Rafi Nasrallah, electrical engineer specializing in embedded systems and battery management" fetchpriority="high" height="1254" loading="eager" src="assets/img/Profile_picture.webp" width="1254"/ decoding="async">
+<img alt="Rafi Nasrallah, electrical engineer specializing in embedded systems and battery management" fetchpriority="high" height="1254" loading="eager" src="assets/img/Profile_picture.webp" width="1254" decoding="async">
 </figure>
 </aside>
 </div>
@@ -253,9 +251,10 @@
 <h2 class="text-3xl font-bold theme-text-main mb-12 border-b-2 border-accent/30 pb-2 flex items-center space-x-2" id="internships-education">
 <i class="w-7 h-7 text-accent" data-lucide="briefcase"></i><span>Professional Experience &amp; Education</span>
 </h2>
+<div class="dc-options" data-experience hidden role="group" aria-label="Background"><button type="button" aria-pressed="false">Education</button><button type="button" aria-pressed="true">Experience</button></div>
 <div class="experience-education-layout glass p-8 rounded-xl shadow-lg relative overflow-hidden reveal">
 <!-- Academic background -->
-<section class="experience-block academic-background group">
+<section id="academic-background" class="experience-block academic-background group">
 <h3 class="experience-block-title text-2xl font-bold theme-text-main relative z-10 transition-colors duration-300 group-hover:text-accent">Academic Background</h3>
 <div class="education-journey">
 <!-- ★ Featured: Doctoral Research -->
@@ -267,16 +266,7 @@
 <h3 class="edu-title">PhD in Embedded Systems &amp; IoT for Mobility Applications</h3>
 <p class="edu-field">Next-Generation Battery Management Systems (BMS) for Electric Mobility</p>
 <p class="edu-institution">Mohammed VI Polytechnic University (UM6P)</p>
-<p class="edu-description">Doctoral research focused on next-generation battery management systems (BMS) for electric mobility. This work builds on previous LiFePO₄ battery modeling and advanced estimation of state of charge (SoC) and state of health (SoH), using an equivalent circuit model (ECM) with three resistor-capacitor pairs (3RC), an unscented Kalman filter (UKF), and a long short-term memory (LSTM) neural network. It also covers real-time embedded hardware and Internet of Things (IoT) telemetry for connected e-mobility.</p>
-<div class="edu-tags">
-<span class="edu-tag">Next-Gen BMS</span>
-<span class="edu-tag">Electric Mobility</span>
-<span class="edu-tag">Embedded Systems</span>
-<span class="edu-tag">IoT Architecture</span>
-<span class="edu-tag">LiFePO₄ Modeling</span>
-<span class="edu-tag">State Estimation (SOC/SOH)</span>
-<span class="edu-tag">Edge artificial intelligence (AI)</span>
-</div>
+
 </article>
 <!-- Featured: Engineering Degree -->
 <article class="timeline-item-content edu-featured rounded-xl" style="background: radial-gradient(circle at 100% 0%, rgba(var(--primary-rgb), 0.08), transparent 28rem), var(--card-bg); border-color: rgba(var(--primary-rgb), 0.28);">
@@ -287,6 +277,7 @@
 <h4 class="edu-title">State Engineering Degree</h4>
 <p class="edu-field">Electrical Engineering &amp; Industrial Systems Control</p>
 <p class="edu-institution">Higher Normal School of Technical Education (ENSET), Mohammedia</p>
+<details class="edu-details"><summary>Study details</summary>
 <p class="edu-description">State engineering degree specializing in electrical engineering, advanced control, power electronics, embedded hardware, and industrial automation.</p>
 <div class="edu-tags">
 <span class="edu-tag">Embedded Systems</span>
@@ -297,6 +288,7 @@
 <span class="edu-tag">Electrical Systems</span>
 <span class="edu-tag">Mechanics</span>
 </div>
+</details>
 </article>
 <!-- Secondary row: Licence + DEUG -->
 <div class="edu-secondary-row">
@@ -308,6 +300,7 @@
 <h4 class="edu-title">Licence in Physical Sciences</h4>
 <p class="edu-field">Electronics Specialization</p>
 <p class="edu-institution">Faculty of Sciences Ben M'sik, Casablanca</p>
+<details class="edu-details"><summary>Study details</summary>
 <p class="edu-description">Advanced scientific training combining electronics, electrotechnics, mechanics, applied physics and mathematical modelling, with exposure to digital electronics, materials, quantum and nuclear physics.</p>
 <div class="edu-tags">
 <span class="edu-tag">Electronics</span>
@@ -316,6 +309,7 @@
 <span class="edu-tag">Applied Physics</span>
 <span class="edu-tag">Mathematics</span>
 </div>
+</details>
 </article>
 <article class="timeline-item-content edu-secondary edu-deug rounded-xl">
 <div class="edu-header">
@@ -324,6 +318,7 @@
 </div>
 <h4 class="edu-title">General University Studies Diploma (DEUG) in Physical Sciences</h4>
 <p class="edu-institution">Faculty of Sciences Ben M'sik, Casablanca</p>
+<details class="edu-details"><summary>Study details</summary>
 <p class="edu-description">Broad scientific foundation covering mechanics, thermodynamics, electromagnetism, electronics, mathematics, chemistry and quantum physics.</p>
 <div class="edu-tags">
 <span class="edu-tag">Mechanics</span>
@@ -333,6 +328,7 @@
 <span class="edu-tag">Mathematics</span>
 <span class="edu-tag">Chemistry</span>
 </div>
+</details>
 </article>
 </div>
 <!-- Compact: Baccalaureate -->
@@ -349,324 +345,105 @@
 <!-- Professional experience -->
 <section class="experience-block professional-experience group">
 <h3 class="experience-block-title text-2xl font-bold theme-text-main relative z-10 group-hover:text-accent transition-colors">Professional Experience</h3>
-<div class="professional-experience-grid">
-<!-- Engineering Internship - Emove Véhicules -->
-<article class="timeline-item timeline-item-content">
-<div class="timeline-dot" style="background: linear-gradient(135deg, var(--accent-color), #a855f7); box-shadow: 0 0 12px rgba(var(--accent-rgb),0.6);"></div>
-<div class="flex items-center gap-3 flex-wrap mb-1">
-<h4 class="font-bold text-xl text-accent">Engineering Intern (Research and Development (R&amp;D) and Industrialization) — Emove Véhicules</h4>
-<span class="text-xs theme-text-main px-2 py-1 rounded-full shadow-[0_0_10px_rgba(var(--primary-rgb),0.5)]" style="background-color: var(--accent-color);">
-                                        Completed
-                                    </span>
-</div>
-<p class="text-sm font-medium theme-text-lighter mb-2">Feb 2026 – May 2026</p>
-<p class="theme-text-muted font-semibold mb-1">Project: Smart BMS for Electric Mobility (Hardware, Algorithms & IoT Supervision)</p>
-<ul class="list-disc ml-5 mt-2 mb-6 space-y-1.5 theme-text-light text-sm">
+<div id="work-experience">
+<article>
+<div class="role-meta"><p>Feb 2026 – May 2026</p><span>R&D and industrialization internship</span></div>
+<div><h3>Emove Véhicules</h3>
+<p>I investigated unexpected scooter shutdowns and designed a battery management system with charge estimation, active balancing and remote monitoring.</p>
+<details><summary>Responsibilities</summary><ul class="list-disc ml-5 mt-2 mb-6 space-y-1.5 theme-text-light text-sm">
 <li><strong>Root-cause fix:</strong> Resolved a premature shutdown defect at 20% state of charge (SoC) and energy-gauge instability on electric scooters through a coordinated hardware, software, and process approach, supported by a safety-architecture-compliant digital twin aligned with International Electrotechnical Commission (IEC) 62133 and International Organization for Standardization (ISO) 26262 standards.</li>
 <li><strong>Estimation architecture:</strong> Designed a hybrid state-of-charge (SoC) estimation stack using an equivalent circuit model (ECM) with three resistor-capacitor pairs (3RC), an unscented Kalman filter (UKF), and a long short-term memory (LSTM) residual observer. It was validated through model-in-the-loop (MiL) simulation, with a root-mean-square error (RMSE) below 2%, and an instrumented hardware-in-the-loop (HiL) prototype.</li>
 <li><strong>Embedded hardware:</strong> Designed and routed a 16S STM32-based BMS board in Altium Designer, with bidirectional active balancing (LTC3300-1) and a finite-state machine (FSM) safety supervisor.</li>
 <li><strong>Industrial supervision:</strong> Built a real-time Message Queuing Telemetry Transport (MQTT) dashboard using a Representational State Transfer (REST) application programming interface (API) for production monitoring, battery-pack traceability, and key performance indicator (KPI) analysis.</li>
-</ul>
-<a class="details-button !mt-6" style="display:none; margin-top: 1.5rem !important;" href="project-smart-bms.html" hidden>
-                                    Read the full technical report on the STM32-based Smart BMS
-                                    <i class="w-3 h-3 ml-1" data-lucide="arrow-up-right"></i>
-</a>
+</ul></details></div>
+<a href="project-smart-bms.html" class="dc-link" aria-label="View case study · Emove Véhicules">View case study<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
 </article>
-<!-- Engineering Internship (SMCV) — Jul–Sep 2025 -->
-<article class="timeline-item timeline-item-content">
-<div class="timeline-dot"></div>
-<h4 class="font-bold text-xl text-accent">Engineering Internship — Société Marocaine des Compteurs (SMCV)</h4>
-<p class="text-sm font-medium theme-text-lighter mb-2">July 2025 – September 2025</p>
-<p class="theme-text-muted font-semibold mb-3">Industrial Automation (PLC/HMI), Mechanical Design</p>
-<p class="text-sm italic theme-text-lighter mb-2">Software Used: Siemens TIA Portal, Autodesk Inventor</p>
-<ul class="list-disc ml-5 mt-2 mb-6 space-y-1.5 theme-text-light text-sm">
+<article>
+<div class="role-meta"><p>July 2025 – September 2025</p><span>Engineering internship</span></div>
+<div><h3>Société Marocaine des Compteurs</h3>
+<p>I designed tooling for a heated insert press and programmed the PLC and operator interface for injection molding.</p>
+<details><summary>Responsibilities</summary><p class="text-sm italic theme-text-lighter mb-2">Software Used: Siemens TIA Portal, Autodesk Inventor</p><ul class="list-disc ml-5 mt-2 mb-6 space-y-1.5 theme-text-light text-sm">
 <li><strong>Injection Molding Machine:</strong> Programmed Siemens PLC (TIA Portal) and implemented HMI interfaces.</li>
 <li><strong>Mechanical Arm:</strong> Designed and modeled the assembly in 3D CAD.</li>
 <li><strong>Automatic Hot-Press:</strong> Designed/analysed mechanical and thermal components, sized actuators, and programmed PLC/HMI.</li>
-</ul>
-<a class="details-button !mt-6" style="margin-top: 1.5rem !important;" href="internship-smcv.html">
-                                    Read more
-                                    <i class="w-3 h-3 ml-1" data-lucide="arrow-up-right"></i>
-</a>
+</ul></details></div>
+<a href="internship-smcv.html" class="dc-link" aria-label="View case study · Société Marocaine des Compteurs">View case study<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
 </article>
-<!-- Internship (ONEE) — Jul–Aug 2024 -->
-<article class="timeline-item timeline-item-content">
-<div class="timeline-dot"></div>
-<h4 class="font-bold text-xl text-accent">Internship — National Office of Electricity and Drinking Water (ONEE)</h4>
-<p class="text-sm font-medium theme-text-lighter mb-2">July 2024 – August 2024</p>
-<p class="theme-text-muted font-semibold">National Office of Electricity and Water</p>
-<p class="text-sm italic theme-text-lighter mb-2">Software Used: OMICRON Test Universe, SIPROTEC Tools</p>
-<ul class="list-disc ml-5 mt-2 mb-6 space-y-1.5 theme-text-light text-sm">
+<article>
+<div class="role-meta"><p>July 2024 – August 2024</p><span>Internship at the Mohammedia power plant</span></div>
+<div><h3>National Office of Electricity and Drinking Water</h3>
+<p>I developed and verified a procedure for testing the plant’s protection relays, then documented it for the maintenance team.</p>
+<details><summary>Responsibilities</summary><p class="text-sm italic theme-text-lighter mb-2">Software Used: OMICRON Test Universe, SIPROTEC Tools</p><ul class="list-disc ml-5 mt-2 mb-6 space-y-1.5 theme-text-light text-sm">
 <li><strong>Conducted operational analysis</strong> of installed Siemens protection relays.</li>
 <li><strong>Developed a comprehensive testing protocol</strong> for system verification.</li>
 <li><strong>Executed verification and validation procedures</strong> for the testing protocol.</li>
 <li><strong>Developed and finalized comprehensive technical documentation</strong> for compliance records.</li>
-</ul>
-<a class="details-button !mt-6" style="margin-top: 1.5rem !important;" href="internship-onee.html">
-                                    Read more
-                                    <i class="w-3 h-3 ml-1" data-lucide="arrow-up-right"></i>
-</a>
+</ul></details></div>
+<a href="internship-onee.html" class="dc-link" aria-label="View case study · National Office of Electricity and Drinking Water">View case study<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
 </article>
-<!-- Apprenticeship (RAFI) — 2020–2023 -->
-<article class="timeline-item timeline-item-content">
-<div class="timeline-dot"></div>
-<h4 class="font-bold text-xl text-accent">Apprenticeship - Rafi Robotiques et Machineries</h4>
-<p class="text-sm font-medium theme-text-lighter mb-2">2020 – 2023 (3 Years)</p>
-<p class="theme-text-muted font-semibold mb-3">Mechanical Repair, computer numerical control (CNC) &amp; Robotics</p>
-<ul class="list-disc ml-5 mt-2 mb-6 space-y-1.5 theme-text-light text-sm">
+<article>
+<div class="role-meta"><p>2020 – 2023 (3 Years)</p><span>Workshop apprenticeship</span></div>
+<div><h3>Rafi Robotiques et Machineries</h3>
+<p>I helped build welding robots, repair CNC machines and bring a spring assembly line back into service.</p>
+<details><summary>Responsibilities</summary><ul class="list-disc ml-5 mt-2 mb-6 space-y-1.5 theme-text-light text-sm">
 <li>Mechanical repair of Sharmaann horizontal boring machine.</li>
 <li>Design and fabrication of 5-axis welding robots.</li>
 <li>Repair and reprogramming of CNC Lathe Machine (Siemens Sinumerik 840D).</li>
 <li>Reprogramming of Spring Assembly Machine (Matissar).</li>
-</ul>
-<a class="details-button !mt-6" style="margin-top: 1.5rem !important;" href="apprenticeship-rafi.html">
-                                    Read more
-                                    <i class="w-3 h-3 ml-1" data-lucide="arrow-up-right"></i>
-</a>
+</ul></details></div>
+<a href="apprenticeship-rafi.html" class="dc-link" aria-label="View case study · Rafi Robotiques et Machineries">View case study<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
 </article>
 </div>
 </section>
 </div>
 </section>
 <!-- Projects Section -->
-<section aria-labelledby="key-projects" id="projects">
-<h2 class="text-3xl font-bold theme-text-main mb-12 border-b-2 border-accent/30 pb-2 flex items-center space-x-2" id="key-projects">
-<i class="w-7 h-7 text-accent" data-lucide="rocket"></i><span>Key Projects</span>
-</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Smart BMS Project -->
-<article class="project-card reveal p-8 md:p-10 rounded-xl flex flex-col justify-between group relative overflow-hidden" data-previews="assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg,assets/img/Industrial%20BMS%20PCB%20Part%202.jpeg">
-<div class="preview-bg absolute inset-0 z-0 transition-all duration-1000 bg-cover bg-center opacity-20 group-hover:opacity-40" style="mix-blend-mode:screen; pointer-events:none;"></div>
-<div class="absolute inset-0 theme-bg-main/65 z-0 pointer-events-none transition-opacity group-hover:opacity-50"></div>
-<div class="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-<div class="relative z-10">
-<div class="flex items-center space-x-3 mb-4">
-<div class="p-2 theme-bg-alt/80  rounded-lg group-hover:bg-accent/20 transition-colors">
-<i class="w-8 h-8 text-accent" data-lucide="battery-charging"></i>
+<section id="projects" aria-labelledby="key-projects">
+<h2 id="key-projects">Key projects</h2>
+<div class="dc-options" data-filter hidden role="group" aria-label="Filter projects"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Embedded</button><button type="button" aria-pressed="false">Mechanics</button><button type="button" aria-pressed="false">Simulation</button></div>
+<div class="portfolio-works">
+  <article data-topics="1 3">
+    <img src="assets/img/Industrial%20BMS%20PCB%20Part%201.jpeg" width="961" height="506" alt="" loading="lazy" decoding="async">
+    <div><h3><a href="project-smart-bms.html">Smart BMS for electric mobility <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></h3>
+    <p>This work focuses on the design and implementation of a hybrid battery State-of-Charge (SoC) estimation system based on an ECM–UKF–LSTM framework with FSM-based safety supervision, alongside hardware prototyping and the development of a six-layer industrial-grade PCB.</p></div>
+  </article>
+  <article data-topics="1">
+    <img src="assets/img/drone-cfd-4cad-source.webp" width="480" height="280" alt="" loading="lazy" decoding="async">
+    <div><h3><a href="project-drone-detection.html">AI-based acoustic drone detection <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></h3>
+    <p>Acoustic drone detection with a CNN frontend, compressed for ESP32 emulation. Student accuracy: 92.30%.</p></div>
+  </article>
+  <article data-topics="2">
+    <img src="assets/img/water_meter_cad.jpeg" width="1412" height="714" alt="" loading="lazy" decoding="async">
+    <div><h3><a href="project-smart-water-meter.html">Rotary water meter <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></h3>
+    <p>Ongoing independent engineering project focused on 3D geometrical modeling, kinematic analysis, and the complete-cycle motion of a rotary measuring chamber.</p></div>
+  </article>
+  <article data-topics="3">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/Air_E_Mag_Still.webp" width="903" height="558">
+      <img class="wg-preview" src="assets/img/Air_E_Mag_Animation.webp" width="903" height="558" alt="" loading="lazy" decoding="async">
+    </picture>
+    <div><h3><a href="project-waveguide.html">Analysis of transverse electric mode TE₁₀ propagation in air-filled and alumina-loaded WR-90 waveguides <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></h3>
+    <p>A compact ANSYS HFSS study comparing cutoff frequency, guided wavelength, field confinement, and insertion loss for a standard air-filled guide versus a 96% alumina-filled configuration.</p></div>
+  </article>
+  <article data-topics="2 3">
+    <img src="assets/img/thermal-preview.png" width="673" height="341" alt="" loading="lazy" decoding="async">
+    <div><h3><a href="project-thermal.html">Heating brass inserts <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></h3>
+    <p>Compared a lumped-capacitance model with finite element analysis using ANSYS and Fusion 360 to validate the cycle time for automated hot-nut insertion in polycarbonate.</p></div>
+  </article>
+  <article data-topics="3">
+    <img src="assets/img/orbit-geometry.svg" width="640" height="490" alt="" loading="lazy" decoding="async">
+    <div><h3><a href="project-rendezvous.html">Orbital rendezvous <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></h3>
+    <p>A Luenberger observer estimates a satellite’s relative position and velocity using only an angular measurement.</p></div>
+  </article>
 </div>
-<h3 class="text-xl font-bold theme-text-main group-hover:text-accent transition-colors">Smart BMS for Electric Mobility</h3>
-</div>
-<p class="text-sm theme-text-light mb-4">End-of-studies internship project focused on lithium iron phosphate (LFP) scooter battery reliability, combining equivalent circuit model (ECM), unscented Kalman filter (UKF), and long short-term memory (LSTM) state-of-charge (SoC) estimation, STM32-based battery management system (BMS) hardware, battery quality procedures, and industrial supervision.</p>
-<div class="flex flex-wrap gap-3 mb-4" aria-label="Project technologies">
-<span class="text-xs text-accent">BMS</span><span class="text-xs text-accent">STM32</span><span class="text-xs text-accent">UKF</span><span class="text-xs text-accent">LSTM</span><span class="text-xs text-accent">Altium</span><span class="text-xs text-accent">Electric Mobility</span>
-</div>
-</div>
-<a class="details-button" href="project-smart-bms.html">
-                                    Read more
-                                    <i class="w-4 h-4 ml-1" data-lucide="arrow-right"></i>
-</a>
-</article>
-<!-- CNN Drone Detection Project -->
-<article class="project-card reveal p-8 md:p-10 rounded-xl flex flex-col justify-between group relative overflow-hidden" data-previews="assets/img/drone-cfd-4cad-source.webp,assets/img/drone-rotor-wake-nasa-ames.webp,assets/img/drone-detector-no-drone.webp,assets/img/drone-detector-drone-detected.webp,assets/img/drone-processing-flow-en.svg">
-<div class="preview-bg absolute inset-0 z-0 transition-all duration-1000 bg-cover bg-center opacity-20 group-hover:opacity-40" style="mix-blend-mode:screen; pointer-events:none;"></div>
-<div class="absolute inset-0 theme-bg-main/65 z-0 pointer-events-none transition-opacity group-hover:opacity-50"></div>
-<div class="relative z-10">
-<div class="flex items-center space-x-3 mb-4"><div class="p-2 theme-bg-alt/80 rounded-lg group-hover:bg-accent/20 transition-colors"><i class="w-8 h-8 text-accent" data-lucide="audio-waveform"></i></div><h3 class="text-xl font-bold theme-text-main group-hover:text-accent transition-colors">CNN-Based Acoustic Drone Detection</h3></div>
-<p class="text-sm theme-text-light mb-4">We tested a drone sound monitor on a PC, then compressed its CNN to run in an emulated ESP32 environment. The smaller model achieved 92.30% validation accuracy.</p>
-<div class="flex flex-wrap gap-3 mb-4" aria-label="Project technologies"><span class="text-xs text-accent">Audio DSP</span><span class="text-xs text-accent">CNN</span><span class="text-xs text-accent">TinyML</span><span class="text-xs text-accent">ESP32</span></div>
-</div>
-<a class="details-button" href="project-drone-detection.html">Explore the approach <i class="w-4 h-4 ml-1" data-lucide="arrow-right"></i></a>
-</article>
-<!-- Smart Water Meter Project -->
-<article class="project-card reveal p-8 md:p-10 rounded-xl flex flex-col justify-between group relative overflow-hidden" data-previews="assets/img/water_meter_cad.jpeg">
-<div class="preview-bg absolute inset-0 z-0 transition-all duration-1000 bg-cover bg-center opacity-20 group-hover:opacity-40" style="mix-blend-mode: screen; filter: saturate(0.85) hue-rotate(135deg); pointer-events: none;"></div>
-<div class="absolute inset-0 theme-bg-main/65 z-0 pointer-events-none transition-opacity group-hover:opacity-50"></div>
-<div class="relative z-10">
-<div class="flex items-center space-x-3 mb-4"><div class="p-2 theme-bg-alt/80 rounded-lg group-hover:bg-teal-400/20 transition-colors"><i class="w-8 h-8 text-accent" data-lucide="droplets"></i></div><h3 class="text-xl font-bold theme-text-main group-hover:text-accent transition-colors drop-shadow-md">Smart Water Meter — Measuring Chamber Development</h3></div>
-<p class="text-sm theme-text-muted mb-3 drop-shadow-sm font-medium">Ongoing independent engineering project focused on 3D geometrical modeling, kinematic analysis, and the complete-cycle motion of a rotary measuring chamber.</p>
-<div class="flex flex-wrap gap-3 mb-4" aria-label="Project technologies"><span class="text-xs text-accent">3D CAD</span><span class="text-xs text-accent">Kinematics</span><span class="text-xs text-accent">Mechatronics</span><span class="text-xs text-accent">CFD planned</span></div>
-</div>
-<a class="details-button" href="project-smart-water-meter.html">View project <i class="w-4 h-4 ml-1" data-lucide="arrow-right"></i></a>
-</article>
-<!-- 1. Waveguide Project -->
-<article class="project-card reveal p-8 md:p-10 rounded-xl flex flex-col justify-between group relative overflow-hidden" data-previews="assets/img/Air_E_Mag_Animation.webp,assets/img/Alumina_E_Mag_Animation.webp,assets/img/Air_H_Mag_Animation_SideView.webp,assets/img/Alumina_H_Mag_Animation.webp,assets/img/S_parameter_plot_Air.jpg,assets/img/S_Parameter_Plot_Alumina.jpg,assets/img/Vector_Pointing_Air.jpg,assets/img/Vector_Pointing_Alumina.jpg">
-<div class="preview-bg absolute inset-0 z-0 transition-all duration-1000 bg-cover bg-center opacity-20 group-hover:opacity-40" style="mix-blend-mode: screen; pointer-events: none;"></div>
-<div class="absolute inset-0 theme-bg-main/60 z-0 pointer-events-none transition-opacity group-hover:opacity-50"></div>
-<div class="relative z-10">
-<div class="flex items-center space-x-3 mb-4">
-<div class="p-2 theme-bg-alt/80  rounded-lg group-hover:bg-accent/20 transition-colors">
-<i class="w-8 h-8 text-accent" data-lucide="radio-tower"></i>
-</div>
-<h3 class="text-xl font-bold theme-text-main group-hover:text-accent transition-colors drop-shadow-md">
-                                    Rectangular Waveguide (transverse electric mode TE₁₀) Analysis</h3>
-</div>
-<p class="text-sm theme-text-muted mb-3 drop-shadow-sm font-medium">
-                                Designed and simulated advanced 3D microwave channels in ANSYS HFSS. Visualizing the electric and magnetic fields showed how an alumina dielectric can reduce the system's physical footprint.
-                            </p>
-</div>
-<a class="details-button" href="project-waveguide.html">View
-                            Details <i class="w-4 h-4 ml-1" data-lucide="arrow-right"></i></a>
-</article>
-<!-- 2. Thermal Analysis Project -->
-<article class="project-card reveal delay-100 p-8 md:p-10 rounded-xl flex flex-col justify-between group relative overflow-hidden" data-previews="assets/img/Final_Temperature_Distribution_Nut_Stack.jpg,assets/img/Temperature_result_view_1.jpg,assets/img/Nut_Stack_Heat_Flux.jpg,assets/img/Comparative_Heating_Curves.jpg,assets/img/Heating_Cycle_Sensitivity_Analysis.jpg,assets/img/3D_model_of_heating_color_and_adapting_cylinder.jpg,assets/img/Insert_nut_design.jpg,assets/img/Mesh_Refinement_Comparison_a.jpg,assets/img/Multiple_insert_nut_stacked_in_assembly.jpg,assets/img/Technical_drawing_of_autofeed_mechanism.jpg,assets/img/Temperature_Probe_Graph.jpg,assets/img/Temperature_Probe_View_1.jpg,assets/img/Total_Heat_Flux_View_1.jpg,assets/img/Transient_Cooling_of_Insert_Nut_in_Ambient_Air.jpg">
-<div class="preview-bg absolute inset-0 z-0 transition-all duration-1000 bg-cover bg-center opacity-20 group-hover:opacity-40" style="mix-blend-mode: screen; filter: grayscale(100%) sepia(100%) hue-rotate(300deg) saturate(200%); pointer-events: none;"></div>
-<div class="absolute inset-0 theme-bg-main/60 z-0 pointer-events-none transition-opacity group-hover:opacity-50"></div>
-<div class="relative z-10">
-<div class="flex items-center space-x-3 mb-4">
-<div class="p-2 theme-bg-alt/80  rounded-lg group-hover:bg-red-500/20 transition-colors">
-<i class="w-8 h-8 text-red-400" data-lucide="thermometer-sun"></i>
-</div>
-<h3 class="text-xl font-bold theme-text-main group-hover:text-accent transition-colors drop-shadow-md">
-                                    Transient Thermal Analysis (FEA vs. LCM)</h3>
-</div>
-<p class="text-sm theme-text-muted mb-3 drop-shadow-sm font-medium">
-                                Compared a lumped-capacitance model with finite element analysis using ANSYS and Fusion 360 to validate the cycle time for automated hot-nut insertion in polycarbonate.
-                            </p>
-</div>
-<a class="details-button" href="project-thermal.html">View
-                            Details <i class="w-4 h-4 ml-1" data-lucide="arrow-right"></i></a>
-</article>
-<!-- 3. Luenberger Project -->
-<article class="project-card reveal delay-200 p-8 md:p-10 rounded-xl flex flex-col justify-between group relative overflow-hidden" data-previews="assets/img/Rendezvous_Trajectory_(Phase_Plot).jpg,assets/img/Real_Satellite_state_vs_time.jpg,assets/img/Estimation_Error_vs_time.jpg,assets/img/Real_vs_Estimated_(x).jpg,assets/img/Control_Effort_vs_time.jpg">
-<div class="preview-bg absolute inset-0 z-0 transition-all duration-1000 bg-cover bg-center opacity-20 group-hover:opacity-40" style="mix-blend-mode: color-dodge; filter: invert(1); pointer-events: none;"></div>
-<div class="absolute inset-0 theme-bg-main/60 z-0 pointer-events-none transition-opacity group-hover:opacity-50"></div>
-<div class="relative z-10">
-<div class="flex items-center space-x-3 mb-4">
-<div class="p-2 theme-bg-alt/80  rounded-lg group-hover:bg-accent/20 transition-colors">
-<i class="w-8 h-8 text-accent" data-lucide="orbit"></i>
-</div>
-<h3 class="text-xl font-bold theme-text-main group-hover:text-accent transition-colors drop-shadow-md">
-                                    Luenberger-Based Rendezvous Control</h3>
-</div>
-<p class="text-sm theme-text-muted mb-3 drop-shadow-sm font-medium">
-                                Designed a full autopilot system (Luenberger Observer + State-Feedback Controller) to
-                                achieve orbital rendezvous using only angle-data ($y=\theta$), overcoming numerical
-                                instability via system normalization.
-                            </p>
-</div>
-<a class="details-button" href="project-rendezvous.html">View
-                            Details <i class="w-4 h-4 ml-1" data-lucide="arrow-right"></i></a>
-</article>
-</div>
-<h3 class="text-2xl font-bold theme-text-main mt-16 mb-6 flex items-center space-x-2.5 reveal">
-<i class="w-6 h-6 text-accent" data-lucide="archive"></i>
-<span>Additional Projects &amp; Engineering Studies</span>
-</h3>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4.5">
-
-<!-- 4. LV Electrical System Design -->
-<article class="group theme-bg-main/40 hover:theme-bg-main/70 border theme-border-main/60 hover:border-accent/40 p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-sm flex flex-col justify-between reveal">
-<div>
-<div class="flex items-center space-x-3 mb-2.5">
-<i class="w-5 h-5 text-yellow-400 flex-shrink-0" data-lucide="plug-zap"></i>
-<h3 class="text-base font-bold theme-text-main group-hover:text-accent transition-colors">Low-Voltage (LV) Electrical System Design</h3>
-</div>
-<p class="text-xs theme-text-light leading-relaxed mb-4">
-    Electrical sizing, short-circuit calculations, and code compliance for an industrial pumping station.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 mt-auto">
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">Caneco BT</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">ETAP</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 theme-text-lighter">Code Sizing</span>
-</div>
-</article>
-
-<!-- 5. Speed Profile Conveyor -->
-<article class="group theme-bg-main/40 hover:theme-bg-main/70 border theme-border-main/60 hover:border-accent/40 p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-sm flex flex-col justify-between reveal delay-100">
-<div>
-<div class="flex items-center space-x-3 mb-2.5">
-<i class="w-5 h-5 text-orange-400 flex-shrink-0" data-lucide="factory"></i>
-<h3 class="text-base font-bold theme-text-main group-hover:text-accent transition-colors">Speed Profile Conveyor</h3>
-</div>
-<p class="text-xs theme-text-light leading-relaxed mb-4">
-    PLCnext automation with Modbus remote terminal unit (RTU) protocol and variable-frequency drive (VFD) communication, plus a human-machine interface (HMI) for supervision.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 mt-auto">
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">PLCnext</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">Modbus RTU</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 theme-text-lighter">HMI</span>
-</div>
-</article>
-
-<!-- 6. Plastic Shredder -->
-<article class="group theme-bg-main/40 hover:theme-bg-main/70 border theme-border-main/60 hover:border-accent/40 p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-sm flex flex-col justify-between reveal delay-200">
-<div>
-<div class="flex items-center space-x-3 mb-2.5">
-<i class="w-5 h-5 text-yellow-500 flex-shrink-0" data-lucide="hard-hat"></i>
-<h3 class="text-base font-bold theme-text-main group-hover:text-accent transition-colors">Plastic Shredder Machine</h3>
-</div>
-<p class="text-xs theme-text-light leading-relaxed mb-4">
-    3D mechanical CAD assembly modeling, drive motorization sizing, and transmission torque dimensioning.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 mt-auto">
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">Autodesk Inventor</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 theme-text-lighter">3D CAD</span>
-</div>
-</article>
-
-<!-- 7. Remote Solar Pump (IoT) -->
-<article class="group theme-bg-main/40 hover:theme-bg-main/70 border theme-border-main/60 hover:border-accent/40 p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-sm flex flex-col justify-between reveal">
-<div>
-<div class="flex items-center space-x-3 mb-2.5">
-<i class="w-5 h-5 text-green-400 flex-shrink-0" data-lucide="wifi"></i>
-<h3 class="text-base font-bold theme-text-main group-hover:text-accent transition-colors">Remote Solar Pump (IoT)</h3>
-</div>
-<p class="text-xs theme-text-light leading-relaxed mb-4">
-    ESP32 control unit for solar pump telemetry and actuation via HiveMQ MQTT broker and web HMI.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 mt-auto">
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">ESP32</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">MQTT</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 theme-text-lighter">Web HMI</span>
-</div>
-</article>
-
-<!-- 8. Micro Wind Turbine -->
-<article class="group theme-bg-main/40 hover:theme-bg-main/70 border theme-border-main/60 hover:border-accent/40 p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-sm flex flex-col justify-between reveal delay-100">
-<div>
-<div class="flex items-center space-x-3 mb-2.5">
-<i class="w-5 h-5 text-blue-300 flex-shrink-0" data-lucide="wind"></i>
-<h3 class="text-base font-bold theme-text-main group-hover:text-accent transition-colors">Micro Wind Turbine Control</h3>
-</div>
-<p class="text-xs theme-text-light leading-relaxed mb-4">
-    Dynamic system modeling and nonlinear backstepping control law simulation for an isolated permanent-magnet synchronous motor (PMSM) turbine.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 mt-auto">
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">Backstepping</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">MATLAB/Simulink</span>
-</div>
-</article>
-
-<!-- 9. Power Electronics -->
-<article class="group theme-bg-main/40 hover:theme-bg-main/70 border theme-border-main/60 hover:border-accent/40 p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-sm flex flex-col justify-between reveal delay-200">
-<div>
-<div class="flex items-center space-x-3 mb-2.5">
-<i class="w-5 h-5 text-emerald-400 flex-shrink-0" data-lucide="battery-charging"></i>
-<h3 class="text-base font-bold theme-text-main group-hover:text-accent transition-colors">Power Electronics Hardware</h3>
-</div>
-<p class="text-xs theme-text-light leading-relaxed mb-4">
-    Sinusoidal pulse-width modulation (SPWM) H-bridge inverter simulation (Proteus), hardware-regulated boost converter, and full-wave rectifier build.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 mt-auto">
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">SPWM / Boost</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 theme-text-lighter">Proteus &amp; Hardware</span>
-</div>
-</article>
-
-<!-- 10. Arduino L-C Meter -->
-<article class="group theme-bg-main/40 hover:theme-bg-main/70 border theme-border-main/60 hover:border-accent/40 p-5 rounded-xl transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-sm flex flex-col justify-between reveal">
-<div>
-<div class="flex items-center space-x-3 mb-2.5">
-<i class="w-5 h-5 theme-text-light flex-shrink-0" data-lucide="cpu"></i>
-<h3 class="text-base font-bold theme-text-main group-hover:text-accent transition-colors">Arduino LC Meter</h3>
-</div>
-<p class="text-xs theme-text-light leading-relaxed mb-4">
-    Digital inductance &amp; capacitance measurement circuit with Proteus simulation and custom physical build.
-</p>
-</div>
-<div class="flex flex-wrap gap-1.5 mt-auto">
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 text-accent">Arduino</span>
-<span class="text-[11px] font-medium px-2.5 py-1 rounded-md theme-bg-alt/60 theme-text-lighter">Hardware</span>
-</div>
-</article>
-</div>
-</div>
+<details class="other-projects"><summary>More engineering studies</summary><div><article><h3>Low-Voltage (LV) Electrical System Design</h3><p>Electrical sizing, short-circuit calculations, and code compliance for an industrial pumping station.</p></article>
+<article><h3>Speed Profile Conveyor</h3><p>PLCnext automation with Modbus remote terminal unit (RTU) protocol and variable-frequency drive (VFD) communication, plus a human-machine interface (HMI) for supervision.</p></article>
+<article><h3>Plastic Shredder Machine</h3><p>3D mechanical CAD assembly modeling, drive motorization sizing, and transmission torque dimensioning.</p></article>
+<article><h3>Remote Solar Pump (IoT)</h3><p>ESP32 control unit for solar pump telemetry and actuation via HiveMQ MQTT broker and web HMI.</p></article>
+<article><h3>Micro Wind Turbine Control</h3><p>Dynamic system modeling and nonlinear backstepping control law simulation for an isolated permanent-magnet synchronous motor (PMSM) turbine.</p></article>
+<article><h3>Power Electronics Hardware</h3><p>Sinusoidal pulse-width modulation (SPWM) H-bridge inverter simulation (Proteus), hardware-regulated boost converter, and full-wave rectifier build.</p></article>
+<article><h3>Arduino LC Meter</h3><p>Digital inductance &amp; capacitance measurement circuit with Proteus simulation and custom physical build.</p></article>
+</div></details>
 </section>
 <!-- Skills Section -->
 <section aria-labelledby="skills-and-tools" id="skills">
@@ -887,73 +664,19 @@
 <h2 class="text-3xl font-bold theme-text-main mb-12 border-b-2 border-accent/30 pb-2 flex items-center space-x-2" id="recent-projects-development-focus">
 <i class="w-7 h-7 text-accent" data-lucide="zap"></i><span>Research &amp; Development Focus</span>
 </h2>
-<div class="grid grid-cols-1 gap-8 text-left reveal">
-<!-- Featured Research: Next-Generation BMS for Electric Mobility (PhD Thesis @ UM6P) -->
-<article class="border-l-4 border-accent p-6 theme-bg-alt/50 rounded-lg">
-<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-<h3 class="text-2xl font-bold theme-text-main">Next-Generation Smart BMS for Electric Mobility — Doctoral Research @ UM6P</h3>
-<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-accent/15 text-accent border border-accent/30">
-<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee;"></span>
-Active Doctoral Research
-</span>
-</div>
-<p class="text-accent mb-4 italic font-medium">
-Focus: Embedded systems, IoT architecture, and advanced battery intelligence for next-generation electric mobility applications at Mohammed VI Polytechnic University
-</p>
-<hr class="theme-border-main mb-4"/>
-<div class="space-y-4">
-<div>
-<h4 class="theme-text-main font-semibold mb-3 flex items-center gap-2">
-<i class="w-4 h-4 text-accent" data-lucide="target"></i> Research Scope
-</h4>
-<p class="text-sm theme-text-light leading-relaxed">
-Advancing the development of next-generation Battery Management Systems (BMS) tailored for electric mobility. This thesis serves as a natural continuation and deepening of my previous work in LiFePO₄ battery modeling, state estimation (SOC/SOH via ECM 3RC, UKF and LSTM residual correction), embedded STM32 hardware design, and cloud/edge IoT supervision.
-</p>
-</div>
-</div>
+<div class="research-list">
+<article>
+<span>Doctoral research at UM6P</span>
+<h3>Battery management for electric mobility</h3>
+<p>My research connects battery models with the electronics that monitor a vehicle in use. It builds on my work with LiFePO₄ cells, state of charge and health estimation, STM32 boards and IoT telemetry.</p>
+<a class="dc-link" href="project-smart-bms.html">Explore the scooter BMS<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
 </article>
-
-<!-- Recent Project: Intelligent Water Meter -->
-<article class="border-l-4 border-accent p-6 theme-bg-alt/50 rounded-lg">
-<div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-<h3 class="text-2xl font-bold theme-text-main">Smart Water Meter — Rotary Measuring Chamber Development</h3>
-<span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-accent/15 text-accent border border-accent/30">
-<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#22d3ee;box-shadow:0 0 6px #22d3ee;"></span>
-                                In Development
-                            </span>
-</div>
-<p class="text-accent mb-4 italic font-medium">
-                            Current stage: 3D geometrical modeling and kinematic study of the rotary measuring chamber, with hydraulic/CFD and embedded integration planned next
-                        </p>
-<hr class="theme-border-main mb-4"/>
-<div class="grid md:grid-cols-2 gap-8">
-<div class="space-y-4 text-justify">
-<div>
-<h4 class="theme-text-main font-semibold mb-4 flex items-center gap-2">
-<i class="w-4 h-4 text-accent" data-lucide="target"></i> Project Scope
-                                    </h4>
-<p class="text-sm theme-text-light leading-relaxed">
-                                        Developing the mechanical foundation of a smart water meter by defining the rotary measuring chamber, piston geometry, and motion throughout a complete cycle.
-                                    </p>
-</div>
-</div>
-<div class="space-y-4">
-<div>
-<h4 class="theme-text-main font-semibold mb-4 flex items-center gap-2">
-<i class="w-4 h-4 text-accent" data-lucide="zap"></i> Key Technical Focus
-                                    </h4>
-<ul class="text-xs theme-text-light space-y-4">
-<li class="flex items-center gap-2"><i class="w-3 h-3 text-accent" data-lucide="check-circle"></i> 3D geometrical modeling</li>
-<li class="flex items-center gap-2"><i class="w-3 h-3 text-accent" data-lucide="check-circle"></i> Piston and chamber kinematics</li>
-<li class="flex items-center gap-2"><i class="w-3 h-3 text-accent" data-lucide="check-circle"></i> Complete-cycle motion study</li>
-<li class="flex items-center gap-2"><i class="w-3 h-3 text-accent" data-lucide="check-circle"></i> Hydraulic and CFD analysis — next stage</li>
-<li class="flex items-center gap-2"><i class="w-3 h-3 text-accent" data-lucide="check-circle"></i> Electronic and embedded integration — next stage</li>
-</ul>
-</div>
-</div>
-</div>
+<article>
+<span>Mechanical design in progress</span>
+<h3>A rotary chamber for a smart water meter</h3>
+<p>I’m modelling the piston and chamber in 3D to study how they move through a complete cycle. Hydraulic simulation and embedded electronics are the next steps.</p>
+<a class="dc-link" href="project-smart-water-meter.html">Watch the piston cycle<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
 </article>
-
 </div>
 </section>
 </div>
@@ -969,12 +692,10 @@ Advancing the development of next-generation Battery Management Systems (BMS) ta
 </div>
 </footer>
 <!-- JavaScript for Interactivity (Embedded) -->
-<!-- ADDED: MathJax for LaTeX Rendering -->
-<script src="js/mathjax-config.js" defer></script>
-<script id="MathJax-script" async crossorigin="anonymous" integrity="sha384-KKWa9jJ1MZvssLeOoXG6FiOAZfAgmzsIIfw8BXwI9+kYm0lPCbC6yTQPBC00F1/L" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+
 
 <!-- Chatbot Dependencies -->
-<script src="js/chatbot.js" defer></script>
+<script src="js/chatbot.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "213d2f3d1c8a4830aecb46267063abd8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

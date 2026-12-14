@@ -2,12 +2,12 @@
 
 <html lang="en">
 <head>
-<script src="js/theme-config.js"></script>
-<script src="js/theme-init.js"></script>
+<script src="js/theme-config.js?v=8"></script>
+<script src="js/theme-init.js?v=8"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Luenberger-Based Orbital Rendezvous | Rafi Nasrallah</title>
-<meta name="description" content="MATLAB/Simulink autopilot for satellite rendezvous using a Luenberger observer and state-feedback control with angle-only measurements."/>
+<meta name="description" content="An output-feedback controller guides a chaser satellite using only the line-of-sight angle. A Luenberger observer reconstructs the full state. I validated the design in MATLAB/Simulink."/>
 <link href="https://nasrallahrafi.me/project-rendezvous.html" rel="canonical"/>
 <link href="https://nasrallahrafi.me/project-rendezvous.html" hreflang="en" rel="alternate"/>
 <link href="https://nasrallahrafi.me/project-rendezvous-fr.html" hreflang="fr" rel="alternate"/>
@@ -16,16 +16,12 @@
 <meta content="website" property="og:type"/>
 <meta content="Rafi Nasrallah Portfolio" property="og:site_name"/>
 <meta content="Luenberger-Based Orbital Rendezvous | Rafi Nasrallah" property="og:title"/>
-<meta content="MATLAB/Simulink autopilot for satellite rendezvous using a Luenberger observer and state-feedback control with angle-only measurements." property="og:description"/>
-<meta content="https://nasrallahrafi.me/assets/img/Profile_picture.jpg" property="og:image"/>
-<meta property="og:image:width" content="1254"/>
-<meta property="og:image:height" content="1254"/>
+<meta content="An output-feedback controller guides a chaser satellite using only the line-of-sight angle. A Luenberger observer reconstructs the full state. I validated the design in MATLAB/Simulink." property="og:description"/>
 <meta content="https://nasrallahrafi.me/project-rendezvous.html" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
-<meta content="summary_large_image" name="twitter:card"/>
+<meta content="summary" name="twitter:card"/>
 <meta content="Luenberger-Based Orbital Rendezvous | Rafi Nasrallah" name="twitter:title"/>
-<meta content="MATLAB/Simulink autopilot for satellite rendezvous using a Luenberger observer and state-feedback control with angle-only measurements." name="twitter:description"/>
-<meta content="https://nasrallahrafi.me/assets/img/Profile_picture.jpg" name="twitter:image"/>
+<meta content="An output-feedback controller guides a chaser satellite using only the line-of-sight angle. A Luenberger observer reconstructs the full state. I validated the design in MATLAB/Simulink." name="twitter:description"/>
 <meta content="@RafiNasrallah" name="twitter:creator"/>
 <meta content="@RafiNasrallah" name="twitter:site"/>
 <meta content="index, follow" name="robots"/>
@@ -36,22 +32,6 @@
 <!-- Link to the main external style.css -->
 
 <!-- Theme Switcher Script -->
-<style>
-        .milestone-card {
-            background: rgba(30, 41, 59, 0.5);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 0.5rem;
-            padding: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .milestone-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(6, 182, 212, 0.4);
-            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
-        }
-    </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,8 +47,8 @@
     {
       "@type": "TechArticle",
       "@id": "https://nasrallahrafi.me/project-rendezvous.html#article",
-      "headline": "Luenberger Observer-Based Orbital Rendezvous Control Using Angle-Only Measurements",
-      "description": "Design and MATLAB/Simulink simulation of a full autopilot system combining a Luenberger state observer and state-feedback controller to achieve orbital rendezvous using only angular measurements (y=θ). System normalisation is applied to overcome numerical instability in the observability matrix. Convergence validated through phase-plot trajectory and estimation error analysis.",
+      "headline": "Luenberger-Based Rendezvous Control with Angle-Only Data",
+      "description": "An output-feedback controller guides a chaser satellite using only the line-of-sight angle. A Luenberger observer reconstructs the full state. I validated the design in MATLAB/Simulink.",
       "url": "https://nasrallahrafi.me/project-rendezvous.html",
       "author": { "@id": "https://nasrallahrafi.me/#rafi-nasrallah" },
       "datePublished": "2024-01-01",
@@ -95,217 +75,196 @@
 <script crossorigin="anonymous" defer integrity="sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt" src="https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.min.css?v=6" rel="stylesheet"/>
-<script src="js/theme.js?v=6" defer></script>
+<script src="js/theme.js?v=8" defer></script>
 <script src="js/site-shell.js" defer></script>
+<script src="js/figure-viewer.js?v=1" defer></script>
+<link rel="stylesheet" href="css/case-study.css?v=2">
+<link rel="stylesheet" href="css/portfolio.css?v=1">
+<script src="js/portfolio.js?v=2" defer></script>
+<link rel="stylesheet" href="css/rendezvous.css?v=2">
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:theme-text-main">
+<body class="portfolio-page antialiased selection:bg-cyan-500 selection:theme-text-main">
 <!-- Header -->
+<a href="#main-content" class="skip-link">Skip to content</a>
 <header class="sticky top-0 z-50 glass transition-colors duration-300">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
 <a class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-cyan-200 hover:text-cyan-300 transition-colors truncate" href="index.html#hero">Rafi Nasrallah</a>
 <nav class="hidden lg:flex space-x-6"><a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#about">About</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#experience">Experience</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#projects">Projects</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#skills">Skills</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#patents">Patents</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#dev-focus">Development</a></nav>
 <div class="flex items-center space-x-2 sm:space-x-4">
-<button aria-label="Theme" class="theme-toggle-button theme-text-main transition-colors flex items-center justify-center" id="theme-toggle-button" type="button"><i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i><span class="theme-toggle-copy">Theme</span><span class="theme-toggle-name" id="theme-toggle-name">Glass</span></button>
+<button id="theme-toggle-button" class="theme-toggle-button" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></svg>
+</button>
 <a aria-label="Afficher la version fran&ccedil;aise" class="language-toggle-button theme-text-main transition-colors flex items-center justify-center" href="project-rendezvous-fr.html" hreflang="fr" lang="fr" title="Version fran&ccedil;aise"><i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i><span class="language-toggle-current">EN</span><span aria-hidden="true" class="language-toggle-arrow">&rarr;</span><span class="language-toggle-target">FR</span></a>
-<a class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index.html#projects"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Back</span></a>
+<a aria-label="Back to portfolio" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index.html#projects"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Back</span></a>
 </div>
 </div>
 </header>
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-2xl relative overflow-hidden">
-<!-- Background Blob -->
-<div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none">
-</div>
-<!-- Title & Metadata -->
-<section aria-labelledby="luenberger-based-rendezvous-control-with-angle-only-data" class="content-section text-center relative z-10">
-<span class="text-xs font-bold theme-text-main bg-cyan-600/80 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block shadow-lg shadow-cyan-500/20">
-                    Advanced Control &amp; Systems
-                </span>
-<h1 class="text-3xl md:text-5xl font-extrabold theme-text-main mb-4 leading-tight" id="luenberger-based-rendezvous-control-with-angle-only-data">
-                    Luenberger-Based Rendezvous Control with Angle-Only Data
-                </h1>
-<p class="text-lg theme-text-light leading-relaxed max-w-3xl mx-auto mb-6">
-                    Output-feedback rendezvous controller for a chaser satellite using only line-of-sight angle measurement, with state reconstruction through a Luenberger observer and MATLAB/Simulink validation.
-                </p>
-<p class="text-base font-medium text-cyan-200 mb-8">
-                    Academic project | Observer design, normalized state feedback, orbital simulation
-                </p>
-<a class="inline-flex items-center font-bold px-6 py-3 bg-red-600 theme-text-main rounded-full hover:bg-red-700 transition-colors shadow-lg hover:shadow-red-500/30 text-sm" href="assets/pdf/Luenberger_Based_Rendezvous_Control_with_Angle_Only_Data.pdf" rel="noopener noreferrer" target="_blank" style="display:none" hidden>
-<i class="w-5 h-5 mr-2" data-lucide="file-text"></i> Download Full Simulation Report (PDF)
-                </a>
-<div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-left mt-8">
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Measurement</p>
-<p class="text-xl font-extrabold theme-text-main">y = theta</p>
-<p class="text-sm theme-text-muted mt-2">Angle-only sensing.</p>
-</div>
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">State vector</p>
-<p class="text-xl font-extrabold theme-text-main">4 states</p>
-<p class="text-sm theme-text-muted mt-2">r, r_dot, theta, theta_dot.</p>
-</div>
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Estimator</p>
-<p class="text-xl font-extrabold theme-text-main">Luenberger</p>
-<p class="text-sm theme-text-muted mt-2">Full-state reconstruction.</p>
-</div>
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Toolchain</p>
-<p class="text-xl font-extrabold theme-text-main">MATLAB</p>
-<p class="text-sm theme-text-muted mt-2">Simulation and gain validation.</p>
-</div>
-</div>
-</section>
-<!-- Engineering problem -->
-<section aria-labelledby="engineering-problem" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="engineering-problem">
-<span class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="target"></i>
-</span>
-<span>Engineering problem</span>
-</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<section class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Output-feedback rendezvous</h3>
-<figure>
-<figcaption class="theme-text-light leading-relaxed">
-                            The controller needs the full relative state x = [r, r_dot, theta, theta_dot]^T, but the available sensor output is only the angle y = theta. The missing radial position and velocity states must be estimated before feedback control can work.
-                        </figcaption>
-</figure>
-</section>
-<div class="bg-yellow-900/20 p-8 md:p-10 rounded-xl border-l-4 border-yellow-500">
-<h3 class="font-bold text-yellow-200 mb-3">Numerical conditioning issue</h3>
-<p class="text-sm text-yellow-100 leading-relaxed">
-                            The physical model in meters and seconds produced unrealistic gains around 10^15. The project therefore used normalization before controller and observer design to obtain usable numerical behavior.
-                        </p>
-</div>
-</div>
-</section>
-<!-- Control architecture -->
-<section aria-labelledby="control-architecture" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="control-architecture">
-<span class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="cpu"></i>
-</span>
-<span>Control architecture</span>
-</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="milestone-card group">
-<span class="text-xs font-bold text-accent tracking-wider">STEP 1</span>
-<h3 class="font-bold text-lg theme-text-main mt-2 group-hover:text-cyan-300 transition-colors">Feasibility analysis</h3>
-<p class="text-sm theme-text-light mt-2">Verified controllability and observability from y = theta, proving that the reduced sensing problem is mathematically solvable.</p>
-<div class="mt-3 flex items-center text-green-400 text-xs font-bold uppercase tracking-wider">
-<i class="w-4 h-4 mr-1" data-lucide="check-circle"></i> Achieved
-                    </div>
-</div>
-<div class="milestone-card group">
-<span class="text-xs font-bold text-accent tracking-wider">STEP 2</span>
-<h3 class="font-bold text-lg theme-text-main mt-2 group-hover:text-cyan-300 transition-colors">Normalized gain design</h3>
-<p class="text-sm theme-text-light mt-2">Designed stable K_norm and L_norm gains after non-dimensionalization, with observer dynamics set faster than controller dynamics.</p>
-<div class="mt-3 flex items-center text-green-400 text-xs font-bold uppercase tracking-wider">
-<i class="w-4 h-4 mr-1" data-lucide="check-circle"></i> Achieved
-                    </div>
-</div>
-<div class="milestone-card group">
-<span class="text-xs font-bold text-accent tracking-wider">STEP 3</span>
-<h3 class="font-bold text-lg theme-text-main mt-2 group-hover:text-cyan-300 transition-colors">Observer validation</h3>
-<p class="text-sm theme-text-light mt-2">Confirmed estimation error convergence e_x(t) -> 0, showing that estimated states track real states reliably.</p>
-<div class="mt-3 flex items-center text-green-400 text-xs font-bold uppercase tracking-wider">
-<i class="w-4 h-4 mr-1" data-lucide="check-circle"></i> Achieved
-                    </div>
-</div>
-<div class="milestone-card group">
-<span class="text-xs font-bold text-accent tracking-wider">STEP 4</span>
-<h3 class="font-bold text-lg theme-text-main mt-2 group-hover:text-cyan-300 transition-colors">Closed-loop validation</h3>
-<p class="text-sm theme-text-light mt-2">Validated that the real satellite state x(t) converges to zero and that the control input settles as the rendezvous completes.</p>
-<div class="mt-3 flex items-center text-green-400 text-xs font-bold uppercase tracking-wider">
-<i class="w-4 h-4 mr-1" data-lucide="check-circle"></i> Achieved
-                    </div>
-</div>
-</div>
-</section>
-<!-- Simulation evidence -->
-<section aria-labelledby="simulation-evidence" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="simulation-evidence">
-<span class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="chart-line"></i>
-</span>
-<span>Simulation evidence</span>
-</h2>
-<div class="bg-cyan-900/20 p-8 md:p-10 rounded-xl border-l-4 border-cyan-500 mb-6">
-<h3 class="font-bold theme-text-main mb-3">What the plots confirm</h3>
-<p class="text-sm theme-text-light leading-relaxed">
-                        The observer estimates converge to the true states, the estimation error goes to zero, the physical satellite states converge to the rendezvous target, and the control effort settles as the maneuver completes.
-                    </p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<figure class="group">
-<img alt="Plot comparing real satellite states with Luenberger observer estimated states." class="gallery-image transition-transform group-hover:scale-[1.02]" decoding="async" height="677" loading="lazy" src="assets/img/Real_vs_Estimated_(x).jpg" width="1074"/>
-<figcaption class="text-xs text-center theme-text-muted mt-3">Observer validation: estimated states converge toward real states.</figcaption>
-</figure>
-<figure class="group">
-<img alt="Plot of Luenberger observer estimation error versus time." class="gallery-image transition-transform group-hover:scale-[1.02]" decoding="async" height="672" loading="lazy" src="assets/img/Estimation_Error_vs_time.jpg" width="1070"/>
-<figcaption class="text-xs text-center theme-text-muted mt-3">Observer performance: all four estimation errors converge to zero.</figcaption>
-</figure>
-<figure class="group">
-<img alt="Plot of real satellite rendezvous state convergence versus time." class="gallery-image transition-transform group-hover:scale-[1.02]" decoding="async" height="675" loading="lazy" src="assets/img/Real_Satellite_state_vs_time.jpg" width="1070"/>
-<figcaption class="text-xs text-center theme-text-muted mt-3">Closed-loop validation: real states are driven to the rendezvous target.</figcaption>
-</figure>
-<figure class="group">
-<img alt="Phase plot of the rendezvous trajectory converging to the origin." class="gallery-image transition-transform group-hover:scale-[1.02]" decoding="async" height="672" loading="lazy" src="assets/img/Rendezvous_Trajectory_(Phase_Plot).jpg" width="1078"/>
-<figcaption class="text-xs text-center theme-text-muted mt-3">Trajectory phase plot: the chaser converges toward the origin.</figcaption>
-</figure>
-<figure class="group md:col-span-2 max-w-lg mx-auto">
-<img alt="Plot of rendezvous control effort converging over time." class="gallery-image transition-transform group-hover:scale-[1.02]" decoding="async" height="674" loading="lazy" src="assets/img/Control_Effort_vs_time.jpg" width="1075"/>
-<figcaption class="text-xs text-center theme-text-muted mt-3">Control effort: commanded input converges as rendezvous is reached.</figcaption>
-</figure>
-</div>
-</section>
-<!-- Conclusion and next steps -->
-<section aria-labelledby="conclusion-and-next-steps" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="conclusion-and-next-steps">
-<span class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="award"></i>
-</span>
-<span>Conclusion and next steps</span>
-</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="bg-blue-900/20 p-8 md:p-10 rounded-xl border-l-4 border-blue-500">
-<h3 class="font-bold theme-text-main mb-3">Result</h3>
-<p class="text-sm theme-text-light leading-relaxed">
-                            The simulation demonstrates that an observer-controller rendezvous architecture can stabilize a 2D relative-motion model using only angular measurement. Normalization was the key step that made the numerical design physically usable.
-                        </p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Logical extension</h3>
-<ul class="list-disc ml-5 text-sm theme-text-light space-y-2">
-<li>Extend the model to a 13-state, six-degrees-of-freedom (6-DOF) formulation.</li>
-<li>Replace the linear observer with extended Kalman filter (EKF) or unscented Kalman filter (UKF) sensor fusion.</li>
-<li>Control translation forces F and attitude torques tau together.</li>
-</ul>
-</div>
-</div>
-</section>
-<!-- Final Navigation -->
-<section aria-labelledby="return-to-portfolio" class="text-center pt-8 relative z-10"><h2 class="sr-only" id="return-to-portfolio">Return to portfolio</h2>
-<a class="inline-flex items-center font-bold theme-text-main bg-gradient-to-r from-cyan-600 to-blue-600 py-3 px-8 rounded-full shadow-lg hover:shadow-cyan-500/30 hover:-translate-y-1 transition-all" href="index.html#projects">
-<i class="w-5 h-5 mr-2" data-lucide="arrow-left"></i> Return to Main Portfolio
-                </a>
-</section>
-</article>
+<main id="main-content" class="dc study study-rendezvous">
+  <article>
+    <div class="dc-hero">
+      <div class="dc-wrap dc-cover">
+        <div class="dc-opening">
+          <h1 id="luenberger-based-rendezvous-control-with-angle-only-data">Luenberger-Based Rendezvous Control <em>with Angle-Only Data</em></h1>
+          <p>An output-feedback controller guides a chaser satellite using only the line-of-sight angle. A Luenberger observer reconstructs the full state. I validated the design in MATLAB/Simulink.</p>
+          <div class="dc-actions">
+            <a href="#simulation-evidence">Explore the plots <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <a class="dc-link" href="assets/pdf/Luenberger_Based_Rendezvous_Control_with_Angle_Only_Data.pdf">Full report <i data-lucide="file-text" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dc-wrap rv-context">
+        <strong>Advanced Control &amp; Systems</strong>
+        <span>Academic project</span>
+        <span>Observer design, normalized state feedback, orbital simulation</span>
+      </div>
+    </div>
+
+    <div class="dc-band">
+      <dl class="dc-wrap rv-facts">
+        <div><dt>Measurement</dt><dd><var>y = θ</var></dd><dd>Angle-only sensing</dd></div>
+        <div><dt>State vector</dt><dd>4 states</dd><dd><var>r, ṙ, θ, θ̇</var></dd></div>
+        <div><dt>Estimator</dt><dd>Luenberger</dd><dd>Full-state reconstruction</dd></div>
+        <div><dt>Toolchain</dt><dd>MATLAB</dd><dd>Simulation and gain validation</dd></div>
+      </dl>
+    </div>
+
+    <section id="engineering-problem" class="dc-wrap dc-section">
+      <h2>Engineering problem</h2>
+      <div class="rv-pair">
+        <div>
+          <h3>Output-feedback rendezvous</h3>
+          <p>The controller needs the full relative state <var>x = [r, ṙ, θ, θ̇]<sup>T</sup></var>. The sensor measures only the angle <var>y = θ</var>. The observer must estimate the range, radial velocity and angular velocity for feedback.</p>
+        </div>
+        <div>
+          <h3>Numerical conditioning issue</h3>
+          <p>With the model in meters and seconds, the gain calculations produced unrealistic values around <strong>10<sup>15</sup></strong>. Normalizing the variables before designing the controller and observer made the gains usable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="control-architecture" class="dc-band">
+      <div class="dc-wrap dc-section rv-design">
+        <div>
+          <h2>Control architecture</h2>
+          <figure class="rv-loop">
+            <svg viewBox="0 0 440 300" role="img" aria-label="The controller sends input u to the chaser and observer. The observer uses the measured angle and input to estimate the state for feedback.">
+              <defs>
+                <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker>
+              </defs>
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="12" width="160" height="70" rx="8"/>
+                <rect x="278" y="12" width="160" height="70" rx="8"/>
+                <rect x="102" y="211" width="236" height="78" rx="8" class="rv-estimator"/>
+                <path d="M162 47H276" marker-end="url(#tip)"/>
+                <path d="M220 47V209" marker-end="url(#tip)"/>
+                <circle cx="220" cy="47" r="3" fill="currentColor"/>
+                <path d="M358 82V146H299V209" marker-end="url(#tip)"/>
+                <path d="M141 211V146H82V84" marker-end="url(#tip)"/>
+              </g>
+              <g text-anchor="middle" fill="currentColor">
+                <text x="82" y="54">Controller</text>
+                <text x="358" y="54">Chaser</text>
+                <text x="220" y="244">Luenberger</text>
+                <text x="220" y="269">observer</text>
+                <g font-style="italic" font-family="Georgia,serif" font-size="26">
+                  <text x="220" y="31">u</text>
+                  <text x="318" y="131">y = θ</text>
+                  <text x="115" y="131">x</text>
+                  <path d="M111 114l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/>
+                </g>
+              </g>
+            </svg>
+          </figure>
+        </div>
+        <ol class="rv-steps">
+          <li>
+            <div class="rv-status">Step 1<span><i data-lucide="check" aria-hidden="true"></i>Achieved</span></div>
+            <h3>Feasibility analysis</h3>
+            <p>I verified that the model is controllable and that all four states are observable from <var>y = θ</var> alone.</p>
+          </li>
+          <li>
+            <div class="rv-status">Step 2<span><i data-lucide="check" aria-hidden="true"></i>Achieved</span></div>
+            <h3>Normalized gain design</h3>
+            <p>I made the model dimensionless and selected gains <var>K<sub>norm</sub></var> and <var>L<sub>norm</sub></var> for stable dynamics. The observer responds faster than the controller.</p>
+          </li>
+          <li>
+            <div class="rv-status">Step 3<span><i data-lucide="check" aria-hidden="true"></i>Achieved</span></div>
+            <h3>Observer validation</h3>
+            <p>The estimation error <var>e<sub>x</sub>(t) → 0</var> for each state. The estimates track the simulated satellite motion.</p>
+          </li>
+          <li>
+            <div class="rv-status">Step 4<span><i data-lucide="check" aria-hidden="true"></i>Achieved</span></div>
+            <h3>Closed-loop validation</h3>
+            <p>The relative state <var>x(t)</var> converges to zero and the control input settles as the chaser reaches its target.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="simulation-evidence" class="dc-wrap dc-section rv-plots">
+      <div>
+        <h2>Simulation evidence</h2>
+        <h3>What the plots confirm</h3>
+        <p>The observer estimates converge to the simulated states and all four estimation errors tend to zero. As the chaser approaches the rendezvous target, the relative states converge to zero and the control effort settles.</p>
+      </div>
+      <figure><a class="dc-image" data-zoom href="assets/img/Real_vs_Estimated_%28x%29.jpg"><img src="assets/img/Real_vs_Estimated_%28x%29.jpg" width="1074" height="677" alt="Plot comparing real satellite states with Luenberger observer estimated states." fetchpriority="low"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption><strong>Observer validation</strong> The estimated states converge to the simulated satellite states.</figcaption></figure>
+      <figure><a class="dc-image" data-zoom href="assets/img/Estimation_Error_vs_time.jpg"><img src="assets/img/Estimation_Error_vs_time.jpg" width="1070" height="672" alt="Plot of Luenberger observer estimation error versus time." fetchpriority="low"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption><strong>Estimation error</strong> All four estimation errors approach zero.</figcaption></figure>
+      <figure><a class="dc-image" data-zoom href="assets/img/Real_Satellite_state_vs_time.jpg"><img src="assets/img/Real_Satellite_state_vs_time.jpg" width="1070" height="675" alt="Plot of real satellite rendezvous state convergence versus time." fetchpriority="low"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption><strong>Closed-loop response</strong> All four states approach their rendezvous values.</figcaption></figure>
+      <figure><a class="dc-image" data-zoom href="assets/img/Rendezvous_Trajectory_%28Phase_Plot%29.jpg"><img src="assets/img/Rendezvous_Trajectory_%28Phase_Plot%29.jpg" width="1078" height="672" alt="Phase plot of the rendezvous trajectory converging to the origin." fetchpriority="low"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption><strong>Phase trajectory</strong> The chaser’s path converges toward the origin.</figcaption></figure>
+      <figure><a class="dc-image" data-zoom href="assets/img/Control_Effort_vs_time.jpg"><img src="assets/img/Control_Effort_vs_time.jpg" width="1075" height="674" alt="Plot of rendezvous control effort converging over time." fetchpriority="low"><i data-lucide="expand" aria-hidden="true"></i></a><figcaption><strong>Control effort</strong> The commanded input settles as the chaser reaches the target.</figcaption></figure>
+    </section>
+
+    <section class="dc-next">
+      <div class="dc-wrap dc-section">
+        <h2>Conclusion and next steps</h2>
+        <div class="rv-pair">
+          <div>
+            <h3>Result</h3>
+            <p>In simulation, the observer and controller stabilized the 2D relative-motion model using only the line-of-sight angle. Normalization made it possible to compute usable gains for both parts of the system.</p>
+          </div>
+          <div>
+            <h3>Logical extension</h3>
+            <ul>
+              <li>Extend the model to 13 states and six degrees of freedom (6-DOF).</li>
+              <li>Replace the linear observer with an extended Kalman filter (EKF) or an unscented Kalman filter (UKF) for sensor fusion.</li>
+              <li>Control translational forces <var>F</var> and attitude torques <var>τ</var> together.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="dc-link" href="index.html#projects"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+      </div>
+    </section>
+  </article>
+  <dialog aria-label="Enlarged figure" class="dc-viewer">
+    <form method="dialog">
+      <button type="button" aria-pressed="false">Zoom</button>
+      <button>Close <i data-lucide="x" aria-hidden="true"></i></button>
+    </form>
+    <div tabindex="0"></div>
+  </dialog>
 </main>
-<!-- Script to initialize Lucide icons -->
-<!-- Load Lucide Icons -->
+<footer class="theme-bg-main theme-text-main py-8 border-t theme-border-main/50">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<p class="text-sm theme-text-muted">&copy; 2026 <span>Rafi Nasrallah</span> | PhD Researcher &amp; Electrical Engineer — Embedded Systems, IoT &amp; Smart BMS</p>
+<div class="mt-4 flex justify-center space-x-6">
+<a aria-label="Email" class="theme-text-muted hover:text-accent transition-colors" href="mailto:nasrollahrafi@gmail.com"><i class="w-6 h-6" data-lucide="mail"></i></a>
+<a aria-label="LinkedIn" class="inline-flex items-center gap-2 theme-text-muted hover:text-accent transition-colors" href="https://www.linkedin.com/in/nasrallah-rafi-4834862a2" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.1 20.45H3.54V9H7.1v11.45Z"/></svg><span>LinkedIn</span></a>
+</div>
+</div>
+</footer>
 
-<!-- Load MathJax for LaTeX Rendering -->
 
 
 
-<script src="js/mathjax-config.js" defer></script>
-<script async="" crossorigin="anonymous" id="MathJax-script" integrity="sha384-KKWa9jJ1MZvssLeOoXG6FiOAZfAgmzsIIfw8BXwI9+kYm0lPCbC6yTQPBC00F1/L" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+
+
+
+
+
 
 <!-- Chatbot Dependencies -->
-<script src="js/chatbot.js" defer></script>
+<script src="js/chatbot.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "213d2f3d1c8a4830aecb46267063abd8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

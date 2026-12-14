@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" width="640" height="490">
+  <defs>
+    <radialGradient id="limb" cx=".5" cy=".5" r=".5">
+      <stop offset=".86" stop-color="#070b10"/>
+      <stop offset=".963" stop-color="#143658"/>
+      <stop offset=".991" stop-color="#237089"/>
+      <stop offset="1" stop-color="#c1eeff"/>
+    </radialGradient>
+    <linearGradient id="hull" x2="0" y2="1">
+      <stop stop-color="#fff9df"/><stop offset=".5" stop-color="#e9bf73"/><stop offset="1" stop-color="#8a4b22"/>
+    </linearGradient>
+    <g id="satellite" stroke="#a9d7ec" stroke-width="1.4">
+      <path d="M-75 0H75M0-31V26" stroke-width="4"/>
+      <path fill="#1a4675" d="M22-15h57v30H22zM-22-15h-57v30h57z"/>
+      <path d="M-79 0H79M36-15v30m14-30v30m14-30v30M-36-15v30m-14-30v30m-14-30v30" stroke="#719eca"/>
+      <rect x="-16" y="-23" width="32" height="46" rx="4" fill="url(#hull)" stroke="#f8cf87"/>
+      <path d="M-15-14H15M-15 15H15" stroke="#754624"/>
+      <circle r="8" fill="#0f253b"/>
+    </g>
+  </defs>
+  <circle cx="560" cy="1083" r="720" fill="url(#limb)"/>
+  <g fill="none" stroke="#7599ae">
+    <path d="M5 403Q252 109 639 127M10 433Q265 171 636 189M32 468Q255 236 640 238" stroke-opacity=".45"/>
+    <path d="M130 288H570M499 288V132" stroke-dasharray="6 8"/>
+    <path d="M130 288L499 132" stroke="#ffc465" stroke-width="2" stroke-dasharray="8 5" pathLength="100"/>
+    <path d="M290 288A160 160 0 0 0 277.4 225.7" stroke="#ffc465" stroke-width="3"/>
+  </g>
+  <text x="309" y="261" fill="#ffc465" font-size="32" font-family="serif" font-style="italic">θ</text>
+  <use href="#satellite" transform="translate(130 288) rotate(-36)"/>
+  <use href="#satellite" transform="translate(499 132) rotate(-8) scale(.78)"/>
+</svg>

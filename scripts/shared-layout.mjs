@@ -15,6 +15,7 @@ export const pageFiles = [
     'project-rendezvous.html', 'project-rendezvous-fr.html',
     'project-drone-detection.html', 'project-drone-detection-fr.html',
     'project-smart-bms.html', 'project-smart-bms-fr.html',
+    'project-smart-water-meter.html', 'project-smart-water-meter-fr.html',
     'project-thermal.html', 'project-thermal-fr.html',
     'project-waveguide.html', 'project-waveguide-fr.html'
 ];
@@ -26,7 +27,7 @@ export const sharedHeadAssets = `<link href="https://unpkg.com" rel="preconnect"
 <script crossorigin="anonymous" defer integrity="sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt" src="https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.min.css?v=6" rel="stylesheet"/>
-<script src="js/theme.js?v=6" defer></script>`;
+<script src="js/theme.js?v=8" defer></script>`;
 
 export function isFrench(fileName) {
     return fileName.endsWith('-fr.html');
@@ -47,22 +48,25 @@ export function detailHeader(fileName) {
     const french = isFrench(fileName);
     const englishFile = fileName.replace('-fr', '');
     const alternate = french ? englishFile : fileName.replace('.html', '-fr.html');
-    const backAnchor = fileName.includes('project-') ? 'projects' : fileName.includes('pfe-') || fileName.includes('internship-') || fileName.includes('apprenticeship-') ? 'experience' : 'projects';
+    const backAnchor = /^(pfe|internship|apprenticeship)-/.test(fileName) ? 'work-experience' : 'projects';
     const copy = french ? {
         aria: 'Voir la version anglaise', title: 'Version anglaise', current: 'FR', target: 'EN',
-        theme: 'Th&egrave;me', back: 'Retour'
+        theme: 'Mode sombre', back: 'Retour'
     } : {
         aria: 'Afficher la version fran&ccedil;aise', title: 'Version fran&ccedil;aise', current: 'EN', target: 'FR',
-        theme: 'Theme', back: 'Back'
+        theme: 'Dark mode', back: 'Back'
     };
     return `<header class="sticky top-0 z-50 glass transition-colors duration-300">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
 <a class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-cyan-200 hover:text-cyan-300 transition-colors truncate" href="index${french ? '-fr' : ''}.html#hero">Rafi Nasrallah</a>
 <nav class="hidden lg:flex space-x-6">${navLinks({ french })}</nav>
 <div class="flex items-center space-x-2 sm:space-x-4">
-<button aria-label="${copy.theme}" class="theme-toggle-button theme-text-main transition-colors flex items-center justify-center" id="theme-toggle-button" type="button"><i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i><span class="theme-toggle-copy">${copy.theme}</span><span class="theme-toggle-name" id="theme-toggle-name">Glass</span></button>
+<button id="theme-toggle-button" class="theme-toggle-button" type="button" role="switch" aria-checked="false" aria-label="${copy.theme}">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></svg>
+</button>
 <a aria-label="${copy.aria}" class="language-toggle-button theme-text-main transition-colors flex items-center justify-center" href="${alternate}" hreflang="${french ? 'en' : 'fr'}" lang="${french ? 'en' : 'fr'}" title="${copy.title}"><i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i><span class="language-toggle-current">${copy.current}</span><span aria-hidden="true" class="language-toggle-arrow">&rarr;</span><span class="language-toggle-target">${copy.target}</span></a>
-<a class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index${french ? '-fr' : ''}.html#${backAnchor}"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">${copy.back}</span></a>
+<a aria-label="${copy.back}" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index${french ? '-fr' : ''}.html#${backAnchor}"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">${copy.back}</span></a>
 </div>
 </div>
 </header>`;

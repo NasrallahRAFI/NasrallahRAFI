@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 392">
+  <!-- Front elevation based on the SIPROTEC panel in the workshop photograph. -->
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#526478"/>
+    </pattern>
+    <g id="lamp">
+      <circle cx="4" cy="4" r="3" fill="#17202a" stroke="#899aa9"/>
+      <rect x="15" width="46" height="8" rx="1" fill="#215959" stroke="#478681"/>
+    </g>
+    <g id="bank">
+      <use href="#lamp"/><use href="#lamp" y="15"/><use href="#lamp" y="30"/>
+      <use href="#lamp" y="45"/><use href="#lamp" y="60"/><use href="#lamp" y="75"/>
+      <use href="#lamp" y="90"/>
+    </g>
+    <g id="key">
+      <rect width="21" height="16" rx="3" fill="#354657" stroke="#758698"/>
+    </g>
+    <g id="row">
+      <use href="#key"/><use href="#key" x="25"/><use href="#key" x="50"/>
+    </g>
+    <g id="screw" fill="#15202b" stroke="#93a4b4">
+      <circle r="4"/><path d="M-2 2l4-4"/>
+    </g>
+    <g id="cross" stroke="#8092a1"><path d="M-6 0H6M0-6V6"/></g>
+  </defs>
+  <g id="panel">
+    <rect width="560" height="392" fill="url(#dots)" opacity=".56"/>
+    <path stroke="#455667" stroke-dasharray="4 5" d="M40 0V392M520 0V392M0 40H560M0 352H560"/>
+    <use href="#cross" x="40" y="40"/><use href="#cross" x="520" y="40"/>
+    <use href="#cross" x="40" y="352"/><use href="#cross" x="520" y="352"/>
+    <rect x="55" y="55" width="450" height="282" rx="7" stroke="#abbdca" stroke-width="2" fill="#23313f"/>
+    <rect x="62" y="62" width="436" height="268" rx="4" stroke="#66798c" fill="#101a25"/>
+    <path fill="#1a2735" d="M64 64H496V103H64z"/>
+    <path d="M62 103H498M164 103V330M406 103V330" stroke="#4b6074"/>
+    <use href="#screw" x="75" y="76"/><use href="#screw" x="485" y="76"/>
+    <use href="#screw" x="75" y="317"/><use href="#screw" x="485" y="317"/>
+    <rect x="89" y="73" width="83" height="21" fill="#177674"/>
+    <g font-family="Arial,sans-serif" font-weight="bold" fill="#edf7f8">
+      <text x="95" y="89" font-size="15">SIEMENS</text>
+      <text x="376" y="90" font-size="17" letter-spacing="1">SIPROTEC</text>
+    </g>
+    <use href="#bank" x="84" y="118"/><use href="#bank" x="84" y="228"/>
+    <g fill="#ffbd61"><circle cx="88" cy="122" r="3"/><circle cx="88" cy="167" r="3"/><circle cx="88" cy="247" r="3"/></g>
+    <circle cx="194" cy="118" r="3" fill="#76e4bd"/><circle cx="245" cy="118" r="3" fill="#8996a3"/>
+    <text x="202" y="121" fill="#c3d1de" font-size="9" font-family="monospace">RUN</text>
+    <text x="253" y="121" fill="#c3d1de" font-size="9" font-family="monospace">ERROR</text>
+    <rect x="185" y="132" width="144" height="108" rx="4" fill="#060f19" stroke="#879cac"/>
+    <path stroke="#283947" d="M193 151H321M193 169H321M193 187H321M193 205H321M193 223H321M209 142V231M225 142V231M241 142V231M257 142V231M273 142V231M289 142V231M305 142V231"/>
+    <path stroke="#7692a3" stroke-dasharray="3 4" d="M193 187H321M257 142V231"/>
+    <g transform="translate(365 187)" fill="#9aabba">
+      <circle r="28" fill="#223141" stroke="#798ca0"/>
+      <circle r="11" fill="#354657" stroke="#798ca0"/>
+      <path d="M-5-16l5-6 5 6M-5 16l5 6 5-6M16-5l6 5-6 5M-16-5l-6 5 6 5"/>
+    </g>
+    <rect x="352" y="133" width="26" height="17" fill="#ffbd61" rx="3"/>
+    <rect x="352" y="223" width="26" height="17" fill="#378684" rx="3"/>
+    <use href="#row" x="210" y="252"/><use href="#row" x="210" y="272"/><use href="#row" x="210" y="292"/>
+    <g font-family="monospace" font-size="10" fill="#e0ebf2" text-anchor="middle">
+      <text x="220 245 270" y="264">123</text>
+      <text x="220 245 270" y="284">456</text>
+      <text x="220 245 270" y="304">789</text>
+    </g>
+    <g stroke="#788c9d" fill="#243747">
+      <rect x="299" y="252" width="78" height="16" rx="2"/>
+      <rect x="299" y="272" width="78" height="16" rx="2"/>
+      <rect x="299" y="292" width="78" height="16" rx="2"/>
+      <path d="M320 252V308M355 252V308"/>
+      <circle cx="452" cy="270" r="19"/><circle cx="452" cy="270" r="13" fill="#0b1420"/>
+      <path d="M446 276l12-12" stroke-width="4"/>
+    </g>
+    <g fill="#374c5f"><rect x="423" y="126" width="57" height="4"/><rect x="423" y="136" width="57" height="4"/><rect x="423" y="146" width="57" height="4"/></g>
+  </g>
+</svg>

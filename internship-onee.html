@@ -2,8 +2,8 @@
 
 <html lang="en">
 <head>
-<script src="js/theme-config.js"></script>
-<script src="js/theme-init.js"></script>
+<script src="js/theme-config.js?v=8"></script>
+<script src="js/theme-init.js?v=8"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>ONEE Internship | Relay Testing | Rafi Nasrallah</title>
@@ -53,167 +53,158 @@
 <script crossorigin="anonymous" defer integrity="sha384-vEpkK5oidsrH6UhRc6tAPlgJZ/qXFwumFY+Kx8vBSeZ7NBag809YZCSmxFYGe/pt" src="https://unpkg.com/lucide@1.20.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.min.css?v=6" rel="stylesheet"/>
-<script src="js/theme.js?v=6" defer></script>
+<script src="js/theme.js?v=8" defer></script>
 <script src="js/site-shell.js" defer></script>
+<script src="js/figure-viewer.js?v=1" defer></script>
+<link rel="stylesheet" href="css/case-study.css?v=2">
+<link rel="stylesheet" href="css/portfolio.css?v=1">
+<link rel="stylesheet" href="css/onee.css?v=1">
+<script src="js/portfolio.js?v=2" defer></script>
 </head>
-<body class="antialiased selection:bg-cyan-500 selection:theme-text-main">
+<body class="portfolio-page antialiased selection:bg-cyan-500 selection:theme-text-main">
 <!-- Header -->
+<a href="#main-content" class="skip-link">Skip to content</a>
 <header class="sticky top-0 z-50 glass transition-colors duration-300">
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-4">
 <a class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-cyan-200 hover:text-cyan-300 transition-colors truncate" href="index.html#hero">Rafi Nasrallah</a>
-<nav class="hidden lg:flex space-x-6"><a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#about">About</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#experience">Experience</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#projects">Projects</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#skills">Skills</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#patents">Patents</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#dev-focus">Development</a></nav>
+<nav class="hidden lg:flex space-x-6"><a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#about">About</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#work-experience">Experience</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#projects">Projects</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#skills">Skills</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#patents">Patents</a> <a class="theme-text-light hover:text-accent font-medium transition-colors" href="index.html#dev-focus">Development</a></nav>
 <div class="flex items-center space-x-2 sm:space-x-4">
-<button aria-label="Theme" class="theme-toggle-button theme-text-main transition-colors flex items-center justify-center" id="theme-toggle-button" type="button"><i class="w-4 h-4" data-lucide="palette" id="theme-toggle-icon"></i><span class="theme-toggle-copy">Theme</span><span class="theme-toggle-name" id="theme-toggle-name">Glass</span></button>
+<button id="theme-toggle-button" class="theme-toggle-button" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.4A9 9 0 0 1 10.6 3.2 9 9 0 1 0 20.8 13.4Z"/></svg>
+</button>
 <a aria-label="Afficher la version fran&ccedil;aise" class="language-toggle-button theme-text-main transition-colors flex items-center justify-center" href="internship-onee-fr.html" hreflang="fr" lang="fr" title="Version fran&ccedil;aise"><i aria-hidden="true" class="language-toggle-icon" data-lucide="languages"></i><span class="language-toggle-current">EN</span><span aria-hidden="true" class="language-toggle-arrow">&rarr;</span><span class="language-toggle-target">FR</span></a>
-<a class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index.html#experience"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Back</span></a>
+<a aria-label="Back to portfolio" class="inline-flex items-center theme-text-light hover:text-accent font-medium transition-colors text-sm" href="index.html#work-experience"><i class="w-4 h-4 mr-2" data-lucide="arrow-left"></i><span class="hidden sm:inline">Back</span></a>
 </div>
 </div>
 </header>
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<article class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-2xl relative overflow-hidden">
-<!-- Background Blob -->
-<div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none">
-</div>
-<!-- Title & Metadata -->
-<section aria-labelledby="digital-protection-relay-test-procedure-elaboration" class="content-section text-center relative z-10">
-<span class="text-xs font-bold theme-text-main bg-cyan-600/80 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block shadow-lg shadow-cyan-500/20">Initiation stage</span>
-<h1 class="text-3xl md:text-5xl font-extrabold theme-text-main mb-4 leading-tight" id="digital-protection-relay-test-procedure-elaboration">
-                    Digital protection relay test procedure elaboration
-                </h1>
-<p class="text-lg theme-text-light leading-relaxed max-w-3xl mx-auto mb-6">
-                    ONEE-BE internship focused on formalizing repeatable test procedures for Siemens SIPROTEC digital protection relays using the OMICRON CMC test set and Test Universe software.
-                </p>
-<p class="text-base theme-text-muted mb-8">
-<strong>Company:</strong> National Office of Electricity and Drinking Water (ONEE), Electricity Branch (ONEE-BE; Mohammedia Thermal Power Plant) | <strong>Duration:</strong> July 2024 - August 2024
-                </p>
-<div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-left">
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Relay family</p>
-<p class="text-xl font-extrabold theme-text-main">SIPROTEC</p>
-<p class="text-sm theme-text-muted mt-2">Siemens digital protection relay study.</p>
-</div>
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Test platform</p>
-<p class="text-xl font-extrabold theme-text-main">OMICRON CMC</p>
-<p class="text-sm theme-text-muted mt-2">Fault simulation and response measurement.</p>
-</div>
-<div class="theme-card-bg p-4 rounded-xl border theme-border-main">
-<p class="text-xs font-bold text-accent uppercase tracking-wider mb-2">Protection scope</p>
-<p class="text-xl font-extrabold theme-text-main">87G / 51G / 64G</p>
-<p class="text-sm theme-text-muted mt-2">Generator and transformer protection functions.</p>
-</div>
-<div class="bg-red-900/30 p-4 rounded-xl border border-red-500/50" hidden>
-<p class="text-xs font-bold text-red-300 uppercase tracking-wider mb-2">Evaluation</p>
-<p class="text-xl font-extrabold theme-text-main">18.5/20</p>
-<p class="text-sm theme-text-light mt-2">Supervisor grade for the internship work.</p>
-</div>
-</div>
-</section>
-<!-- Internship scope -->
-<section aria-labelledby="section-internship-scope" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="section-internship-scope">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="target"></i>
-</div>
-<span>Internship scope</span>
-</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Industrial context</h3>
-<p class="theme-text-light leading-relaxed">
-                            The relay tests concerned protection equipment installed on the alternator and transformers of the Mohammedia Thermal Power Plant, where repeatable verification is essential for safe operation.
-                        </p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Mission objective</h3>
-<p class="theme-text-light leading-relaxed">
-                            The goal was to write a structured procedure that links protection theory, OMICRON CMC injection tests, SIPROTEC response checks, and documentation usable by maintenance teams.
-                        </p>
-</div>
-</div>
-</section>
-<!-- Technical work -->
-<section aria-labelledby="section-technical-work" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="section-technical-work">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="activity"></i>
-</div>
-<span>Technical work</span>
-</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Relay configuration analysis</h3>
-<p class="text-sm theme-text-light leading-relaxed">
-                            Studied Siemens SIPROTEC 7UT6x family relays and key protective functions such as differential protection 87G, overcurrent 51G, and stator earth fault 64G.
-                        </p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Test protocol development</h3>
-<p class="text-sm theme-text-light leading-relaxed">
-                            Created step-by-step procedures to verify trip settings, pickup behavior, response timing, and protective logic using Quick CMC, Ramping, and State Sequencer.
-                        </p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Hands-on testing</h3>
-<p class="text-sm theme-text-light leading-relaxed">
-                            Applied the procedures with OMICRON Test Universe to simulate fault conditions and observe relay behavior under controlled secondary injection tests.
-                        </p>
-</div>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main">
-<h3 class="font-bold theme-text-main mb-3">Critical equipment verification</h3>
-<p class="text-sm theme-text-light leading-relaxed">
-                            Focused on generator and step-up transformer protection chains, from current transformer (CT) and voltage transformer (VT) secondary terminals through relay logic and trip outputs.
-                        </p>
-</div>
-</div>
-</section>
-<!-- Results and takeaways -->
-<section aria-labelledby="results-and-takeaways" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="results-and-takeaways">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="zap"></i>
-</div>
-<span>Results and takeaways</span>
-</h2>
-<div class="bg-cyan-900/20 p-8 md:p-10 rounded-xl border-l-4 border-cyan-500">
-<h3 class="font-bold theme-text-main mb-3">Achieved outcomes</h3>
-<p class="text-sm theme-text-light leading-relaxed mb-4">
-                        The project delivered a documented protection relay test procedure and connected classroom protection concepts with high-voltage maintenance practice.
-                    </p>
-<ul class="list-disc ml-5 text-sm theme-text-light space-y-2">
-<li>Built repeatable verification steps for SIPROTEC relay functions and trip behavior.</li>
-<li>Practiced OMICRON Test Universe modules including Quick CMC, Ramping, and State Sequencer.</li>
-<li>Understood how protection relays contribute to the safety and reliability of a major thermal power plant.</li>
-</ul>
-</div>
-</section>
-<!-- Documentation and gallery -->
-<section aria-labelledby="section-documentation-gallery" class="content-section relative z-10">
-<h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="section-documentation-gallery">
-<div class="p-2 bg-cyan-500/10 rounded-lg">
-<i class="w-6 h-6 text-accent" data-lucide="camera"></i>
-</div>
-<span>Documentation &amp; gallery</span>
-</h2>
-<div class="theme-card-bg p-8 md:p-10 rounded-xl border theme-border-main mb-6">
-<h3 class="font-bold theme-text-main mb-3">On-site work and test equipment</h3>
-<p class="text-sm theme-text-light leading-relaxed">
-                        The visual record shows hands-on relay panel work and OMICRON CMC setup used for protection relay testing in the electrical workshop.
-                    </p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<figure>
-<img alt="Rafi Nasrallah working on Siemens SIPROTEC relay testing." class="gallery-image siprotec-img" decoding="async" height="574" loading="lazy" src="assets/img/siprotec_testing_view1.jpg" width="1276"/>
-<figcaption class="text-xs text-center theme-text-muted mt-2">SIPROTEC protection relay panel work.</figcaption>
-</figure>
-<figure>
-<img alt="Setup of the OMICRON CMC kit for electrical protection testing." class="gallery-image siprotec-img" decoding="async" height="571" loading="lazy" src="assets/img/siprotec_testing_view2.jpg" width="1276"/>
-<figcaption class="text-xs text-center theme-text-muted mt-2">OMICRON CMC test kit setup in the electrical workshop.</figcaption>
-</figure>
-</div>
-</section>
-<!-- Supervisor evaluation -->
-<section aria-labelledby="supervisor-s-evaluation-18-5-20" class="content-section relative z-10" id="evaluation" hidden>
+<main id="main-content" class="dc study study-onee">
+  <article>
+    <div class="dc-hero">
+      <div class="dc-wrap onee-cover">
+        <div class="dc-opening">
+          <h1 id="digital-protection-relay-test-procedure-elaboration">Digital protection relay <em>test procedure</em> elaboration</h1>
+          <p>ONEE-BE internship focused on formalizing repeatable test procedures for Siemens SIPROTEC digital protection relays using the OMICRON CMC test set and Test Universe software.</p>
+          <div class="dc-actions">
+            <a href="#section-internship-scope">Internship scope <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <a class="dc-link" href="#section-gallery">View gallery <i data-lucide="images" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <svg class="onee-panel" viewBox="0 0 560 392" aria-hidden="true">
+          <image href="assets/img/onee-relay.svg" width="560" height="392"/>
+          <path pathLength="1" d="M193 187q8-28 16 0t16 0 16 0 16 0q8-66 16 0t16 0q8-28 16 0t16 0"/>
+        </svg>
+      </div>
+      <dl class="dc-wrap onee-placement">
+        <div>
+          <dt><i data-lucide="building-2" aria-hidden="true"></i>Company</dt>
+          <dd>National Office of Electricity and Drinking Water (ONEE), Electricity Branch (ONEE-BE, Mohammedia Thermal Power Plant)</dd>
+        </div>
+        <div>
+          <dt><i data-lucide="calendar-days" aria-hidden="true"></i>Duration</dt>
+          <dd><time datetime="2024-07">July 2024</time> – <time datetime="2024-08">August 2024</time></dd>
+        </div>
+      </dl>
+    </div>
+
+    <dl class="dc-wrap onee-facts">
+      <div>
+        <dt>Relay family</dt>
+        <dd><strong>SIPROTEC</strong> Siemens digital protection relay study.</dd>
+      </div>
+      <div>
+        <dt>Test platform</dt>
+        <dd><strong>OMICRON CMC</strong> Fault simulation and response measurement.</dd>
+      </div>
+      <div>
+        <dt>Protection scope</dt>
+        <dd><strong>87G / 51G / 64G</strong> Generator and transformer protection functions.</dd>
+      </div>
+    </dl>
+
+    <section class="dc-wrap dc-section onee-scope" id="section-internship-scope">
+      <h2>Internship scope</h2>
+      <div class="onee-pair">
+        <div>
+          <h3>Industrial context</h3>
+          <p>The relay tests concerned protection equipment installed on the alternator and transformers of the Mohammedia Thermal Power Plant, where repeatable verification is essential for safe operation.</p>
+        </div>
+        <div>
+          <h3>Mission objective</h3>
+          <p>The goal was to write a structured procedure that links protection theory, OMICRON CMC injection tests, SIPROTEC response checks, and documentation usable by maintenance teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dc-band" id="section-technical-work">
+      <div class="dc-wrap dc-section dc-split onee-work">
+        <div>
+          <h2>Technical work</h2>
+          <dl class="onee-functions">
+            <div><dt>87G</dt><dd>Differential protection</dd></div>
+            <div><dt>51G</dt><dd>Overcurrent</dd></div>
+            <div><dt>64G</dt><dd>Stator earth fault</dd></div>
+          </dl>
+        </div>
+        <ol class="onee-steps" role="list">
+          <li>
+            <h3>Relay configuration analysis</h3>
+            <p>Studied Siemens SIPROTEC 7UT6x family relays and key protective functions such as differential protection 87G, overcurrent 51G, and stator earth fault 64G.</p>
+          </li>
+          <li>
+            <h3>Test protocol development</h3>
+            <p>Created step-by-step procedures to verify trip settings, pickup behavior, response timing, and protective logic using Quick CMC, Ramping, and State Sequencer.</p>
+          </li>
+          <li>
+            <h3>Hands-on testing</h3>
+            <p>Applied the procedures with OMICRON Test Universe to simulate fault conditions and observe relay behavior under controlled secondary injection tests.</p>
+          </li>
+          <li>
+            <h3>Critical equipment verification</h3>
+            <p>Focused on generator and step-up transformer protection chains, from current transformer (CT) and voltage transformer (VT) secondary terminals through relay logic and trip outputs.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="dc-wrap dc-section dc-split onee-results" id="section-results">
+      <div>
+        <h2>Results and takeaways</h2>
+        <h3>Achieved outcomes</h3>
+        <p>The project delivered a documented protection relay test procedure and connected classroom protection concepts with high-voltage maintenance practice.</p>
+      </div>
+      <ul role="list">
+        <li>Built repeatable verification steps for SIPROTEC relay functions and trip behavior.</li>
+        <li>Practiced OMICRON Test Universe modules including Quick CMC, Ramping, and State Sequencer.</li>
+        <li>Understood how protection relays contribute to the safety and reliability of a major thermal power plant.</li>
+      </ul>
+    </section>
+
+    <section class="dc-next" id="section-gallery">
+      <div class="dc-wrap dc-section">
+        <h2>Documentation &amp; gallery</h2>
+        <h3>On-site work and test equipment</h3>
+        <p>The visual record shows hands-on relay panel work and OMICRON CMC setup used for protection relay testing in the electrical workshop.</p>
+        <div class="onee-photos">
+          <figure>
+            <a class="dc-image" data-zoom href="assets/img/siprotec_testing_view1.jpg">
+              <img src="assets/img/siprotec_testing_view1.jpg" width="1276" height="574" alt="Rafi Nasrallah working on Siemens SIPROTEC relay testing." loading="lazy" decoding="async">
+              <i data-lucide="expand" aria-hidden="true"></i>
+            </a>
+            <figcaption>SIPROTEC protection relay panel work.</figcaption>
+          </figure>
+          <figure>
+            <a class="dc-image" data-zoom href="assets/img/siprotec_testing_view2.jpg">
+              <img src="assets/img/siprotec_testing_view2.jpg" width="1276" height="571" alt="Setup of the OMICRON CMC kit for electrical protection testing." loading="lazy" decoding="async">
+              <i data-lucide="expand" aria-hidden="true"></i>
+            </a>
+            <figcaption>OMICRON CMC test kit setup in the electrical workshop.</figcaption>
+          </figure>
+        </div>
+        <a class="dc-link" href="index.html#work-experience"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to portfolio</a>
+      </div>
+    </section>
+<section aria-labelledby="supervisor-s-evaluation-18-5-20" class="content-section relative z-10" hidden="" id="evaluation">
 <h2 class="text-2xl font-bold theme-text-main mb-6 flex items-center space-x-3" id="supervisor-s-evaluation-18-5-20">
 <i class="w-6 h-6 text-red-400" data-lucide="star"></i><span>Supervisor evaluation (18.5/20)</span>
 </h2>
@@ -234,17 +225,27 @@
 </figure>
 </div>
 </section>
-<!-- Final Return Link -->
-<section aria-labelledby="return-to-portfolio" class="text-center pt-8 relative z-10"><h2 class="sr-only" id="return-to-portfolio">Return to portfolio</h2>
-<a class="inline-flex items-center font-bold theme-text-main bg-gradient-to-r from-cyan-600 to-blue-600 py-3 px-8 rounded-full shadow-lg hover:shadow-cyan-500/30 hover:-translate-y-1 transition-all" href="index.html#experience">
-<i class="w-5 h-5 mr-2" data-lucide="arrow-left"></i> Return to Main Portfolio
-                </a>
-</section>
-</article>
+  </article>
+  <dialog aria-label="Enlarged figure" class="dc-viewer">
+    <form method="dialog">
+      <button type="button" aria-pressed="false">Zoom</button>
+      <button>Close <i data-lucide="x" aria-hidden="true"></i></button>
+    </form>
+    <div tabindex="0"></div>
+  </dialog>
 </main>
-<!-- Script to initialize Lucide icons -->
+<footer class="theme-bg-main theme-text-main py-8 border-t theme-border-main/50">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<p class="text-sm theme-text-muted">&copy; 2026 <span>Rafi Nasrallah</span> | PhD Researcher &amp; Electrical Engineer — Embedded Systems, IoT &amp; Smart BMS</p>
+<div class="mt-4 flex justify-center space-x-6">
+<a aria-label="Email" class="theme-text-muted hover:text-accent transition-colors" href="mailto:nasrollahrafi@gmail.com"><i class="w-6 h-6" data-lucide="mail"></i></a>
+<a aria-label="LinkedIn" class="inline-flex items-center gap-2 theme-text-muted hover:text-accent transition-colors" href="https://www.linkedin.com/in/nasrallah-rafi-4834862a2" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.1 20.45H3.54V9H7.1v11.45Z"/></svg><span>LinkedIn</span></a>
+</div>
+</div>
+</footer>
+
 <!-- Chatbot Dependencies -->
-<script src="js/chatbot.js" defer></script>
+<script src="js/chatbot.js?v=3" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "213d2f3d1c8a4830aecb46267063abd8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
